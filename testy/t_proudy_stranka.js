@@ -87,6 +87,8 @@ async function proverStranku() {
     const rychlyPohyb = await proudy();
     overSoucet(rychlyPohyb);
     assert.notEqual(rychlyPohyb.ft, rychlost1.ft, 'Dvě různá fyzická tempa mají totožný výsledek');
+    await snimek(1140);
+    overSoucet(await proudy()); // 18,50 s je platný koncový vzorek dokončeného přelezu.
     await tempo.selectOption('cil_10_s');
     await snimek(1140);
     const konecPadu = await proudy();
@@ -127,8 +129,11 @@ async function proverStranku() {
       cary.add(await page.locator('#proudy-graf .proudy-krivka').getAttribute('d'));
     }
     assert.equal(cary.size, 3, 'Přepínání grafu musí změnit kresbu');
-    assert.ok(await page.locator('#proudy-serv').evaluate(el =>
-      el.previousElementSibling.contains(document.getElementById('slider'))));
+    assert.ok(await page.locator('#proudy-serv').evaluate(el => {
+      const lista = document.getElementById('slider').closest('.playbar');
+      const vedle = lista.nextElementSibling;
+      return vedle === el || (vedle.id === 'h22TempoControls' && vedle.nextElementSibling === el);
+    }));
     await page.setViewportSize({width: 390, height: 844});
     await page.locator('#proudy-detail summary').click();
     await page.locator('#proudy-podil').selectOption('0.5');
