@@ -19,8 +19,9 @@ def fk(q,rt,P,E):
         Rp,tp=w[PAR[i]]; R,t=rot(AX[i],q[i],P[i]); t=t+R@E[i]; w[i]=(Rp@R,Rp@t+tp)
     return w
 # ---------- geometrie a přesné mezery (FCL) ----------
-def nacti_geometrii(edits):
-    import fcl
+def nacti_geometrii(edits, *, pouze_vrcholy=False):
+    if not pouze_vrcholy:
+        import fcl
     items=json.load(gzip.open(os.path.join(DATA,'geometrie.json.gz'),'rt'))
     G={}
     def bvh(v,f):
@@ -42,9 +43,15 @@ def nacti_geometrii(edits):
     for k,parts in groups.items():
         vs=[];fs=[];o=0
         for v,f in parts: vs.append(v); fs.append(f+o); o+=len(v)
-        V=np.vstack(vs); F=np.vstack(fs); lo,hi=V.min(0),V.max(0)
+        V=np.vstack(vs)
+        if pouze_vrcholy:
+            G[k] = {'V': V}
+            continue
+        F=np.vstack(fs); lo,hi=V.min(0),V.max(0)
         corners=np.array([[x,y,z] for x in (lo[0],hi[0]) for y in (lo[1],hi[1]) for z in (lo[2],hi[2])])
         G[k]=dict(V=V,obj=fcl.CollisionObject(bvh(V,F),fcl.Transform()),corners=corners)
+    if pouze_vrcholy:
+        return G, []
     adj=lambda a,b:(a<22 and PAR[a]==b) or (b<22 and PAR[b]==a)
     keys=list(G); pairs=[]
     for i in range(len(keys)):
@@ -112,7 +119,7 @@ def mj_xml(P,E,links,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,kp_scale=1.
 <default class="env"><geom contype="1" conaffinity="2"/></default><default class="foot"><geom contype="2" conaffinity="1"/></default><default class="pad"><geom contype="2" conaffinity="1"/></default></default>
 <worldbody><geom name="floor" type="plane" size="2 2 .1" class="env"/><geom name="step" type="box" pos="0 -0.14 {step_h*MM/2:.5f}" size="0.33 0.14 {step_h*MM/2:.5f}" class="env"/>
 <body name="b22" pos="0 0 0"><freejoint name="root"/>{inertial(22)}{''.join(body(c) for c in children[22])}</body></worldbody><actuator>{act}</actuator></mujoco>'''
-def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,y_offset=0.0,settle=1.0,tail=3.0,vyvazovani=None,momenty=False,*,casy_s=None,pohon=None,hz_zaznamu=6):
+def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,y_offset=0.0,settle=1.0,tail=3.0,vyvazovani=None,momenty=False,*,casy_s=None,pohon=None,hz_zaznamu=6,vzorek_pohonu=None):
     import mujoco
     MM=1e-3; m=mujoco.MjModel.from_xml_string(mj_xml(P,E,links,mu,step_h,mass_scale,lim_scale,G=G)); d=mujoco.MjData(m)
     Q=np.radians(np.array([f['q'] for f in frames])); n=len(frames); T=(n-1)/HZ
@@ -155,6 +162,9 @@ def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.
             m.actuator_forcerange[:,1]=np.minimum(lim,blokovani*np.clip(1-v,0,1))
             if t>=0: pomer_rychlosti=np.maximum(pomer_rychlosti,np.abs(v))
         mujoco.mj_step(m,d); af=np.abs(d.actuator_force); pk=np.maximum(pk,af)
+        if vzorek_pohonu is not None and 0 <= t <= T + 1e-9:
+            # Obě veličiny vyčíslil MuJoCo v témže kroku, před integrací polohy.
+            vzorek_pohonu(k, t, d.actuator_force, d.actuator_velocity)
         if vrcholy_uzlu is not None and 0<=t<=T:
             nejblizsi=min(n-1,int(u+0.5))
             np.maximum(vrcholy_uzlu[nejblizsi],af,out=vrcholy_uzlu[nejblizsi])

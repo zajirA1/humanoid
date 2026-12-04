@@ -1,0 +1,28 @@
+<section id="proudy-serv" aria-labelledby="proudy-nadpis">
+  <h2 id="proudy-nadpis">Proudy serv</h2>
+  <p id="proudy-metoda"></p>
+  <div class="proudy-hodnoty">
+    <div><span>Feetech · 12 V</span><strong id="proudy-feetech">—</strong></div>
+    <div><span>XL330 · 5 V</span><strong id="proudy-xl">—</strong></div>
+    <div><span>Příkon všech serv</span><strong id="proudy-vykon">—</strong></div>
+    <div><span>Z baterie · 10,8 V / η 90 %</span><strong id="proudy-baterie">—</strong></div>
+  </div>
+  <figure><figcaption><label>Průběh proudu <select id="proudy-kanal" aria-label="Pohon nebo větev v grafu"></select></label> <span>[A]</span></figcaption>
+    <svg id="proudy-graf" viewBox="0 0 640 146" role="img" aria-label="Proud serv Feetech v čase">
+      <g class="proudy-mrizka"></g><path class="proudy-krivka"></path><line class="proudy-kurzor" y1="8" y2="116"></line>
+    </svg>
+    <p id="proudy-kanal-info"></p>
+  </figure>
+  <p id="proudy-spicka" role="status"></p><button id="proudy-skok" type="button" hidden>Přejít na snímek nejblíž špičce Feetech</button>
+  <details id="proudy-detail"><summary>Jednotlivá serva a jejich maxima</summary>
+    <label class="proudy-podil">Rozdělení momentu v bočních kyčlích <select id="proudy-podil"><option value="0.6">60 / 40 %</option><option value="0.5">50 / 50 %</option><option value="0.7">70 / 30 %</option></select></label>
+    <div class="proudy-roluj"><table id="proudy-serva"><thead><tr><th>Pohon</th><th>Model</th><th>|Moment|<br>N·m</th><th>Pracovní<br>mez %</th><th>Blokovací<br>moment %</th><th>Nyní<br>A</th><th>Max.<br>A</th></tr></thead><tbody></tbody></table></div>
+  </details>
+  <details><summary>Jak je odběr spočítaný</summary>
+    <p>Každý okamžik má vlastní sadu momentů pro 22 os. Obě boční kyčle mají po dvou motorech. Podíl A/B je předpoklad, větší část může v praxi nést kterýkoli motor. Celkem se sčítá 20 pohonů Feetech a 4 XL330. Každé maximum v pravém sloupci tabulky může nastat v jiném čase.</p>
+    <p>U Feetech odhad spojuje klidový, jmenovitý a blokovací bod přímkami. Proud naprázdno mezi stáním a katalogovými otáčkami roste podle rychlosti kloubu. U XL330 je použit klidový a blokovací bod. Příspěvek běhu naprázdno u tohoto modelu není známý. Pracovní mez XL330 je projektových 0,104 N·m. Když požadavek dosáhne blokovacího momentu, výpočet proudu dosáhne katalogové hodnoty a tabulka zvýrazní kloub.</p>
+    <p>Feetech počítáme při katalogových 12 V pro objednanou variantu STS3250-C002 1:345 a STS3215-C018. Mechanický model os používá parametry pohonu STS3250. Pro navrženou sběrnici 11 V je potřeba kalibrace pod zátěží. XL330 počítáme při 5 V. Odhad z baterie je (12 × proud Feetech + 5 × proud XL330) / (10,8 × 0,90) a pokrývá pouze serva. U chybějících momentů zobrazujeme pomlčku. Průměr je vážený časem přes sousední platné vzorky.</p>
+    <p>Model používá velikost momentu včetně držení a brzdění. Krátké elektrické špičky, vnitřní protitah spřažených serv, teplotu a energii vracenou při brzdění určí měření na robotu. Výchozí mechanická sestava neobsahuje nově navržený externí měnič a šest článků na zádech. Katalogový horní součet při zablokování všech Feetech je 75,9 A při 12 V včetně tolerance +10 %.</p>
+    <p><a href="https://evelta.com/content/datasheets/501-STS3250.pdf#page=3">Feetech STS3250</a> · <a href="https://akizukidenshi.com/goodsaffix/STS3215-C018.pdf#page=3">Feetech STS3215-C018</a> · <a href="https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/#specifications">ROBOTIS XL330-M288-T</a></p>
+  </details>
+</section>

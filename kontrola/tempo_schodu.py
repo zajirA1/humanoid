@@ -51,15 +51,20 @@ ZATEZ = {
     "o 5 mm blíž": (210, {"y_offset": -5.0}),
 }
 
-def nacti_prizpusobeni():
+def nacti_prizpusobeni(vysky=(205, 210, 215), *, pevne_polohy=None):
     vystup = {}
     with tempfile.TemporaryDirectory() as adresar:
         vstup = Path(adresar) / "uprava.json"
         soubor = Path(adresar) / "polohy.json"
-        for vyska in (205, 210, 215):
+        pevny_soubor = Path(adresar) / "pevne.json"
+        if pevne_polohy is not None:
+            pevny_soubor.write_text(json.dumps(pevne_polohy))
+        for vyska in vysky:
             vstup.write_text(json.dumps({"vyska_dh": vyska-P.STEP}))
-            subprocess.run(["node", str(KONTROLA/"prizpusob.js"), str(MODEL),
-                            str(vstup), str(soubor)], check=True, capture_output=True)
+            prikaz = ["node", str(KONTROLA/"prizpusob.js"), str(MODEL), str(vstup), str(soubor)]
+            if pevne_polohy is not None:
+                prikaz.append(str(pevny_soubor))
+            subprocess.run(prikaz, check=True, capture_output=True)
             data = json.loads(soubor.read_text())
             polohy = data["frames"]
             ff = np.array([p["ff"] or [0]*22 for p in polohy])

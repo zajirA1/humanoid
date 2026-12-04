@@ -3,7 +3,7 @@
 Soukromý prohlížeč a simulátor humanoida Emil H22. Vše se počítá v prohlížeči, server jen po přihlášení
 vydá jeden soubor. Běží na Hetzner Webhostingu (bez SSH), cílová adresa `robot.caribhaus.com`.
 
-Číslování: **aplikace** a **revize robota** zvlášť. Teď: aplikace 0.8 · robot H22 R16 (R15 + ramena předozadně posunutá o 26,5 mm dovnitř k trupu). 0.8: **rám se sám přizpůsobí posunu serva** (`kontrola/ram.py`, v prohlížeči `r14RamDeform`, i v kontrole a exportu 3MF) – u R16 tím zmizel průnik serva do rámu trupu. 0.7: rozpis mezer po dílech a kontrola posunutých serv vůči vlastnímu rámu (`kontrola/rozpis.py`, jen varování), směr posunu ven/dovnitř v panelu, export 3MF s posunutými servy a visícími díly, seznam přepočtů i z GitHubu; 0.6 = R16; 0.5 (audit: výška schodu v modelu, historie revizí, zpět/vpřed a uložení úprav, oznámení, úchyty v 3MF, lehčí stránka – data Konda až při otevření, mobil); dříve 0.4 (stránka převedená na R15, číslo verze v záhlaví), 0.3 (přepočet úpravy v GitHubu), 0.2 · robot H22 R15 (přelez schodu 21 cm s vyrovnanějšími oporami a přizpůsobením výšce; vychází z R13) + R14 (úprava kloubů v modelu).
+Číslování: **aplikace** a **revize robota** zvlášť. Aktuálně aplikace 0.10.0 · robot H22 R16 (R15 + ramena předozadně posunutá o 26,5 mm dovnitř k trupu). 0.8: **rám se sám přizpůsobí posunu serva** (`kontrola/ram.py`, v prohlížeči `r14RamDeform`, i v kontrole a exportu 3MF) – u R16 tím zmizel průnik serva do rámu trupu. 0.7: rozpis mezer po dílech a kontrola posunutých serv vůči vlastnímu rámu (`kontrola/rozpis.py`, jen varování), směr posunu ven/dovnitř v panelu, export 3MF s posunutými servy a visícími díly, seznam přepočtů i z GitHubu; 0.6 = R16; 0.5 (audit: výška schodu v modelu, historie revizí, zpět/vpřed a uložení úprav, oznámení, úchyty v 3MF, lehčí stránka – data Konda až při otevření, mobil); dříve 0.4 (stránka převedená na R15, číslo verze v záhlaví), 0.3 (přepočet úpravy v GitHubu), 0.2 · robot H22 R15 (přelez schodu 21 cm s vyrovnanějšími oporami a přizpůsobením výšce; vychází z R13) + R14 (úprava kloubů v modelu).
 
 | Složka | Co v ní je |
 |---|---|
@@ -37,6 +37,10 @@ Knihovny: `numpy scipy python-fcl mujoco`, Node 18+.
 
 V simulátoru úprava → *Odeslat k přepočtu* → když plná kontrola projde: **Actions → Nová revize → Run workflow** s označením přepočtu.
 Vznikne commit s novou revizí (posunutá serva, dokreslené úchyty, verze aplikace +0,1). Na server až přes *Nasazení na Hetzner*.
+
+## Proudy pohonů R16
+
+Panel pod přehrávačem přepočítává synchronní momenty na proud 24 motorů. U chůze dopočítává zrychlení těžišť a reakce podlahy, u samostatného schodu přehrává záznam MuJoCo při 100 Hz. Pro reprodukci po sestavení přehrávače a inspektoru spusť `python3 -I zdroj/proudy/sestav.py`. Záznamy jsou v `zdroj/revize/R16/synchronni-momenty.json.gz`. Vytváří je `python3 -I kontrola/synchronni_momenty.py zdroj/revize/R16/synchronni-momenty.json.gz` se stejnou verzí MuJoCo jako původní přelez. Převod momentu a práci s chybějící oporou ověřuje `node testy/t_proudy.js`. Prohlížečový test spustíš příkazem `node testy/t_proudy_stranka.js` s nainstalovaným Playwrightem a Chromiem.
 
 ## Kontrola
 
