@@ -123,6 +123,7 @@ def main():
         raise ValueError("Přihlášení do Emila nezachovalo cílovou záložku.")
     denied("catalog.json", 403)
     denied("miska.stl", 403, "tisk-emil")
+    denied("ram-08-l-etapa3.stl", 403, "tisk-pevnost")
     emil = get(form.action, {"csrf": form.csrf, "heslo": os.environ["ROBOT_HESLO"]})
     css = b'<link rel="stylesheet" href="./modely.css">'
     if get("modely.css") != Path("web/modely.css").read_bytes():
@@ -152,6 +153,15 @@ def main():
                     or odpoved.read() != (tisk / nazev).read_bytes()):
                 raise ValueError(f"Stažený tiskový model {nazev} neodpovídá vydání.")
     denied("neznamy.stl", 404, "tisk-emil")
+    pev = base / "tisk/pevnost"
+    if pev.is_dir():
+        for cesta in sorted(pev.glob("*.stl")):
+            with client.open(url + endpoint(cesta.name, "tisk-pevnost"), timeout=45) as odpoved:
+                if (odpoved.headers.get_content_type() != "model/stl" or odpoved.headers.get_filename() != cesta.name
+                        or odpoved.read() != cesta.read_bytes()):
+                    raise ValueError(f"Stažený zesílený rám {cesta.name} neodpovídá vydání.")
+        denied("ram-99-l-etapa3.stl", 404, "tisk-pevnost")
+        denied("../tajne.php", 404, "tisk-pevnost")
     if get("index.php?data=kondo") != (base/"kondo-data.json").read_bytes():
         raise ValueError("Podklady Kondo na webu neodpovídají vydání.")
     catalog_path = base/"tisk/R16/catalog.json"

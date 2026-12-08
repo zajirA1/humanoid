@@ -7,7 +7,7 @@ import sys, json, html as H, re
 from pathlib import Path
 TU = Path(__file__).resolve().parent; ROOT = TU.parents[1]
 sys.path.insert(0, str(ROOT / 'kontrola' / 'pevnost')); import kriteria as K
-VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0', 'EMIL H22 / R16 · APLIKACE 0.13.0'), 'EMIL H22 / R16 · APLIKACE 0.14.0')
+VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0', 'EMIL H22 / R16 · APLIKACE 0.13.0', 'EMIL H22 / R16 · APLIKACE 0.14.0'), 'EMIL H22 / R16 · APLIKACE 0.15.0')
 ZAC, KON = '<!--H22-PEVNOST-->', '<!--/H22-PEVNOST-->'
 PRED = '<section id="revR16"'
 def cz(x, d=1): return f'{x:.{d}f}'.replace('.', ',')
@@ -145,6 +145,7 @@ bez úchopových nástavců; materiál PETG.</p>
 <p class="muted">PETG počítám konzervativně: {cz(K.PETG['pevnost_vrstvy_MPa'],0)} MPa ve vrstvách, {cz(K.PETG['pevnost_napric_MPa'],0)} MPa napříč vrstvami, modul {cz(K.PETG['modul_MPa']/1000)} GPa.</p>
 {sekce_ukoly()}
 {sekce_ruka()}
+{sekce_paze()}
 <h3>Stav nosných rámů R16 (audit 7. 12. 2026)</h3>
 {graf(A['dily'])}
 <div class="pv-scroll"><table><thead><tr><th>Rám</th><th>Nese</th><th>Slabé místo</th><th>Tah napříč vrstvami při přelezu, MPa</th><th>Provozní stav ({cz(K.FAKTOR_PROVOZ)}×), MPa</th><th>Hodnocení</th></tr></thead><tbody>{dl}</tbody></table></div>
@@ -158,6 +159,44 @@ zatížení z dynamiky MuJoCo. Je to horní odhad: díl je počítaný jako pln�
 Tištěný katalog R16 je historický podklad; nový katalog vznikne v etapě 7.</p>
 </section>
 {KON}"""
+
+def sekce_paze():
+    f = ROOT / 'zdroj/pevnost/ukoly/paze-vystup.json'
+    if not f.exists(): return ''
+    D = json.loads(f.read_text(encoding='utf-8')); M = K.MEZE
+    osa = {'x': 'osa x článku (do strany) svisle', 'y': 'osa y článku (dopředu) svisle', 'z': 'osa z článku (nahoru) svisle'}
+    rows = ''; obr = ''; dv = 0
+    for L, v in sorted(D.items(), key=lambda kv: int(kv[0])):
+        p, n = v['puvodni'], v['nove']; dv += v['objem_cm3'] - p['objem_cm3']
+        ok = '<span class="pv-ok">vyhovuje</span>' if v['splneno'] else '<span class="pv-no">nevyhovuje</span>'
+        odkazy = ' · '.join(f'<a href="index.php?data=tisk-pevnost&amp;file={H.escape(s_)}" download>{"levý" if "-l-" in s_ else "pravý"} STL</a>' for s_ in v['soubory'])
+        rows += (f'<tr><th scope="row">{H.escape(v["nazev"])}<br><small>ram-{int(L):02d} / ram-{int(L) + 10:02d}</small></th>'
+                 f'<td class="num">{cz(p["provoz"]["vm_995"])} / {cz(p["provoz"]["s_napric"])}<br><b>{cz(n["provoz"]["vm_995"])} / {cz(n["provoz"]["s_napric"])}</b></td>'
+                 f'<td class="num">{cz(p["mezni"]["vm_995"])} / {cz(p["mezni"]["s_napric"])}<br><b>{cz(n["mezni"]["vm_995"])} / {cz(n["mezni"]["s_napric"])}</b></td>'
+                 f'<td class="num">{cz(p["posun_mm"],2)} mm, {cz(p["natoceni_deg"],2)}°<br><b>{cz(n["posun_mm"],2)} mm, {cz(n["natoceni_deg"],2)}°</b></td>'
+                 f'<td class="num">{cz(p["objem_cm3"],0)}<br><b>{cz(v["objem_cm3"],0)}</b></td><td>{ok}<br><small>{osa[n["smer_tisku"]]}</small><br>{odkazy}</td></tr>')
+        obr += (f'<figure class="pv-fig"><img alt="{H.escape(v["nazev"])} – R16 červeně, nový modře" src="data:image/png;base64,{v["nahled"]}" '
+                f'style="max-width:100%;height:auto"><figcaption class="muted">{H.escape(v["nazev"])}: R16 červeně, zesílený modře (levá strana).</figcaption></figure>')
+    t10 = D.get('10', {}).get('tloustka', {})
+    return f"""<h3>Paže (etapa 3)</h3>
+<p>Nosné rámy paží jsem zesílil tam, kde jsou namáhané, a jen do prostoru, kam nesahá nic jiného. Volný prostor jsem spočítal v souřadnicích každého rámu:
+všechny ostatní díly robota ve 1 284 polohách (přelez, chůze, otočení, sed, zvedání, vstání, zvednutí rukama, obě strany, mřížka rozsahů sousedních kloubů)
+s odstupem 2 mm, 0,5 mm od vlastních serv a pák, volný přístup šroubovákem v osách šroubů pák a pouzder. Pak opakovaně: MKP → přidat vrstvu 0,5–1,5 mm kolem
+nejvíc namáhaných míst → znovu MKP, dokud rám nesplní všechna kritéria. Zatížení: nejhorší ze všech úkolů (přelez, kdy ruce nesou až 60 % váhy), provoz 1,5×,
+mezní stav s blokovacím momentem serva; zatížení se vnáší průchozím šroubem pouzdra dalšího serva, vetknutí v šroubech pák. U předloktí síla na dlani a čelisti.</p>
+<div class="pv-scroll"><table><thead><tr><th>Rám (R16 / <b>nový</b>)</th><th>Provoz: von Mises / napříč vrstvami, MPa (mez {cz(M['provoz_vm'],1)} / {cz(M['provoz_z'],0)})</th>
+<th>Mezní stav, MPa (mez {cz(M['mezni_vm'],1)} / {cz(M['mezni_z'],0)})</th><th>Tuhost: posun a natočení (mez {cz(M['posun_mm'],1)} mm, {cz(M['natoceni_deg'],1)}°)</th>
+<th>Objem, cm³</th><th>Výsledek, tisk</th></tr></thead><tbody>{rows}</tbody></table></div>
+{obr}
+<p class="muted"><b>Ověřené výpočtem:</b> všechny tři rámy splní pevnost v provozu i v mezním stavu a tuhost; tah napříč vrstvami platí pro uvedený směr tisku.
+Rámy R16 ve stejném výpočtu nevyhovují (posun pouzdra serva 2,9–5,1 mm). Odstup 2 mm od ostatních dílů platí ve všech 1 284 polohách.
+<b>Cena:</b> rámy jedné paže jsou o {cz(dv,0)} cm³ objemnější – při tisku s 5 obvody a 40 % výplní asi o {cz(dv*1.27*0.7,0)} g, obě paže asi {cz(2*dv*1.27*0.7,0)} g
+(robot 3,03 kg, rezerva na celé přepracování 10 %). Těžší předloktí přidá servu ramene při předpažení asi 0,1 N·m – ověří etapa 7.
+<b>Odhad a omezení:</b> MKP počítá plný materiál a zatížení jen přes šrouby (dosednutí pouzdra serva by pomohlo); povrch je z voxelů 0,5 mm vyhlazený, tvarem
+„organický“; místně zůstávají stěny pod 3 mm (u předloktí {cz(t10.get('podil_pod_3mm',0)*100,0)} % hřebene, kolem kapsy serva prstu, kam se pro pohyb prstu nesmí přidat) –
+tisknout plně. Do simulátoru a jeho 3D modelu nové rámy zatím nejsou (zobrazuje se R16); oficiální kontrola mezer, hmotnosti a dynamiky s nimi proběhne v etapě 7
+spolu s novým katalogem. STL jsou v souřadnicích článku robota (mm), pravé jsou zrcadlené levé. Podklady: <code>kontrola/pevnost/paze.py</code>,
+<code>paze_vystup.py</code>, <code>zdroj/pevnost/ukoly/paze.json</code>.</p>"""
 
 NASTAVCE_ZAP = "function r11PickupToolItems(pose){\n  if(!r11Pieces){"
 NASTAVCE_VYP = "function r11PickupToolItems(pose){\n  if(window.H22_BEZ_NASTAVCU!==false)return [];   // etapa 2 pevnosti: úchopové nástavce zrušeny, ruka bere přímo\n  if(!r11Pieces){"

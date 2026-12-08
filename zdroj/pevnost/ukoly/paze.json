@@ -1,0 +1,601 @@
+{
+ "8": {
+  "ram": "r11_clear_L_shoulder_pitch_ram",
+  "zatizeni": {
+   "F": 18.06,
+   "Mb": 1.107,
+   "Mx": 0.497,
+   "kloub": "Rameno · boční zdvih"
+  },
+  "puvodni_objem_cm3": 39.58685624107553,
+  "varianty": [
+   {
+    "provoz": {
+     "vm_995": 22.38218497063502,
+     "sz_995_xyz": [
+      20.81570883303415,
+      14.36135736934541,
+      11.029526703626342
+     ],
+     "vm_max": 194.65414504212308,
+     "s_napric": 11.029526703626342
+    },
+    "posun_mm": 5.119131291858452,
+    "natoceni_deg": 3.83941426245692,
+    "mezni": {
+     "vm_995": 27.94560234261947,
+     "sz_995_xyz": [
+      25.871738758028656,
+      16.597475780960114,
+      14.017115507942655
+     ],
+     "vm_max": 267.26213672491247,
+     "s_napric": 14.017115507942655
+    },
+    "prvku": 261400,
+    "uzly_vetknuti": 2463,
+    "uzly_zatizeni": 1339,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": false,
+     "mezni_vm": false,
+     "mezni_napric": false,
+     "posun": false,
+     "natoceni": false
+    },
+    "krok": 0,
+    "objem_cm3": 43.841813451244604,
+    "hmotnost_plna_g": 55.679103083080655,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 8.518133523356337,
+     "sz_995_xyz": [
+      8.57564523986635,
+      4.562712430566743,
+      4.139289511562449
+     ],
+     "vm_max": 78.2687044946248,
+     "s_napric": 4.139289511562449
+    },
+    "posun_mm": 1.5356825685148459,
+    "natoceni_deg": 1.2825689229769737,
+    "mezni": {
+     "vm_995": 10.867705796422705,
+     "sz_995_xyz": [
+      10.90933389817067,
+      5.860635591476129,
+      5.576127894281695
+     ],
+     "vm_max": 83.89908607096906,
+     "s_napric": 5.576127894281695
+    },
+    "prvku": 282962,
+    "uzly_vetknuti": 3222,
+    "uzly_zatizeni": 1893,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": false
+    },
+    "krok": 1,
+    "objem_cm3": 56.05328676861447,
+    "hmotnost_plna_g": 71.18767419614038,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 4.0468641600948985,
+     "sz_995_xyz": [
+      3.9327695025581173,
+      2.712963335631494,
+      1.904774200032162
+     ],
+     "vm_max": 60.975354401881,
+     "s_napric": 1.904774200032162
+    },
+    "posun_mm": 0.6210117386354322,
+    "natoceni_deg": 0.6446426592909061,
+    "mezni": {
+     "vm_995": 5.4915799641065215,
+     "sz_995_xyz": [
+      5.523654586539319,
+      3.6877481366929334,
+      2.656621275187428
+     ],
+     "vm_max": 91.12447562292772,
+     "s_napric": 2.656621275187428
+    },
+    "prvku": 307431,
+    "uzly_vetknuti": 2855,
+    "uzly_zatizeni": 2092,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": false
+    },
+    "krok": 2,
+    "objem_cm3": 68.9616806964728,
+    "hmotnost_plna_g": 87.58133448452047,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 2.8852689260996462,
+     "sz_995_xyz": [
+      2.597372200830214,
+      1.722946364713632,
+      1.4555981698682756
+     ],
+     "vm_max": 48.9505374004186,
+     "s_napric": 1.4555981698682756
+    },
+    "posun_mm": 0.3486277945586847,
+    "natoceni_deg": 0.3327073748960003,
+    "mezni": {
+     "vm_995": 3.549102557769334,
+     "sz_995_xyz": [
+      3.207632805335936,
+      2.151981036458296,
+      1.786327207967875
+     ],
+     "vm_max": 73.74164433686191,
+     "s_napric": 1.786327207967875
+    },
+    "prvku": 347893,
+    "uzly_vetknuti": 3316,
+    "uzly_zatizeni": 2077,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "krok": 3,
+    "objem_cm3": 72.89314166271778,
+    "hmotnost_plna_g": 92.57428991165159,
+    "splneno": true
+   }
+  ],
+  "vybrano": 3
+ },
+ "9": {
+  "ram": "r11_clear_L_shoulder_roll_ram",
+  "zatizeni": {
+   "F": 18.92,
+   "Mb": 0.42,
+   "Mx": 1.052,
+   "kloub": "Loket"
+  },
+  "puvodni_objem_cm3": null,
+  "varianty": [
+   {
+    "provoz": {
+     "vm_995": 19.21263301521089,
+     "sz_995_xyz": [
+      11.820380080594877,
+      17.440053864916358,
+      9.634758334926042
+     ],
+     "vm_max": 147.19589273710756,
+     "s_napric": 9.634758334926042
+    },
+    "posun_mm": 2.853594360607382,
+    "natoceni_deg": 1.2215317943146442,
+    "mezni": {
+     "vm_995": 23.47753880782593,
+     "sz_995_xyz": [
+      13.284001216572392,
+      20.874086705753527,
+      11.976047458246875
+     ],
+     "vm_max": 183.22853582473158,
+     "s_napric": 11.976047458246875
+    },
+    "prvku": 262057,
+    "uzly_vetknuti": 2997,
+    "uzly_zatizeni": 1667,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": false,
+     "posun": false,
+     "natoceni": false
+    },
+    "krok": 0,
+    "objem_cm3": 34.21328715677059,
+    "hmotnost_plna_g": 43.45087468909865,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 10.212629535132578,
+     "sz_995_xyz": [
+      3.7970312297475255,
+      10.025970702761443,
+      4.621513804368433
+     ],
+     "vm_max": 112.07956019154769,
+     "s_napric": 3.7970312297475255
+    },
+    "posun_mm": 1.0440741640782987,
+    "natoceni_deg": 0.3837332092698753,
+    "mezni": {
+     "vm_995": 11.998775687722556,
+     "sz_995_xyz": [
+      4.21383679151271,
+      11.842961061967397,
+      5.582582898291345
+     ],
+     "vm_max": 132.8647315961247,
+     "s_napric": 4.21383679151271
+    },
+    "prvku": 390927,
+    "uzly_vetknuti": 4467,
+    "uzly_zatizeni": 2562,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 1,
+    "objem_cm3": 42.11718000097802,
+    "hmotnost_plna_g": 53.48881860124209,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 3.2072575282884497,
+     "sz_995_xyz": [
+      1.6159578298232815,
+      2.761601607075446,
+      1.5415713200642527
+     ],
+     "vm_max": 29.202936003514985,
+     "s_napric": 1.5415713200642527
+    },
+    "posun_mm": 0.2539955962322189,
+    "natoceni_deg": 0.14867757644745214,
+    "mezni": {
+     "vm_995": 3.71937187385941,
+     "sz_995_xyz": [
+      1.8970896450031085,
+      3.2485265219038912,
+      1.8241326659482973
+     ],
+     "vm_max": 34.39778725434252,
+     "s_napric": 1.8241326659482973
+    },
+    "prvku": 461669,
+    "uzly_vetknuti": 4808,
+    "uzly_zatizeni": 3435,
+    "smer_tisku": "z",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "krok": 2,
+    "objem_cm3": 51.11941457065827,
+    "hmotnost_plna_g": 64.921656504736,
+    "splneno": true
+   }
+  ],
+  "vybrano": 2
+ },
+ "10": {
+  "ram": "r8_L_elbow_ram",
+  "zatizeni": {
+   "F": 18.92,
+   "Mb": 0.0,
+   "Mx": 0.0,
+   "kloub": "dlaň (opora při přelezu) a čelist (hák 0,75 kg)"
+  },
+  "puvodni_objem_cm3": 33.0197859192663,
+  "varianty": [
+   {
+    "provoz": {
+     "vm_995": 12.4031244229986,
+     "sz_995_xyz": [
+      4.237105293156492,
+      4.492815298302423,
+      12.665597621193982
+     ],
+     "vm_max": 57.851085358614625,
+     "s_napric": 4.237105293156492
+    },
+    "posun_mm": 4.170914112528321,
+    "natoceni_deg": 0.7873286594661472,
+    "mezni": {
+     "vm_995": 12.4031244229986,
+     "sz_995_xyz": [
+      4.237105293156492,
+      4.492815298302423,
+      12.665597621193982
+     ],
+     "vm_max": 57.851085358614625,
+     "s_napric": 4.237105293156492
+    },
+    "prvku": 207260,
+    "uzly_vetknuti": 2495,
+    "uzly_zatizeni": 433,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": false
+    },
+    "krok": 0,
+    "objem_cm3": 36.54357521049018,
+    "hmotnost_plna_g": 46.41034051732254,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 5.043829789231902,
+     "sz_995_xyz": [
+      2.203449040345269,
+      2.115700104534317,
+      5.2071261097692885
+     ],
+     "vm_max": 32.81935622187201,
+     "s_napric": 2.115700104534317
+    },
+    "posun_mm": 1.6206933513886572,
+    "natoceni_deg": 0.21136374631875962,
+    "mezni": {
+     "vm_995": 5.043829789231902,
+     "sz_995_xyz": [
+      2.203449040345269,
+      2.115700104534317,
+      5.2071261097692885
+     ],
+     "vm_max": 32.81935622187201,
+     "s_napric": 2.115700104534317
+    },
+    "prvku": 281283,
+    "uzly_vetknuti": 3898,
+    "uzly_zatizeni": 335,
+    "smer_tisku": "y",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 1,
+    "objem_cm3": 45.2988393707814,
+    "hmotnost_plna_g": 57.52952600089238,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 3.0326297523383734,
+     "sz_995_xyz": [
+      1.3933743039493915,
+      1.3312291204007975,
+      3.155057105038413
+     ],
+     "vm_max": 21.2034692019802,
+     "s_napric": 1.3312291204007975
+    },
+    "posun_mm": 0.9213093263034968,
+    "natoceni_deg": 0.2250885263867771,
+    "mezni": {
+     "vm_995": 3.0326297523383734,
+     "sz_995_xyz": [
+      1.3933743039493915,
+      1.3312291204007975,
+      3.155057105038413
+     ],
+     "vm_max": 21.2034692019802,
+     "s_napric": 1.3312291204007975
+    },
+    "prvku": 302117,
+    "uzly_vetknuti": 3581,
+    "uzly_zatizeni": 467,
+    "smer_tisku": "y",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 2,
+    "objem_cm3": 56.578173425775454,
+    "hmotnost_plna_g": 71.85428025073483,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 2.2423534618896173,
+     "sz_995_xyz": [
+      0.9947294596324139,
+      1.0183063236952792,
+      2.268227571311801
+     ],
+     "vm_max": 14.177270989199233,
+     "s_napric": 0.9947294596324139
+    },
+    "posun_mm": 0.6261061075433874,
+    "natoceni_deg": 0.16743151206888002,
+    "mezni": {
+     "vm_995": 2.2423534618896173,
+     "sz_995_xyz": [
+      0.9947294596324139,
+      1.0183063236952792,
+      2.268227571311801
+     ],
+     "vm_max": 14.177270989199233,
+     "s_napric": 0.9947294596324139
+    },
+    "prvku": 308617,
+    "uzly_vetknuti": 2834,
+    "uzly_zatizeni": 417,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 3,
+    "objem_cm3": 68.85224426364425,
+    "hmotnost_plna_g": 87.44235021482821,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 2.109824435359073,
+     "sz_995_xyz": [
+      0.9195731555187143,
+      0.9402155282173771,
+      2.096281740165194
+     ],
+     "vm_max": 14.387699209175327,
+     "s_napric": 0.9195731555187143
+    },
+    "posun_mm": 0.5636095372877087,
+    "natoceni_deg": 0.15092225495771155,
+    "mezni": {
+     "vm_995": 2.109824435359073,
+     "sz_995_xyz": [
+      0.9195731555187143,
+      0.9402155282173771,
+      2.096281740165194
+     ],
+     "vm_max": 14.387699209175327,
+     "s_napric": 0.9195731555187143
+    },
+    "prvku": 306154,
+    "uzly_vetknuti": 2556,
+    "uzly_zatizeni": 410,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 4,
+    "objem_cm3": 72.54457903524163,
+    "hmotnost_plna_g": 92.13161537475686,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 1.9878844703594327,
+     "sz_995_xyz": [
+      0.8627574491925885,
+      0.9023002088941932,
+      1.9188144011528647
+     ],
+     "vm_max": 10.208392287831995,
+     "s_napric": 0.8627574491925885
+    },
+    "posun_mm": 0.5096719342782413,
+    "natoceni_deg": 0.1620171025150924,
+    "mezni": {
+     "vm_995": 1.9878844703594327,
+     "sz_995_xyz": [
+      0.8627574491925885,
+      0.9023002088941932,
+      1.9188144011528647
+     ],
+     "vm_max": 10.208392287831995,
+     "s_napric": 0.8627574491925885
+    },
+    "prvku": 296122,
+    "uzly_vetknuti": 2385,
+    "uzly_zatizeni": 416,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "krok": 5,
+    "objem_cm3": 75.90164980410512,
+    "hmotnost_plna_g": 96.39509525121352,
+    "splneno": false
+   },
+   {
+    "provoz": {
+     "vm_995": 2.0028461738929493,
+     "sz_995_xyz": [
+      0.8075648827281346,
+      0.8971541787341172,
+      1.861874898281167
+     ],
+     "vm_max": 14.762322948003169,
+     "s_napric": 0.8075648827281346
+    },
+    "posun_mm": 0.4912542249070555,
+    "natoceni_deg": 0.22436351374888583,
+    "mezni": {
+     "vm_995": 2.0028461738929493,
+     "sz_995_xyz": [
+      0.8075648827281346,
+      0.8971541787341172,
+      1.861874898281167
+     ],
+     "vm_max": 14.762322948003169,
+     "s_napric": 0.8075648827281346
+    },
+    "prvku": 294154,
+    "uzly_vetknuti": 1986,
+    "uzly_zatizeni": 250,
+    "smer_tisku": "x",
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "krok": 6,
+    "objem_cm3": 79.37139139454997,
+    "hmotnost_plna_g": 100.80166707107848,
+    "splneno": true
+   }
+  ],
+  "vybrano": 6
+ }
+}

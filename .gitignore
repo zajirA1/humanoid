@@ -7,3 +7,4 @@ __pycache__/
 web/soukrome/prepocty.json
 web/app/tisk/*
 !web/app/tisk/emil/
+!web/app/tisk/pevnost/
