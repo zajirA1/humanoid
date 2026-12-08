@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 1,
+ "etapa_hotova": "1b",
  "etapy": [
   {
    "n": 0,
@@ -16,8 +16,8 @@
   {
    "n": "1b",
    "nazev": "Vstání po pádu",
-   "obsah": "nový pohyb vstání z lehu na břiše i na zádech, jeho zatížení a serva; ochrana při pádu (chrániče, vypnutí serv)",
-   "stav": "čeká"
+   "obsah": "vstání z lehu na břiše přes čtyři opěrné polohy (statika + MuJoCo, serva do 40 %, v dřepu povolit ramena); z lehu na zádech převalení – jen naplánováno",
+   "stav": "nasazeno"
   },
   {
    "n": 2,

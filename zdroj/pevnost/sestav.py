@@ -7,7 +7,7 @@ import sys, json, html as H, re
 from pathlib import Path
 TU = Path(__file__).resolve().parent; ROOT = TU.parents[1]
 sys.path.insert(0, str(ROOT / 'kontrola' / 'pevnost')); import kriteria as K
-VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0'), 'EMIL H22 / R16 · APLIKACE 0.12.0')
+VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0'), 'EMIL H22 / R16 · APLIKACE 0.13.0')
 ZAC, KON = '<!--H22-PEVNOST-->', '<!--/H22-PEVNOST-->'
 PRED = '<section id="revR16"'
 def cz(x, d=1): return f'{x:.{d}f}'.replace('.', ',')
@@ -41,6 +41,7 @@ def graf(dily):
 
 UKOL_NAZEV = {'prelez': 'Přelez schodu 21 cm', 'chuze': 'Chůze po rovině (silnější kyčle)', 'otoceni': 'Otočení na místě o 90°', 'sed': 'Sed s oporou',
               'zved_0': 'Zvednutí ze země, bez břemene', 'zved_1500': 'Zvednutí ze země, 1,5 kg', 'zved_3000': 'Zvednutí ze země, 3 kg', 'zved_3500': 'Zvednutí ze země, 3,5 kg'}
+UKOL_NAZEV2 = dict(UKOL_NAZEV, vstavani='Vstání po pádu')
 def sekce_ukoly():
     D = ROOT / 'zdroj/pevnost/ukoly'
     if not D.exists(): return ''
@@ -59,7 +60,7 @@ def sekce_ukoly():
     for j, v in env.items():
         if not j.endswith(' · L') and j not in ('Otáčení krku', 'Předklon hlavy'): continue
         er += (f'<tr><th scope="row">{H.escape(j.replace(" · L", ""))}</th><td class="num">{cz(v["F"])}</td><td class="num">{cz(v["Mb"],2)}</td><td class="num">{cz(v["tau"],2)}</td>'
-               f'<td class="num">{cz(v["jmen"],2)}</td><td>{H.escape(UKOL_NAZEV.get(v["Mbk"], v["Mbk"]))}</td></tr>')
+               f'<td class="num">{cz(v["jmen"],2)}</td><td>{H.escape(UKOL_NAZEV2.get(v["Mbk"], v["Mbk"]))}</td></tr>')
     pad = json.loads((D / 'pad.json').read_text(encoding='utf-8')); pr = ''
     sm = {'dopredu': 'dopředu', 'dozadu': 'dozadu', 'vlevo': 'na levý bok', 'vpravo': 'na pravý bok'}
     for s_ in ('dopredu', 'dozadu', 'vlevo', 'vpravo'):
@@ -82,8 +83,32 @@ přepadne dopředu. Skutečná mez bude nižší: rozhodne úchop servem XL330 v
 <p class="muted">Při pádu na bok dopadne nejdřív paže a celý ráz jde přes ramenní servo (s chráničem 0,5 kN a 40 N·m, tvrdě 2 kN a 150 N·m). To žádný tištěný
 úchyt ani převodovka serva nevydrží. Proto: chrániče ramen, hrudi a zad budou přišroubované k rámu trupu a dopadnou dřív než paže, takže ráz půjde do trupu;
 při detekci pádu se serva povolí. Trup se dimenzuje na sílu chrániče (etapa 4). Simulace dopadu je hrubá (obálky článků jako kvádry), čísla jsou řádový odhad.</p>
-<p class="muted">Zatím nespočítáno: vstání po pádu potřebuje nový pohyb – je to samostatná etapa 1b. Podklady: <code>zdroj/pevnost/ukoly</code>, skripty
-<code>kontrola/pevnost/zatizeni_ukolu.py</code>, <code>pad.py</code>, <code>export_pohybu.py</code>.</p>"""
+{sekce_vstavani(D)}
+<p class="muted">Podklady: <code>zdroj/pevnost/ukoly</code>, skripty <code>kontrola/pevnost/zatizeni_ukolu.py</code>, <code>pad.py</code>, <code>vstavani.py</code>,
+<code>export_pohybu.py</code>.</p>"""
+
+def sekce_vstavani(D):
+    f = D / 'vstavani.json'
+    if not f.exists(): return ''
+    rows = ''
+    for v in json.loads(f.read_text(encoding='utf-8')):
+        if not v['mozna']:
+            rows += f'<tr><th scope="row">{H.escape(v["faze"])}</th><td>{H.escape(v["dotyky"])}</td><td colspan="4"><span class="pv-no">poloha nenalezena</span></td></tr>'; continue
+        p = v['parametry']
+        uhly = f'rameno {p["sh"]}°, loket {p["el"]}°, kyčel {p["hip"]}°, koleno {p["knee"]}°, kotník {p["ank"]}°'
+        rows += (f'<tr><th scope="row">{H.escape(v["faze"])}</th><td>{H.escape(v["dotyky"])}</td><td>{uhly}</td>'
+                 f'<td class="num">{round(v["vyuziti_statika"]*100)} %</td><td class="num">{round(v["vyuziti_mujoco"]*100)} %<br><small>{H.escape(v["kloub_mujoco"])}</small></td>'
+                 f'<td class="num">{cz(v["naklon_po_usazeni_deg"])}°</td></tr>')
+    return f"""<h4>Vstání po pádu (etapa 1b)</h4>
+<p>Z lehu na břiše vstane robot přes čtyři opěrné polohy: odlepení hrudníku (lokty pokrčené), klik s nataženýma rukama, kolena pod boky a dřep s dlaněmi na zemi;
+z dřepu se postaví stejně jako na konci zvedání ze země (kyčel 36 %). Každou polohu jsem vybral z mřížky úhlů tak, aby dlaně a holeně nebo chodidla ležely na podlaze
+(do 3 mm), nic jiného podlahy nedosáhlo, statika simulátoru měla řešení a serva byla co nejméně vytížená. Pak jsem polohu usadil v MuJoCo se servy držícími úhly
+a změřil vnitřní síly.</p>
+<div class="pv-scroll"><table><thead><tr><th>Poloha</th><th>Opora</th><th>Úhly (levá strana, pravá zrcadlově)</th><th>Servo – statika</th><th>Servo – MuJoCo</th><th>Náklon po usazení</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted"><b>Ověřené:</b> všechny čtyři polohy existují a serva je udrží; síly v kloubech jsou menší než při chůzi a přelezu, obálka zatížení se nezměnila
+(nejvíc rameno 7 N, ohyb 0,3 N·m). <b>Odhad:</b> statika dělí váhu mezi opory optimálně, MuJoCo podle tuhosti serv; u dřepu s dlaněmi na zemi vychází v MuJoCo
+rameno 86 %, protože pevně držené ruce a nohy se o zem přetlačují – v té fázi se mají ramenům snížit momentové meze (povolit). Přechody mezi polohami jsou pomalé,
+setrvačnost jsem nepočítal. Vstání z lehu na zádech = převalení na břicho švihem paže a nohy; jen naplánované, nespočítané – zatížení je menší než u kliku.</p>"""
 
 def sekce():
     E = json.loads((TU / 'etapy.json').read_text(encoding='utf-8')); A = json.loads((TU / 'audit-R16.json').read_text(encoding='utf-8')); M = K.MEZE
