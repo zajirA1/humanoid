@@ -7,7 +7,7 @@ import sys, json, html as H, re
 from pathlib import Path
 TU = Path(__file__).resolve().parent; ROOT = TU.parents[1]
 sys.path.insert(0, str(ROOT / 'kontrola' / 'pevnost')); import kriteria as K
-VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0', 'EMIL H22 / R16 · APLIKACE 0.13.0', 'EMIL H22 / R16 · APLIKACE 0.14.0'), 'EMIL H22 / R16 · APLIKACE 0.15.0')
+VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0', 'EMIL H22 / R16 · APLIKACE 0.13.0', 'EMIL H22 / R16 · APLIKACE 0.14.0', 'EMIL H22 / R16 · APLIKACE 0.15.0'), 'EMIL H22 / R16 · APLIKACE 0.16.0')
 ZAC, KON = '<!--H22-PEVNOST-->', '<!--/H22-PEVNOST-->'
 PRED = '<section id="revR16"'
 def cz(x, d=1): return f'{x:.{d}f}'.replace('.', ',')
@@ -146,6 +146,7 @@ bez úchopových nástavců; materiál PETG.</p>
 {sekce_ukoly()}
 {sekce_ruka()}
 {sekce_paze()}
+{sekce_trup()}
 <h3>Stav nosných rámů R16 (audit 7. 12. 2026)</h3>
 {graf(A['dily'])}
 <div class="pv-scroll"><table><thead><tr><th>Rám</th><th>Nese</th><th>Slabé místo</th><th>Tah napříč vrstvami při přelezu, MPa</th><th>Provozní stav ({cz(K.FAKTOR_PROVOZ)}×), MPa</th><th>Hodnocení</th></tr></thead><tbody>{dl}</tbody></table></div>
@@ -173,7 +174,8 @@ def sekce_paze():
         rows += (f'<tr><th scope="row">{H.escape(v["nazev"])}<br><small>ram-{int(L):02d} / ram-{int(L) + 10:02d}</small></th>'
                  f'<td class="num">{cz(p["provoz"]["vm_995"])} / {cz(p["provoz"]["s_napric"])}<br><b>{cz(n["provoz"]["vm_995"])} / {cz(n["provoz"]["s_napric"])}</b></td>'
                  f'<td class="num">{cz(p["mezni"]["vm_995"])} / {cz(p["mezni"]["s_napric"])}<br><b>{cz(n["mezni"]["vm_995"])} / {cz(n["mezni"]["s_napric"])}</b></td>'
-                 f'<td class="num">{cz(p["posun_mm"],2)} mm, {cz(p["natoceni_deg"],2)}°<br><b>{cz(n["posun_mm"],2)} mm, {cz(n["natoceni_deg"],2)}°</b></td>'
+                 f'<td class="num">{cz(p["posun_mm"],2)} mm, {cz(p["natoceni_deg"],2)}°<br><b>{cz(n["posun_mm"],2)} mm, {cz(n["natoceni_deg"],2)}°</b>'
+                 + (f'<br><small>jemná síť: {cz(v["jemna_sit"]["posun_mm"],2)} mm, {cz(v["jemna_sit"]["natoceni_deg"],2)}°</small>' if v.get('jemna_sit') else '') + '</td>'
                  f'<td class="num">{cz(p["objem_cm3"],0)}<br><b>{cz(v["objem_cm3"],0)}</b></td><td>{ok}<br><small>{osa[n["smer_tisku"]]}</small><br>{odkazy}</td></tr>')
         obr += (f'<figure class="pv-fig"><img alt="{H.escape(v["nazev"])} – R16 červeně, nový modře" src="data:image/png;base64,{v["nahled"]}" '
                 f'style="max-width:100%;height:auto"><figcaption class="muted">{H.escape(v["nazev"])}: R16 červeně, zesílený modře (levá strana).</figcaption></figure>')
@@ -189,6 +191,8 @@ mezní stav s blokovacím momentem serva; zatížení se vnáší průchozím š
 <th>Objem, cm³</th><th>Výsledek, tisk</th></tr></thead><tbody>{rows}</tbody></table></div>
 {obr}
 <p class="muted"><b>Ověřené výpočtem:</b> všechny tři rámy splní pevnost v provozu i v mezním stavu a tuhost; tah napříč vrstvami platí pro uvedený směr tisku.
+Dodatečně ověřeno sítí s 370–450 tisíci prvky (v etapě 4 jsem zjistil, že se velikost prvků dosud neomezovala): předloktí tam vyšlo na 0,52 mm, proto jsem ho zesílil
+o další 7 cm³ (0,44 mm na jemné síti); ostatní rámy vyhověly beze změny.
 Rámy R16 ve stejném výpočtu nevyhovují (posun pouzdra serva 2,9–5,1 mm). Odstup 2 mm od ostatních dílů platí ve všech 1 284 polohách.
 <b>Cena:</b> rámy jedné paže jsou o {cz(dv,0)} cm³ objemnější – při tisku s 5 obvody a 40 % výplní asi o {cz(dv*1.27*0.7,0)} g, obě paže asi {cz(2*dv*1.27*0.7,0)} g
 (robot 3,03 kg, rezerva na celé přepracování 10 %). Těžší předloktí přidá servu ramene při předpažení asi 0,1 N·m – ověří etapa 7.
@@ -197,6 +201,56 @@ Rámy R16 ve stejném výpočtu nevyhovují (posun pouzdra serva 2,9–5,1 mm). 
 tisknout plně. Do simulátoru a jeho 3D modelu nové rámy zatím nejsou (zobrazuje se R16); oficiální kontrola mezer, hmotnosti a dynamiky s nimi proběhne v etapě 7
 spolu s novým katalogem. STL jsou v souřadnicích článku robota (mm), pravé jsou zrcadlené levé. Podklady: <code>kontrola/pevnost/paze.py</code>,
 <code>paze_vystup.py</code>, <code>zdroj/pevnost/ukoly/paze.json</code>.</p>"""
+
+def sekce_trup():
+    f = ROOT / 'zdroj/pevnost/ukoly/trup.json'; fv = ROOT / 'zdroj/pevnost/ukoly/trup-vystup.json'
+    if not f.exists() or not fv.exists(): return ''
+    T = json.loads(f.read_text(encoding='utf-8')); V = json.loads(fv.read_text(encoding='utf-8')); M = K.MEZE
+    r0 = T['varianty'][0]; rp = [r for r in T['varianty'] if r['krok'] == T['vybrano_pevnost']][0]; fj = T['overeni_jemnou_siti']
+    rmax = T['varianty'][-1]; kr = T['kryty']
+    def tuh(r):
+        t = [x for x in r['tuhost'].values()]; return max(x['posun_mm'] for x in t), max(x['natoceni_deg'] for x in t)
+    ix = 'xyz'.index(rp['smer_tisku'])
+    def radek(nazev, A, B, C, objem, pozn=''):
+        tp, tn = tuh(B)
+        c = f'{cz(C["mezni"]["vm_995"])} / {cz(C["mezni"]["sz_995_xyz"][ix])}' if C else '–'
+        return (f'<tr><th scope="row">{nazev}</th><td class="num">{cz(A["provoz"]["vm_995"])}</td>'
+                f'<td class="num">{cz(B["provoz"]["vm_995"])} / {cz(B["provoz"]["sz_995_xyz"][ix])}</td><td class="num">{cz(B["mezni"]["vm_995"])} / {cz(B["mezni"]["sz_995_xyz"][ix])}</td>'
+                f'<td class="num">{c}</td><td class="num">{cz(tp, 1)} mm, {cz(tn, 1)}°</td><td class="num">{cz(objem, 0)}</td><td>{pozn}</td></tr>')
+    rows = (radek('R16', r0['A'], r0['B'], r0['C'], r0['objem_cm3'], '<span class="pv-no">nevyhovuje</span>')
+            + radek('Pevnostní varianta', rp['A'], rp['B'], rp['C'], rp['objem_cm3'], '<span class="pv-ok">pevnost ano</span>, <span class="pv-no">tuhost ne</span>')
+            + radek('totéž, jemnější síť', fj['A'], fj['B'], None, rp['objem_cm3'], 'ověření')
+            + radek(f'dorůstání dál (krok {rmax["krok"]})', rmax['A'], rmax['B'], rmax['C'], rmax['objem_cm3'], '<span class="pv-no">tuhost pořád ne</span>'))
+    k0 = kr['varianty'][0]; k3 = kr['varianty'][-1]; kf = kr['overeni_k3']
+    tp, tn = tuh(fj['B']); tk, tkn = tuh(kf['B']); tk0, _ = tuh(k0['B'])
+    dv = rp['objem_cm3'] - r0['objem_cm3']
+    fpz = ROOT / 'zdroj/pevnost/ukoly/paze-vystup.json'
+    dpaze = sum(v['objem_cm3'] - v['puvodni']['objem_cm3'] for v in json.loads(fpz.read_text(encoding='utf-8')).values()) if fpz.exists() else 0
+    return f"""<h3>Trup (etapa 4) · rozpracováno</h3>
+<p>Rám trupu nese obě ramenní serva, obě serva kyčlí, servo krku, baterii a řízení. Spočítal jsem ho stejným postupem jako paže: volný prostor v {T['poloh']} polohách
+(odstup 2 mm), vlastní díly trupu 0,5 mm, přístup ke šroubům pouzder. Úchyt serva je průchozí šroub a dosedací plochy pouzdra v kapse rámu. Nejdřív jsem z rámu odebral
+{cz(T['odebrano_kolize_cm3'], 1)} cm³ materiálu, který dnes zasahuje do vlastních dílů – zbytek přetvoření rámu posunem ramenních serv (to bylo 8 varování rozpisu mezer).
+Zatížení: <b>A</b> opora v obou kyčlích (ramena, krk, baterie), <b>B</b> stoj na jedné noze (vetknutí stojné kyčle, druhá kyčel nese švihovou nohu, ramena, krk, baterie),
+<b>C</b> pád přes chránič na bok, předek a záda (podíl síly chrániče, který musí projít trupem do nohou).</p>
+<div class="pv-scroll"><table><thead><tr><th>Rám</th><th>A provoz, MPa</th><th>B provoz: von Mises / napříč</th><th>B mezní</th><th>C pád (mezní)</th>
+<th>Tuhost B: úchyt ramene proti stojné kyčli</th><th>Objem, cm³</th><th>Výsledek</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted">Meze: provoz {cz(M['provoz_vm'],1)} / {cz(M['provoz_z'],0)} MPa, mezní stav {cz(M['mezni_vm'],1)} / {cz(M['mezni_z'],0)} MPa (napříč vrstvami pro tisk osou {rp['smer_tisku']} svisle),
+tuhost {cz(M['posun_mm'],1)} mm a {cz(M['natoceni_deg'],1)}°.</p>
+<figure class="pv-fig"><img alt="Trup – R16 červeně, pevnostní varianta modře" src="data:image/png;base64,{V['nahled']}" style="max-width:100%;height:auto">
+<figcaption class="muted">Trup: R16 červeně, pevnostní varianta modře.</figcaption></figure>
+<p><b>Výsledek:</b> rám trupu R16 je v pevnosti i tuhosti nejslabší díl robota – ve stoji na jedné noze se úchyt ramene vychýlí o desítky milimetrů a napětí je čtyřnásobek meze.
+Dorůstáním do volného prostoru vznikla <b>pevnostní varianta</b>, která unese provoz, mezní stav i pád přes chránič, ale <b>tuhost nesplní</b>: úchyt ramene se ve stoji na jedné noze
+vychýlí o {cz(tp, 1)} mm a {cz(tn, 1)}° místo 0,5 mm a 0,5°. Je o {cz(dv, 0)} cm³ objemnější (asi {cz(dv * 1.27 * 0.7, 0)} g tiskem) – s pažemi už robot přibral asi
+{cz(dv * 1.27 * 0.7 + 2 * dpaze * 1.27 * 0.7, 0)} g, víc než rezerva 10 % (asi 300 g). Dalším dorůstáním tuhost nedosáhnu: při {cz(rmax['objem_cm3'], 0)} cm³ (3,3× R16) je pořád nad mezí.</p>
+<p><b>Uzavřená skříň:</b> když jsem hrudní a zádový kryt počítal jako nosné (přišroubované k rámu), kleslo ve stoji na jedné noze napětí z {cz(r0['B']['provoz']['vm_995'], 0)}
+na {cz(k0['B']['provoz']['vm_995'], 0)} MPa a výchylka z {cz(tuh(r0['B'])[0], 0)} na {cz(tk0, 0)} mm, aniž přibyl materiál (hrubá síť). Správná cesta k tuhému a lehkému trupu je tedy
+skříň: rám a kryty jako jeden nosný celek. Dorůstání ji ale navrhnout neumí (po dorůstání na {cz(k3['objem_cm3'], 0)} cm³ vyhoví pevnost jen těsně a výchylka je {cz(tk, 1)} mm) –
+potřebuje nový návrh v CAD. <b>Jak dál, rozhodne majitel</b> (skříň, nebo přijmout pevnostní variantu a uvolnit tuhost trupu).</p>
+<p class="muted"><b>Ověřené:</b> čísla v tabulce z MKP (tetgen + scikit-fem); pevnostní variantu jsem přepočítal na 3,5× jemnější síti – napětí vzrostlo o 14 %, výchylka o 20 %, pevnost
+pořád vyhovuje. <b>Oprava metody:</b> při tom jsem zjistil, že omezení velikosti prvků v síťovači se dosud neuplatňovalo (o hustotě sítě rozhodovala jen kvalita prvků);
+od teď se ověřuje i jemnou sítí. <b>Odhad:</b> plný materiál, chrániče zatím jen jako síla na plošku rámu, mezery s novým trupem ověří až oficiální kontrola v etapě 7.
+STL pevnostní varianty (<a href="index.php?data=tisk-pevnost&amp;file={H.escape(V['soubor'])}" download>{H.escape(V['soubor'])}</a>, souřadnice trupu, mm) je jen na zkoušku
+sestavení – na ostrý tisk čeká rozhodnutí. Podklady: <code>kontrola/pevnost/trup.py</code>, <code>trup_vystup.py</code>, <code>zdroj/pevnost/ukoly/trup.json</code>.</p>"""
 
 NASTAVCE_ZAP = "function r11PickupToolItems(pose){\n  if(!r11Pieces){"
 NASTAVCE_VYP = "function r11PickupToolItems(pose){\n  if(window.H22_BEZ_NASTAVCU!==false)return [];   // etapa 2 pevnosti: úchopové nástavce zrušeny, ruka bere přímo\n  if(!r11Pieces){"

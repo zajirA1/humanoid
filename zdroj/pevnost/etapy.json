@@ -28,14 +28,14 @@
   {
    "n": 3,
    "nazev": "Paže",
-   "obsah": "rámy ramene, bočního ramene a předloktí zesílené do volného prostoru (1 284 poloh, odstup 2 mm), MKP: provoz i mezní stav a tuhost vyhovují; +89 cm³ na paži; STL ke stažení",
+   "obsah": "rámy ramene, bočního ramene a předloktí zesílené do volného prostoru (1 284 poloh, odstup 2 mm), MKP: provoz i mezní stav a tuhost vyhovují; +96 cm³ na paži (ověřeno i jemnou sítí); STL ke stažení",
    "stav": "nasazeno"
   },
   {
    "n": 4,
    "nazev": "Trup",
-   "obsah": "nový rám trupu s úchyty ramen, krku, kyčlí, baterie a řízení, bez automatického přetvoření",
-   "stav": "čeká"
+   "obsah": "rám trupu R16 spočítán (nejslabší díl); pevnostní varianta unese provoz, mezní stav i pád přes chránič, tuhost ve stoji na jedné noze nesplní (4,5 mm místo 0,5 mm); uzavřená skříň (nosné kryty) je správný směr – čeká na rozhodnutí majitele",
+   "stav": "probíhá"
   },
   {
    "n": 5,

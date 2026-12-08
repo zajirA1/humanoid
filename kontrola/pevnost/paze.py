@@ -25,6 +25,7 @@ ODSTUP_POHYB = 2.0
 ODSTUP_VLASTNI = 0.5
 RO_PETG = 1.27e-3  # g/mm³
 STALL = 3 * 0.980665
+REZ_SITE = 0.9   # hrubá síť hledání podceňuje posun až o 20 % (ověřeno jemnou sítí) – tuhost se hledá s rezervou
 ZATIZENI = {   # nejhorší ze všech úkolů, horší strana (zdroj/pevnost/ukoly, bez zrušených nástavců): F N, Mb N·m, Mx N·m
     8: dict(F=18.06, Mb=1.107, Mx=0.497, kloub='Rameno · boční zdvih'),
     9: dict(F=18.92, Mb=0.420, Mx=1.052, kloub='Loket'),
@@ -187,7 +188,16 @@ def mkp(m, fix_pts, zat_pts, stred, osa, Z, puvodni=None):
     r = X[lon] - stred; Ic = np.eye(3) * (r * r).sum() - r.T @ r
     sig = []; dis = []
     from scipy.sparse.linalg import factorized
-    volne = np.setdiff1d(np.arange(basis.N), D); Kc = Kk[volne][:, volne].tocsc(); res = factorized(Kc)
+    volne = np.setdiff1d(np.arange(basis.N), D); Kc = Kk[volne][:, volne]
+    print('  prvků', mesh.t.shape[1], 'neznámých', len(volne), flush=True)
+    if len(volne) > 250000:   # velká síť: iterační řešič (AMG + CG s tuhými pohyby), přímý rozklad by se nevešel do paměti
+        import pyamg
+        from scipy.sparse.linalg import cg
+        Kc = Kc.tocsr(); ml = pyamg.smoothed_aggregation_solver(Kc, B=tuhe_pohyby(X, basis, volne), max_coarse=2000); Mp = ml.aspreconditioner(cycle='V')
+        def res(b_):
+            return cg(Kc, b_, M=Mp, rtol=1e-8, maxiter=1000)[0]
+    else:
+        res = factorized(Kc.tocsc())
     for k in range(6):
         Fv = np.zeros(3); Mv = np.zeros(3)
         if k < 3: Fv[k] = 1.0
@@ -225,6 +235,15 @@ def mkp(m, fix_pts, zat_pts, stred, osa, Z, puvodni=None):
     vmk = [np.sqrt(0.5 * ((S_[:, 0, 0] - S_[:, 1, 1]) ** 2 + (S_[:, 1, 1] - S_[:, 2, 2]) ** 2 + (S_[:, 2, 2] - S_[:, 0, 0]) ** 2) + 3 * (S_[:, 0, 1] ** 2 + S_[:, 1, 2] ** 2 + S_[:, 0, 2] ** 2)) for S_ in sig]
     out['_pole'] = (cen, np.sqrt(sum((wF if k < 3 else wM) ** 2 * vmk[k] ** 2 for k in range(6))), far)
     return out
+
+def tuhe_pohyby(X, basis, volne):
+    # 6 tuhých pohybů (posuny a natočení) na volných neznámých – blízký nulový prostor pro AMG
+    B = np.zeros((basis.N, 6)); c = X - X.mean(0)
+    for ax in range(3): B[basis.nodal_dofs[ax], ax] = 1.0
+    B[basis.nodal_dofs[1], 3], B[basis.nodal_dofs[2], 3] = -c[:, 2], c[:, 1]
+    B[basis.nodal_dofs[0], 4], B[basis.nodal_dofs[2], 4] = c[:, 2], -c[:, 0]
+    B[basis.nodal_dofs[0], 5], B[basis.nodal_dofs[1], 5] = -c[:, 1], c[:, 0]
+    return B[volne]
 
 def skew_stack(r):
     # u_i = θ × r_i  →  lineární soustava pro θ
@@ -276,7 +295,7 @@ def splneno(r):
     r['provoz']['s_napric'] = r['provoz']['sz_995_xyz'][k]; r['mezni']['s_napric'] = r['mezni']['sz_995_xyz'][k]
     r['kriteria'] = dict(provoz_vm=r['provoz']['vm_995'] <= M['provoz_vm'], provoz_napric=r['provoz']['s_napric'] <= M['provoz_z'],
                          mezni_vm=r['mezni']['vm_995'] <= M['mezni_vm'], mezni_napric=r['mezni']['s_napric'] <= M['mezni_z'],
-                         posun=r['posun_mm'] <= M['posun_mm'], natoceni=r['natoceni_deg'] <= M['natoceni_deg'])
+                         posun=r['posun_mm'] <= REZ_SITE * M['posun_mm'], natoceni=r['natoceni_deg'] <= REZ_SITE * M['natoceni_deg'])
     return all(r['kriteria'].values())
 
 def zatez_body(items, L, ramL):
@@ -290,7 +309,7 @@ def zatez_body(items, L, ramL):
     return pts, None, None
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('--ram', default='8,9,10'); a.add_argument('--kroky', type=int, default=8); a.add_argument('--vystup'); a.add_argument('--stl')
+    a = argparse.ArgumentParser(); a.add_argument('--ram', default='8,9,10'); a.add_argument('--kroky', type=int, default=8); a.add_argument('--start'); a.add_argument('--vystup'); a.add_argument('--stl')
     x = a.parse_args(); data, items = nacti(); Q = polohy(data); mriz = rozsahy(Q); Pm = np.array(data['P'])
     vysl = json.loads(Path(x.vystup).read_text()) if x.vystup and Path(x.vystup).exists() else {}
     for L in map(int, x.ram.split(',')):
@@ -314,7 +333,10 @@ def main():
         pz = pristup(items, L, lo, shape)
         zakaz = pz if zakaz is None else (zakaz | pz)
         _, volno = zesil(occ, vl, pohyb, lo, shape, 0.0, zakaz)
-        new, rows = adaptivni(occ, volno, lo, fix, zat, stred, osa, Z, kroky=x.kroky, stl=x.stl, L=L)
+        start = occ
+        if x.start:   # pokračovat z uloženého výsledku (voxely), např. po zpřísnění kritéria
+            z_ = np.load(x.start); assert np.allclose(z_['lo'], lo); start = z_['new']
+        new, rows = adaptivni(start, volno, lo, fix, zat, stred, osa, Z, kroky=x.kroky, stl=x.stl, L=L)
         np.savez_compressed(f'/tmp/paze_ram_{L}.npz', new=new, lo=lo)
         import trimesh
         m0 = trimesh.Trimesh(ramL['v'], ramL['f'])

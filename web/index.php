@@ -93,7 +93,7 @@ if (($_GET['data'] ?? '') === 'tisk-pevnost') {
     // zesílené nosné rámy z pevnostních etap (STL), jen po přihlášení
     if (empty($_SESSION['ok'])) { http_response_code(403); exit; }
     $nazev = $_GET['file'] ?? '';
-    if (!is_string($nazev) || !preg_match('/^ram-[0-9]{2}-[lp]-etapa[0-9]+\.stl$/', $nazev)) { http_response_code(404); exit; }
+    if (!is_string($nazev) || !preg_match('/^ram-[0-9]{2}(-[lp])?-etapa[0-9]+\.stl$/', $nazev)) { http_response_code(404); exit; }
     $cesta = __DIR__ . '/app/tisk/pevnost/' . $nazev;
     if (!is_file($cesta)) { http_response_code(404); exit; }
     header('Content-Type: model/stl');

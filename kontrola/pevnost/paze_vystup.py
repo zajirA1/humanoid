@@ -55,7 +55,8 @@ def main():
         v0 = abs(m0.volume) / 1000 if m0.is_watertight else r.get('puvodni_objem_cm3')
         out[str(L)] = dict(nazev=NAZEV[L], krok=vyb['krok'], splneno=bool(vyb.get('splneno')), puvodni=var[0], nove=vyb,
                            objem_cm3=float(m1.volume / 1000), puvodni_objem_cm3=v0, tloustka=tloustka(m1),
-                           soubory=[fl.name, fp.name], nahled=nahled(m0, m1), vodotesny=bool(m1.is_watertight))
+                           soubory=[fl.name, fp.name], nahled=nahled(m0, m1), vodotesny=bool(m1.is_watertight),
+                           jemna_sit=r.get('overeni_jemnou_siti'))
         print(L, fl.name, round(m1.volume / 1000, 1), 'cm³', out[str(L)]['tloustka'], 'vodotěsný', m1.is_watertight)
     Path(ROOT / 'zdroj/pevnost/ukoly/paze-vystup.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
