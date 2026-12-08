@@ -3,14 +3,16 @@
 U každého posunutého kloubu j se rám nosného článku (rodič j) v okolí pouzdra serva, páky a vidlice posune spolu
 se servem o d a rám hnaného článku (j) v okolí páky a vidlice o d − E (E nese kinematika). Oblast = obálka (AABB)
 těchto dílů v původní poloze (souřadnice článku v základní poloze) rozšířená o R0; za ní posun plynule klesá k nule na vzdálenosti R = max(R_MIN, K·|posun|),
-takže se rám nepřeloží (spád posunu je nejvýš 1/K). Posuny od více kloubů se sčítají.
+takže se rám nepřeloží: smoothstep má největší spád 1,5/R, tedy nejvýš 1,5/K = 0,5 a stěna ve směru posunu
+se stlačí nebo natáhne nejvýš na polovinu (do 2026-12 bylo K = 1,6 → spád 0,94, stěny trupu R16 se ztenčily až na 0,11×).
+Posuny od více kloubů se sčítají. Pro tisk nosných dílů přetvoření nestačí – posun serva o víc než pár mm řeší nový úchyt.
 Zjednodušení: tvar rámu se jen plynule přetvoří (žádné nové žebro ani výřez), tloušťka stěn v přechodu se mění.
 Není to díl k tisku; střety přetvořeného rámu s ostatními díly hlásí kontrola (rozpis.py).
 """
 import numpy as np
 R0 = 5.0       # mm kolem obálky dílů serva, kde se rám posouvá celý (stejně jako r14Ram.R0 v r14ui.js)
 R_MIN = 25.0   # mm nejkratší přechod
-K = 1.6        # přechod nejméně 1,6 × posun
+K = 3.0        # přechod nejméně 3 × posun: smoothstep má největší spád 1,5/R, takže stěna se stlačí nejvýš na polovinu
 
 def _hladke(t):
     t = np.clip(t, 0.0, 1.0); return 1.0 - t * t * (3.0 - 2.0 * t)

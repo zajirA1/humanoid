@@ -96,10 +96,181 @@
  ],
  "sousedni": [
   {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Otáčení krku (XL0)",
+   "druh": "pevně na rámu",
+   "mm": 0.0,
+   "mm_pred": 0.15,
+   "cas_s": null,
+   "stav": "nový dotyk"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Otáčení krku (XL5)",
+   "druh": "pevně na rámu",
+   "mm": 0.0,
+   "mm_pred": 0.4,
+   "cas_s": null,
+   "stav": "nový dotyk"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Otáčení krku (XL13)",
+   "druh": "pevně na rámu",
+   "mm": 0.0,
+   "mm_pred": 0.25,
+   "cas_s": null,
+   "stav": "nový dotyk"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: baterie_obalka (baterie_obalka)",
+   "druh": "pevně na rámu",
+   "mm": 0.0,
+   "mm_pred": 0.6,
+   "cas_s": null,
+   "stav": "nový dotyk"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: rizeni_obalka (rizeni_obalka)",
+   "druh": "pevně na rámu",
+   "mm": 0.0,
+   "mm_pred": 0.5,
+   "cas_s": null,
+   "stav": "nový dotyk"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Kyčel · otočení · L (ST0)",
+   "druh": "pevně na rámu",
+   "mm": 0.24,
+   "mm_pred": 0.3,
+   "cas_s": null,
+   "stav": "blíž pod 2 mm"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Kyčel · otočení · P (ST0)",
+   "druh": "pevně na rámu",
+   "mm": 0.24,
+   "mm_pred": 0.3,
+   "cas_s": null,
+   "stav": "blíž pod 2 mm"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Otáčení krku (XL4)",
+   "druh": "pevně na rámu",
+   "mm": 1.44,
+   "mm_pred": 1.65,
+   "cas_s": null,
+   "stav": "blíž pod 2 mm"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt chest (r12_r8_chest)",
+   "druh": "pevně na rámu",
+   "mm": 0.55,
+   "mm_pred": 0.0,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt back (r12_r8_back)",
+   "druh": "pevně na rámu",
+   "mm": 1.09,
+   "mm_pred": 0.0,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Kyčel · otočení · L (ST4)",
+   "druh": "pevně na rámu",
+   "mm": 2.05,
+   "mm_pred": 2.11,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Kyčel · otočení · P (ST4)",
+   "druh": "pevně na rámu",
+   "mm": 2.05,
+   "mm_pred": 2.11,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt chest_fitting (r8_chest_fitting)",
+   "druh": "pevně na rámu",
+   "mm": 2.5,
+   "mm_pred": 0.0,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt rear_rib_l (r8_rear_rib_l)",
+   "druh": "pevně na rámu",
+   "mm": 2.82,
+   "mm_pred": 2.48,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt rear_rib_r (r8_rear_rib_r)",
+   "druh": "pevně na rámu",
+   "mm": 2.82,
+   "mm_pred": 2.48,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt vent_l1 (r8_vent_l1)",
+   "druh": "pevně na rámu",
+   "mm": 3.4,
+   "mm_pred": 4.88,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt vent_r1 (r8_vent_r1)",
+   "druh": "pevně na rámu",
+   "mm": 3.4,
+   "mm_pred": 4.88,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt vent_l0 (r8_vent_l0)",
+   "druh": "pevně na rámu",
+   "mm": 3.41,
+   "mm_pred": 4.88,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt vent_r0 (r8_vent_r0)",
+   "druh": "pevně na rámu",
+   "mm": 3.41,
+   "mm_pred": 4.88,
+   "cas_s": null,
+   "stav": "blíž"
+  },
+  {
    "a": "levé rameno: páka serva Rameno · předozadní pohyb · L (r8_horn_screws)",
    "b": "trup: rám (r12_trup_ram)",
    "druh": "v pohybu kloubu",
-   "mm": 2.62,
+   "mm": 3.92,
    "mm_pred": 4.18,
    "cas_s": 130.7,
    "stav": "blíž"
@@ -108,9 +279,27 @@
    "a": "pravé rameno: páka serva Rameno · předozadní pohyb · P (r8_horn_screws)",
    "b": "trup: rám (r12_trup_ram)",
    "druh": "v pohybu kloubu",
-   "mm": 2.63,
+   "mm": 3.92,
    "mm_pred": 4.18,
    "cas_s": 83.7,
+   "stav": "blíž"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: kryt back_fitting (r8_back_fitting)",
+   "druh": "pevně na rámu",
+   "mm": 5.01,
+   "mm_pred": 0.0,
+   "cas_s": null,
+   "stav": "dál"
+  },
+  {
+   "a": "trup: rám (r12_trup_ram)",
+   "b": "trup: servo Otáčení krku (XL6)",
+   "druh": "pevně na rámu",
+   "mm": 9.53,
+   "mm_pred": 10.0,
+   "cas_s": null,
    "stav": "blíž"
   },
   {
@@ -260,42 +449,6 @@
   {
    "a": "trup: rám (r12_trup_ram)",
    "b": "trup: pasek_baterie (pasek_baterie)",
-   "druh": "pevně na rámu",
-   "mm": 0.0,
-   "mm_pred": 0.0,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt chest (r12_r8_chest)",
-   "druh": "pevně na rámu",
-   "mm": 0.0,
-   "mm_pred": 0.0,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt back (r12_r8_back)",
-   "druh": "pevně na rámu",
-   "mm": 0.0,
-   "mm_pred": 0.0,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt chest_fitting (r8_chest_fitting)",
-   "druh": "pevně na rámu",
-   "mm": 0.0,
-   "mm_pred": 0.0,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt back_fitting (r8_back_fitting)",
    "druh": "pevně na rámu",
    "mm": 0.0,
    "mm_pred": 0.0,
@@ -619,15 +772,6 @@
   },
   {
    "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Otáčení krku (XL0)",
-   "druh": "pevně na rámu",
-   "mm": 0.15,
-   "mm_pred": 0.15,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
    "b": "trup: servo Kyčel · otočení · L (ST2)",
    "druh": "pevně na rámu",
    "mm": 0.22,
@@ -659,15 +803,6 @@
    "druh": "pevně na rámu",
    "mm": 0.23,
    "mm_pred": 0.23,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Otáčení krku (XL13)",
-   "druh": "pevně na rámu",
-   "mm": 0.25,
-   "mm_pred": 0.25,
    "cas_s": null,
    "stav": "beze změny"
   },
@@ -763,55 +898,10 @@
   },
   {
    "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Kyčel · otočení · L (ST0)",
-   "druh": "pevně na rámu",
-   "mm": 0.3,
-   "mm_pred": 0.3,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Kyčel · otočení · P (ST0)",
-   "druh": "pevně na rámu",
-   "mm": 0.3,
-   "mm_pred": 0.3,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Otáčení krku (XL5)",
-   "druh": "pevně na rámu",
-   "mm": 0.4,
-   "mm_pred": 0.4,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
    "b": "trup: servo Otáčení krku (XL7)",
    "druh": "pevně na rámu",
    "mm": 0.45,
    "mm_pred": 0.45,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: rizeni_obalka (rizeni_obalka)",
-   "druh": "pevně na rámu",
-   "mm": 0.5,
-   "mm_pred": 0.5,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: baterie_obalka (baterie_obalka)",
-   "druh": "pevně na rámu",
-   "mm": 0.6,
-   "mm_pred": 0.6,
    "cas_s": null,
    "stav": "beze změny"
   },
@@ -849,15 +939,6 @@
    "mm": 1.05,
    "mm_pred": 1.05,
    "cas_s": 146.3,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Otáčení krku (XL4)",
-   "druh": "pevně na rámu",
-   "mm": 1.65,
-   "mm_pred": 1.65,
-   "cas_s": null,
    "stav": "beze změny"
   },
   {
@@ -908,24 +989,6 @@
   {
    "a": "trup: servo Rameno · předozadní pohyb · P (ST4)",
    "b": "trup: rám (r12_trup_ram)",
-   "druh": "pevně na rámu",
-   "mm": 2.11,
-   "mm_pred": 2.11,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Kyčel · otočení · L (ST4)",
-   "druh": "pevně na rámu",
-   "mm": 2.11,
-   "mm_pred": 2.11,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: servo Kyčel · otočení · P (ST4)",
    "druh": "pevně na rámu",
    "mm": 2.11,
    "mm_pred": 2.11,
@@ -1002,24 +1065,6 @@
    "mm": 2.42,
    "mm_pred": 2.42,
    "cas_s": 21.3,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt rear_rib_l (r8_rear_rib_l)",
-   "druh": "pevně na rámu",
-   "mm": 2.48,
-   "mm_pred": 2.48,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt rear_rib_r (r8_rear_rib_r)",
-   "druh": "pevně na rámu",
-   "mm": 2.48,
-   "mm_pred": 2.48,
-   "cas_s": null,
    "stav": "beze změny"
   },
   {
@@ -1266,42 +1311,6 @@
    "stav": "beze změny"
   },
   {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt vent_l0 (r8_vent_l0)",
-   "druh": "pevně na rámu",
-   "mm": 4.88,
-   "mm_pred": 4.88,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt vent_l1 (r8_vent_l1)",
-   "druh": "pevně na rámu",
-   "mm": 4.88,
-   "mm_pred": 4.88,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt vent_r0 (r8_vent_r0)",
-   "druh": "pevně na rámu",
-   "mm": 4.88,
-   "mm_pred": 4.88,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
-   "a": "trup: rám (r12_trup_ram)",
-   "b": "trup: kryt vent_r1 (r8_vent_r1)",
-   "druh": "pevně na rámu",
-   "mm": 4.88,
-   "mm_pred": 4.88,
-   "cas_s": null,
-   "stav": "beze změny"
-  },
-  {
    "a": "levé rameno: páka serva Rameno · předozadní pohyb · L (r8_horn_idler)",
    "b": "trup: servo Rameno · předozadní pohyb · L (ST4)",
    "druh": "v pohybu kloubu",
@@ -1536,6 +1545,15 @@
    "stav": "beze změny"
   }
  ],
- "varovani": [],
- "poznamka": "Jmenovitá geometrie sítí dílů v polohách výchozího pohybu (6 Hz); mezi polohami může být mezera menší. Rám je přizpůsobený posunu serva plynulým přetvořením (kontrola/ram.py) – skutečný díl bude jiný, výsledek je odhad."
+ "varovani": [
+  "trup: rám (r12_trup_ram) × trup: servo Otáčení krku (XL0) (pevně na rámu): dotyk (předtím 0.2 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: servo Otáčení krku (XL4) (pevně na rámu): 1.4 mm (předtím 1.6 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: servo Otáčení krku (XL5) (pevně na rámu): dotyk (předtím 0.4 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: servo Otáčení krku (XL13) (pevně na rámu): dotyk (předtím 0.2 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: servo Kyčel · otočení · L (ST0) (pevně na rámu): 0.2 mm (předtím 0.3 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: servo Kyčel · otočení · P (ST0) (pevně na rámu): 0.2 mm (předtím 0.3 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: baterie_obalka (baterie_obalka) (pevně na rámu): dotyk (předtím 0.6 mm) – zkontrolovat úchyt serva vůči rámu",
+  "trup: rám (r12_trup_ram) × trup: rizeni_obalka (rizeni_obalka) (pevně na rámu): dotyk (předtím 0.5 mm) – zkontrolovat úchyt serva vůči rámu"
+ ],
+ "poznamka": "Jmenovitá geometrie sítí dílů v polohách výchozího pohybu (6 Hz); mezi polohami může být mezera menší. Rám je přizpůsobený posunu serva plynulým přetvořením (kontrola/ram.py, od 0.11 přechod nejméně 3× posun, aby se stěny nestlačily) – u trupu R16 tím přechod sahá k servu krku, kyčlím, baterii a řízení. Skutečný nový úchyt vznikne v etapě 4."
 }

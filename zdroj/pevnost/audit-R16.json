@@ -1,0 +1,158 @@
+{
+ "revize": "R16",
+ "zdroj": "vypocty/pevnost-2026-12-07 (MKP tiskových STL, přelez 210 mm v běžném tempu, MuJoCo cfrc_int)",
+ "hmotnost_kg": 3.03,
+ "klouby": [
+  {
+   "kloub": "Kotník · boční náklon",
+   "sila_N": 29.1,
+   "ohyb_Nm": 1.72,
+   "servo_Nm": 0.78,
+   "mez_Nm": 0.980665,
+   "vyuziti": 80
+  },
+  {
+   "kloub": "Kotník · předozadní pohyb",
+   "sila_N": 26.5,
+   "ohyb_Nm": 0.83,
+   "servo_Nm": 1.57,
+   "mez_Nm": 1.569064,
+   "vyuziti": 100
+  },
+  {
+   "kloub": "Koleno",
+   "sila_N": 23.3,
+   "ohyb_Nm": 0.84,
+   "servo_Nm": 1.57,
+   "mez_Nm": 1.569064,
+   "vyuziti": 100
+  },
+  {
+   "kloub": "Kyčel · předozadní pohyb",
+   "sila_N": 21.8,
+   "ohyb_Nm": 1.09,
+   "servo_Nm": 1.57,
+   "mez_Nm": 1.569064,
+   "vyuziti": 100
+  },
+  {
+   "kloub": "Kyčel · boční náklon",
+   "sila_N": 20.5,
+   "ohyb_Nm": 1.47,
+   "servo_Nm": 0.78,
+   "mez_Nm": 2.24152,
+   "vyuziti": 35
+  },
+  {
+   "kloub": "Kyčel · otočení",
+   "sila_N": 20.4,
+   "ohyb_Nm": 1.25,
+   "servo_Nm": 0.73,
+   "mez_Nm": 0.980665,
+   "vyuziti": 74
+  },
+  {
+   "kloub": "Loket",
+   "sila_N": 18.9,
+   "ohyb_Nm": 0.42,
+   "servo_Nm": 0.82,
+   "mez_Nm": 0.980665,
+   "vyuziti": 83
+  },
+  {
+   "kloub": "Rameno · boční zdvih",
+   "sila_N": 18.1,
+   "ohyb_Nm": 1.11,
+   "servo_Nm": 0.52,
+   "mez_Nm": 0.980665,
+   "vyuziti": 53
+  },
+  {
+   "kloub": "Rameno · předozadní pohyb",
+   "sila_N": 17.2,
+   "ohyb_Nm": 1.06,
+   "servo_Nm": 0.98,
+   "mez_Nm": 0.980665,
+   "vyuziti": 100
+  }
+ ],
+ "dily": [
+  {
+   "nazev": "Stehenní rám u kolena",
+   "kod": "ram-04 / ram-14",
+   "nese": "koleno a celý bérec",
+   "misto": "připoj serva kolena",
+   "mpa": 89.3,
+   "sz": 56.5,
+   "pozn": "hrubší síť, číslo méně přesné"
+  },
+  {
+   "nazev": "Rám trupu u ramenních serv",
+   "kod": "ram-22",
+   "nese": "obě ramena, krk, kyčle",
+   "misto": "stěny u ramenních serv ztenčené přetvořením z 0.8",
+   "mpa": 79.7,
+   "sz": 63.0,
+   "pozn": ""
+  },
+  {
+   "nazev": "Vidlice předozadní kyčle",
+   "kod": "ram-03 / ram-13",
+   "nese": "stehno, koleno, bérec",
+   "misto": "kořen vidlice u serva",
+   "mpa": 51.7,
+   "sz": 24.5,
+   "pozn": ""
+  },
+  {
+   "nazev": "Rám kotníku",
+   "kod": "ram-06 / ram-16",
+   "nese": "chodidlo, kontakt se zemí",
+   "misto": "uložení bočního náklonu",
+   "mpa": 38.3,
+   "sz": 43.5,
+   "pozn": ""
+  },
+  {
+   "nazev": "Rám bočního ramene u lokte",
+   "kod": "ram-09 / ram-19",
+   "nese": "předloktí a ruku",
+   "misto": "připoj serva lokte",
+   "mpa": 26.5,
+   "sz": 14.0,
+   "pozn": ""
+  },
+  {
+   "nazev": "Rám předozadního ramene",
+   "kod": "ram-08 / ram-18",
+   "nese": "celou paži",
+   "misto": "dva pásky 7 × 3,8 mm, spodní tištěný na podpěrách",
+   "mpa": 24.6,
+   "sz": 32.1,
+   "pozn": "díl, který praskl při odlamování podpěr"
+  },
+  {
+   "nazev": "Rám předloktí",
+   "kod": "ram-10 / ram-20",
+   "nese": "ruku",
+   "misto": "–",
+   "mpa": 0.2,
+   "sz": 0.1,
+   "pozn": ""
+  },
+  {
+   "nazev": "Rám otáčení krku",
+   "kod": "ram-00",
+   "nese": "hlavu",
+   "misto": "–",
+   "mpa": 0.1,
+   "sz": 0.0,
+   "pozn": ""
+  }
+ ],
+ "nespocitano": [
+  "Bércový rám (ram-05 / ram-15): síť se nepodařilo spolehlivě vytvořit",
+  "Rám otočné kyčle (ram-02 / ram-12): jen bodová špička v ostrém koutě, výsledek neprůkazný",
+  "Chodidla, hlava a prsty: v modelu za nimi není další kloub, zatížení se počítá v etapě 1"
+ ]
+}

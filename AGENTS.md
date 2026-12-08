@@ -49,6 +49,13 @@ Repozitář obsahuje sestavené `web/app/emil-h22.html`. Pro reprodukci vezmi vs
 
 Tiskový katalog patří jen k výchozí geometrii R16. Sestavuje se z vydané stránky a modelu nástrojem `zdroj/tisk/generuj.py`; v produkci ho po přihlášení vydává `index.php`. Konkrétní meze kolizí, odchylky a dokončení jednotlivých profilů jsou v `zdroj/revize/R16/tempo-schodu.json`.
 
+## Pevnost nosných dílů
+
+Plán přepracování po etapách (0–8) je v oddílu Pevnost na stránce (`zdroj/pevnost/sestav.py`, data `zdroj/pevnost/etapy.json`, `audit-R16.json`)
+a kritéria v `kontrola/pevnost/kriteria.py` (PETG 40/15 MPa; provoz 1,5× simulace s rezervou 3, mezní stav blokovací moment s rezervou 1,5;
+tuhost 0,5 mm / 0,5°; tisk stěny ≥ 3 mm). Audit R16: `vypocty/pevnost-2026-12-07`. Tištěné rámy R16 nevyhovují – jen na zkoušku sestavení.
+Úchopové nástavce se ruší (ruka bere přímo). Po každé etapě nasadit (pokyn majitele 8. 12. 2026).
+
 ## Nová revize z úpravy kloubů
 
 Workflow *Nová revize* (`.github/workflows/nova-revize.yml`, vstup = označení prošlého plného přepočtu) spustí
@@ -56,7 +63,7 @@ Workflow *Nová revize* (`.github/workflows/nova-revize.yml`, vstup = označení
 převezme přizpůsobený pohyb (`pohyb.json` z přepočtu), spustí plnou kontrolu s `--vychozi`, přestaví `web/app/emil-h22.html`
 (posunutá serva, rám přizpůsobený posunu, oddíl revize nahoře, verze aplikace +0,1) a commitne do `main`. Podklady revize jsou
 v `zdroj/revize/R<N>/` (vč. `rozpis.json`; do stránky ho vkládá `zdroj/revize/rozpis_stranka.py`). Po commitu spustí workflow Kontrola. Nic nenasazuje; kopii stránky na e2 `revize/H22/R<N>/` a předání dělá Claude/GPT. Smí ho spustit Claude/GPT
-na pokyn majitele. Úpravy v panelu se k zapečeným posunům přičítají (`r14engine.mergeEdits`, `prizpusob.js`). **Rám se posunu serva přizpůsobí sám** – okolí pouzdra, páky a vidlice se posune se servem a plynule přejde do zbytku rámu; stejný výpočet v kontrole (`kontrola/ram.py`, volá ho `nacti_geometrii` i `rozpis.py`) a v prohlížeči (`r14ui.js` `r14RamDeform`, i export 3MF). Konstanty R0/R_MIN/K musí být v obou stejné. Odhad mezer v prohlížeči (mračna bodů) přetvoření rámu nezná. Stránka R15 se staví
+na pokyn majitele. Úpravy v panelu se k zapečeným posunům přičítají (`r14engine.mergeEdits`, `prizpusob.js`). **Rám se posunu serva přizpůsobí sám** – okolí pouzdra, páky a vidlice se posune se servem a plynule přejde do zbytku rámu; stejný výpočet v kontrole (`kontrola/ram.py`, volá ho `nacti_geometrii` i `rozpis.py`) a v prohlížeči (`r14ui.js` `r14RamDeform`, i export 3MF). Konstanty R0/R_MIN/K musí být v obou stejné (od 0.11 K = 3: stěna se stlačí nejvýš na polovinu). Odhad mezer v prohlížeči (mračna bodů) přetvoření rámu nezná. Stránka R15 se staví
 ze zmrazených dat `zdroj/r15/data/`; další revize se nanášejí na hotovou stránku.
 
 ## Přepočet úpravy

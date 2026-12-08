@@ -14,7 +14,7 @@ const r14Zaklad=r14D.zaklad||{},r14MaZaklad=Object.keys(r14Zaklad).length>0,r14A
 let r14EffCache=null,r14EffVer=-1;function r14Eff(edits){if(edits!==r14Edits)return r14Eng.mergeEdits(r14Zaklad,edits);if(r14EffVer!==r14Ver){r14EffCache=r14Eng.mergeEdits(r14Zaklad,r14Edits);r14EffVer=r14Ver}return r14EffCache}
 // rám se přizpůsobí posunu serva (r14RamPlan níže); desky vidlice se pak nekreslí
 // var: render se může zavolat dřív, než skript dojde sem (hodnoty pak ještě nejsou, viz kontroly níže)
-var r14RamAuto=true,r14Ram={R0:5,RMIN:25,K:1.6},r14Key0=r9RenderItems.map(o=>o.key),r14RamCache={},r14BoxCache={},r14RamT=0,r14RamSig='';
+var r14RamAuto=true,r14Ram={R0:5,RMIN:25,K:3},r14Key0=r9RenderItems.map(o=>o.key),r14RamCache={},r14BoxCache={},r14RamT=0,r14RamSig='';
 const r14Mirror=j=>j>=2&&j<12?j+10:j>=12?j-10:j;
 const r14Zero=e=>!e||(!e.rot&&!e.carry&&Math.hypot(...e.d)<1e-6);
 // direction from the axis towards the bridge of the fork on the driven part (rest pose)

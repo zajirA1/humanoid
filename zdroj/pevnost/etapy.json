@@ -1,0 +1,11 @@
+{"etapa_hotova": 0, "etapy": [
+ {"n": 0, "nazev": "Nástroj a oddíl Pevnost", "obsah": "pevnostní kritéria a výpočet v repozitáři, oprava přetvoření rámu (stěna se už nestlačí pod polovinu), tento oddíl se stavem nosných dílů R16", "stav": "nasazeno"},
+ {"n": 1, "nazev": "Úkoly, zatížení, břemeno", "obsah": "chůze, zvednutí předmětu ze země, vstání po pádu a přelez v geometrii R16; zatížení kloubů v MuJoCo; největší břemeno se stávajícími servy; náraz při pádu", "stav": "čeká"},
+ {"n": 2, "nazev": "Ruka bez nástavců", "obsah": "zrušení úchopových nástavců; čelisti rámu předloktí a prstu, úchopová síla XL330, pružné plošky", "stav": "čeká"},
+ {"n": 3, "nazev": "Paže", "obsah": "nové rámy ramene, bočního ramene, předloktí a prstu (parametrický CAD), MKP, tuhost, tisk", "stav": "čeká"},
+ {"n": 4, "nazev": "Trup", "obsah": "nový rám trupu s úchyty ramen, krku, kyčlí, baterie a řízení, bez automatického přetvoření", "stav": "čeká"},
+ {"n": 5, "nazev": "Nohy", "obsah": "otočná kyčel, vidlice kyčle, stehno, bérec, kotník, chodidlo", "stav": "čeká"},
+ {"n": 6, "nazev": "Hlava a krk", "obsah": "rámy krku a hlavy, uchycení krytů", "stav": "čeká"},
+ {"n": 7, "nazev": "Celý robot", "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže", "stav": "čeká"},
+ {"n": 8, "nazev": "Vydání R17", "obsah": "revize R17, dokumentace, zkušební vzorky a zatěžovací zkouška skutečného tisku", "stav": "čeká"}
+]}
