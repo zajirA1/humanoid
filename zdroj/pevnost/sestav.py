@@ -7,7 +7,7 @@ import sys, json, html as H, re
 from pathlib import Path
 TU = Path(__file__).resolve().parent; ROOT = TU.parents[1]
 sys.path.insert(0, str(ROOT / 'kontrola' / 'pevnost')); import kriteria as K
-VERZE = ('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0')
+VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0'), 'EMIL H22 / R16 · APLIKACE 0.12.0')
 ZAC, KON = '<!--H22-PEVNOST-->', '<!--/H22-PEVNOST-->'
 PRED = '<section id="revR16"'
 def cz(x, d=1): return f'{x:.{d}f}'.replace('.', ',')
@@ -38,6 +38,53 @@ def graf(dily):
     o.append(f'<text x="{x0+w}" y="{y0+len(rows)*rh+28}" text-anchor="end" font-size="11" fill="#4c655a">von Mises, MPa (horní odhad, plný materiál)</text></svg>')
     return ''.join(o)
 
+
+UKOL_NAZEV = {'prelez': 'Přelez schodu 21 cm', 'chuze': 'Chůze po rovině (silnější kyčle)', 'otoceni': 'Otočení na místě o 90°', 'sed': 'Sed s oporou',
+              'zved_0': 'Zvednutí ze země, bez břemene', 'zved_1500': 'Zvednutí ze země, 1,5 kg', 'zved_3000': 'Zvednutí ze země, 3 kg', 'zved_3500': 'Zvednutí ze země, 3,5 kg'}
+def sekce_ukoly():
+    D = ROOT / 'zdroj/pevnost/ukoly'
+    if not D.exists(): return ''
+    rows = ''
+    for k in UKOL_NAZEV:
+        f = D / f'{k}.json'
+        if not f.exists(): continue
+        r = json.loads(f.read_text(encoding='utf-8'))
+        if r['uspech']: v = '<span class="pv-ok">doběhne</span>'
+        elif (r.get('naklon_max_deg') or 99) < 8: v = '<span class="pv-run">nespadne, ujede</span>'
+        else: v = '<span class="pv-no">spadne</span>'
+        rows += (f'<tr><th scope="row">{H.escape(UKOL_NAZEV[k])}</th><td>{v}</td><td class="num">{round(r["moment_max"]*100)} %</td><td>{H.escape(r.get("moment_kloub") or "")}</td>'
+                 f'<td class="num">{cz(r.get("odchylka_max_mm") or 0,0)} mm / {cz(r.get("naklon_max_deg") or 0)}°</td></tr>')
+    env = json.loads((D / 'obalka.json').read_text(encoding='utf-8'))
+    er = ''
+    for j, v in env.items():
+        if not j.endswith(' · L') and j not in ('Otáčení krku', 'Předklon hlavy'): continue
+        er += (f'<tr><th scope="row">{H.escape(j.replace(" · L", ""))}</th><td class="num">{cz(v["F"])}</td><td class="num">{cz(v["Mb"],2)}</td><td class="num">{cz(v["tau"],2)}</td>'
+               f'<td class="num">{cz(v["jmen"],2)}</td><td>{H.escape(UKOL_NAZEV.get(v["Mbk"], v["Mbk"]))}</td></tr>')
+    pad = json.loads((D / 'pad.json').read_text(encoding='utf-8')); pr = ''
+    sm = {'dopredu': 'dopředu', 'dozadu': 'dozadu', 'vlevo': 'na levý bok', 'vpravo': 'na pravý bok'}
+    for s_ in ('dopredu', 'dozadu', 'vlevo', 'vpravo'):
+        a = [x for x in pad if x['smer'] == s_ and not x['solref_obal']][0]; b = [x for x in pad if x['smer'] == s_ and x['solref_obal']][0]
+        ka = max(a['klouby'].items(), key=lambda kv: kv[1]['M']); kb = max(b['klouby'].items(), key=lambda kv: kv[1]['M'])
+        pr += (f'<tr><th scope="row">{sm[s_]}</th><td class="num">{cz(a["sila_kontaktu_N"],0)}</td><td class="num">{cz(b["sila_kontaktu_N"],0)}</td>'
+               f'<td>{H.escape(kb[0])}: {cz(kb[1]["F"],0)} N, {cz(kb[1]["M"],0)} N·m</td></tr>')
+    return f"""<h3>Úkoly a zatížení (etapa 1)</h3>
+<p>Pohyby přelezu, chůze, otočení, sedu a zvednutí ze země jsem přehrál v kontaktní simulaci MuJoCo s geometrií a hmotnostmi R16 (3,03 kg) a změřil vnitřní síly
+a momenty v každém kloubu. Chůze, otočení, sed a zvedání jsou pohyby stránky přepočtené na R16, s dopředným momentem ze statiky simulátoru; robot v nich jde
+bez zpětné vazby z IMU, proto chůze ujede o 48 mm od plánu, ale nespadne (náklon do 3,2°).</p>
+<div class="pv-scroll"><table><thead><tr><th>Úkol</th><th>Simulace</th><th>Nejvíc vytížené servo</th><th>Kloub</th><th>Odchylka / náklon</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted"><b>Největší břemeno se stávajícími servy:</b> 3 kg oběma rukama ze země (nejvíc kyčel 86 % jmenovitého momentu); se 3,5 kg robot hned na začátku
+přepadne dopředu. Skutečná mez bude nižší: rozhodne úchop servem XL330 v ruce (etapa 2) a pevnost paží. Paže a trup se dimenzují na 3 kg.</p>
+<h4>Obálka zatížení kloubů (nejhorší ze všech úkolů, horší strana)</h4>
+<div class="pv-scroll"><table><thead><tr><th>Kloub</th><th>Síla, N</th><th>Ohybový moment, N·m</th><th>Moment serva, N·m</th><th>Jmenovitý, N·m</th><th>Ohyb nejvíc při</th></tr></thead><tbody>{er}</tbody></table></div>
+<p class="muted">Pro provozní stav se tato obálka násobí 1,5; pro mezní stav se moment v ose nahradí blokovacím momentem serva.</p>
+<h4>Pád ze stoje</h4>
+<div class="pv-scroll"><table><thead><tr><th>Pád</th><th>Špička dopadu, tvrdě, N</th><th>Přes chránič 15 mm, N</th><th>Nejvíc zatížený kloub s chráničem</th></tr></thead><tbody>{pr}</tbody></table></div>
+<p class="muted">Při pádu na bok dopadne nejdřív paže a celý ráz jde přes ramenní servo (s chráničem 0,5 kN a 40 N·m, tvrdě 2 kN a 150 N·m). To žádný tištěný
+úchyt ani převodovka serva nevydrží. Proto: chrániče ramen, hrudi a zad budou přišroubované k rámu trupu a dopadnou dřív než paže, takže ráz půjde do trupu;
+při detekci pádu se serva povolí. Trup se dimenzuje na sílu chrániče (etapa 4). Simulace dopadu je hrubá (obálky článků jako kvádry), čísla jsou řádový odhad.</p>
+<p class="muted">Zatím nespočítáno: vstání po pádu potřebuje nový pohyb – je to samostatná etapa 1b. Podklady: <code>zdroj/pevnost/ukoly</code>, skripty
+<code>kontrola/pevnost/zatizeni_ukolu.py</code>, <code>pad.py</code>, <code>export_pohybu.py</code>.</p>"""
+
 def sekce():
     E = json.loads((TU / 'etapy.json').read_text(encoding='utf-8')); A = json.loads((TU / 'audit-R16.json').read_text(encoding='utf-8')); M = K.MEZE
     st = {'nasazeno': ('pv-ok', 'nasazeno'), 'probíhá': ('pv-run', 'probíhá'), 'čeká': ('', 'čeká')}
@@ -55,7 +102,7 @@ def sekce():
     return f"""{ZAC}
 {CSS}
 <section id="pevnost" aria-labelledby="pevnost-title">
-<h2 id="pevnost-title">Pevnost a příprava k tisku · etapa {E['etapa_hotova']} z 8</h2>
+<h2 id="pevnost-title">Pevnost a příprava k tisku · etapa {E['etapa_hotova']} z 8 hotová</h2>
 <p class="pv-warn"><b>Vytištěné nosné rámy R16 neunesou zatížení robota.</b> Používej je jen na zkoušku, jestli díly do sebe pasují. Šest z osmi spočítaných dvojic rámů
 přesahuje pevnost PETG napříč vrstvami už při běžném přelezu; rám předozadního ramene drží celou paži na dvou páscích 7 × 3,8 mm. Rámy se přepracují po etapách níže.</p>
 <h3>Etapy přepracování</h3>
@@ -71,6 +118,7 @@ bez úchopových nástavců; materiál PETG.</p>
 <tr><th scope="row">Funkce</th><td>celý robot</td><td>mezery a dynamika projdou kontrolou, serva v úkolech do jmenovitého momentu, hmotnost +{int(M['narust_hmotnosti']*100)} % nejvýš</td></tr>
 </tbody></table></div>
 <p class="muted">PETG počítám konzervativně: {cz(K.PETG['pevnost_vrstvy_MPa'],0)} MPa ve vrstvách, {cz(K.PETG['pevnost_napric_MPa'],0)} MPa napříč vrstvami, modul {cz(K.PETG['modul_MPa']/1000)} GPa.</p>
+{sekce_ukoly()}
 <h3>Stav nosných rámů R16 (audit 7. 12. 2026)</h3>
 {graf(A['dily'])}
 <div class="pv-scroll"><table><thead><tr><th>Rám</th><th>Nese</th><th>Slabé místo</th><th>Tah napříč vrstvami při přelezu, MPa</th><th>Provozní stav ({cz(K.FAKTOR_PROVOZ)}×), MPa</th><th>Hodnocení</th></tr></thead><tbody>{dl}</tbody></table></div>
@@ -87,8 +135,9 @@ Tištěný katalog R16 je historický podklad; nový katalog vznikne v etapě 7.
 
 def aplikuj(s):
     if VERZE[1] not in s:
-        if s.count(VERZE[0]) != 1: raise ValueError('neznámá verze stránky')
-        s = s.replace(VERZE[0], VERZE[1])
+        for stara in VERZE[0]:
+            if stara in s: s = s.replace(stara, VERZE[1]); break
+        else: raise ValueError('neznámá verze stránky')
     blok = sekce()
     if ZAC in s:
         s = re.sub(re.escape(ZAC) + r'.*?' + re.escape(KON), lambda _: blok, s, count=1, flags=re.S)
