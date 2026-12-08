@@ -1,5 +1,5 @@
 {
- "etapa_hotova": "1b",
+ "etapa_hotova": 2,
  "etapy": [
   {
    "n": 0,
@@ -22,13 +22,13 @@
   {
    "n": 2,
    "nazev": "Ruka bez nástavců",
-   "obsah": "zrušení úchopových nástavců; čelisti rámu předloktí a prstu, úchopová síla XL330, pružné plošky",
-   "stav": "čeká"
+   "obsah": "nástavce zrušené; čelisti 0–45 mm, síla XL330 2,3 N trvale (třením 0,47 kg oběma), zvednutí ze země hlubokým dřepem: 1 kg až do stoje, v dřepu 1,5 kg – nový návrhový náklad 1,5 kg za madlo",
+   "stav": "nasazeno"
   },
   {
    "n": 3,
    "nazev": "Paže",
-   "obsah": "nové rámy ramene, bočního ramene, předloktí a prstu (parametrický CAD), MKP, tuhost, tisk",
+   "obsah": "nové rámy ramene, bočního ramene, předloktí a prstu (parametrický CAD), MKP, tuhost, tisk; pevná čelist předloktí jako hák na 0,75 kg na ruku",
    "stav": "čeká"
   },
   {
@@ -52,7 +52,7 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže",
+   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce",
    "stav": "čeká"
   },
   {

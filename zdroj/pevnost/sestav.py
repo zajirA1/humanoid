@@ -7,7 +7,7 @@ import sys, json, html as H, re
 from pathlib import Path
 TU = Path(__file__).resolve().parent; ROOT = TU.parents[1]
 sys.path.insert(0, str(ROOT / 'kontrola' / 'pevnost')); import kriteria as K
-VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0'), 'EMIL H22 / R16 · APLIKACE 0.13.0')
+VERZE = (('EMIL H22 / R16 · APLIKACE 0.10.0', 'EMIL H22 / R16 · APLIKACE 0.11.0', 'EMIL H22 / R16 · APLIKACE 0.12.0', 'EMIL H22 / R16 · APLIKACE 0.13.0'), 'EMIL H22 / R16 · APLIKACE 0.14.0')
 ZAC, KON = '<!--H22-PEVNOST-->', '<!--/H22-PEVNOST-->'
 PRED = '<section id="revR16"'
 def cz(x, d=1): return f'{x:.{d}f}'.replace('.', ',')
@@ -41,7 +41,7 @@ def graf(dily):
 
 UKOL_NAZEV = {'prelez': 'Přelez schodu 21 cm', 'chuze': 'Chůze po rovině (silnější kyčle)', 'otoceni': 'Otočení na místě o 90°', 'sed': 'Sed s oporou',
               'zved_0': 'Zvednutí ze země, bez břemene', 'zved_1500': 'Zvednutí ze země, 1,5 kg', 'zved_3000': 'Zvednutí ze země, 3 kg', 'zved_3500': 'Zvednutí ze země, 3,5 kg'}
-UKOL_NAZEV2 = dict(UKOL_NAZEV, vstavani='Vstání po pádu')
+UKOL_NAZEV2 = dict(UKOL_NAZEV, vstavani='Vstání po pádu', zved_ruce='Zvednutí rukama bez nástavců')
 def sekce_ukoly():
     D = ROOT / 'zdroj/pevnost/ukoly'
     if not D.exists(): return ''
@@ -74,7 +74,7 @@ a momenty v každém kloubu. Chůze, otočení, sed a zvedání jsou pohyby str�
 bez zpětné vazby z IMU, proto chůze ujede o 48 mm od plánu, ale nespadne (náklon do 3,2°).</p>
 <div class="pv-scroll"><table><thead><tr><th>Úkol</th><th>Simulace</th><th>Nejvíc vytížené servo</th><th>Kloub</th><th>Odchylka / náklon</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="muted"><b>Největší břemeno se stávajícími servy:</b> 3 kg oběma rukama ze země (nejvíc kyčel 86 % jmenovitého momentu); se 3,5 kg robot hned na začátku
-přepadne dopředu. Skutečná mez bude nižší: rozhodne úchop servem XL330 v ruce (etapa 2) a pevnost paží. Paže a trup se dimenzují na 3 kg.</p>
+přepadne dopředu. Tato čísla platí s nástavci; bez nich musí robot do hlubšího dřepu a mez je 1,5 kg (etapa 2 níže).</p>
 <h4>Obálka zatížení kloubů (nejhorší ze všech úkolů, horší strana)</h4>
 <div class="pv-scroll"><table><thead><tr><th>Kloub</th><th>Síla, N</th><th>Ohybový moment, N·m</th><th>Moment serva, N·m</th><th>Jmenovitý, N·m</th><th>Ohyb nejvíc při</th></tr></thead><tbody>{er}</tbody></table></div>
 <p class="muted">Pro provozní stav se tato obálka násobí 1,5; pro mezní stav se moment v ose nahradí blokovacím momentem serva.</p>
@@ -144,6 +144,7 @@ bez úchopových nástavců; materiál PETG.</p>
 </tbody></table></div>
 <p class="muted">PETG počítám konzervativně: {cz(K.PETG['pevnost_vrstvy_MPa'],0)} MPa ve vrstvách, {cz(K.PETG['pevnost_napric_MPa'],0)} MPa napříč vrstvami, modul {cz(K.PETG['modul_MPa']/1000)} GPa.</p>
 {sekce_ukoly()}
+{sekce_ruka()}
 <h3>Stav nosných rámů R16 (audit 7. 12. 2026)</h3>
 {graf(A['dily'])}
 <div class="pv-scroll"><table><thead><tr><th>Rám</th><th>Nese</th><th>Slabé místo</th><th>Tah napříč vrstvami při přelezu, MPa</th><th>Provozní stav ({cz(K.FAKTOR_PROVOZ)}×), MPa</th><th>Hodnocení</th></tr></thead><tbody>{dl}</tbody></table></div>
@@ -158,7 +159,51 @@ Tištěný katalog R16 je historický podklad; nový katalog vznikne v etapě 7.
 </section>
 {KON}"""
 
+NASTAVCE_ZAP = "function r11PickupToolItems(pose){\n  if(!r11Pieces){"
+NASTAVCE_VYP = "function r11PickupToolItems(pose){\n  if(window.H22_BEZ_NASTAVCU!==false)return [];   // etapa 2 pevnosti: úchopové nástavce zrušeny, ruka bere přímo\n  if(!r11Pieces){"
+
+def sekce_ruka():
+    f = ROOT / 'zdroj/pevnost/ukoly/ruka.json'
+    if not f.exists(): return ''
+    r = json.loads(f.read_text(encoding='utf-8')); c = r['celisti']; S = r['sila']
+    sir = ''.join(f'<tr><td class="num">{x["q"]}°</td><td class="num">{cz(x["sirka_210"]) if x["sirka_210"] is not None else "–"}</td>'
+                  f'<td class="num">{cz(x["sirka_220"]) if x["sirka_220"] is not None else "–"}</td></tr>' for x in c['sirky'] if x['q'] >= -20 and x['sirka_220'] is not None)
+    nazvy = {'jmenovity': 'jmenovitý (trvale)', 'polovina_blokovaciho': 'polovina blokovacího (krátce)', 'blokovaci': 'blokovací (jen rázem)'}
+    sl = ''.join(f'<tr><th scope="row">{nazvy[k]}</th><td class="num">{cz(v["tau_Nm"],3)}</td><td class="num">{cz(v["N_N"])}</td>'
+                 f'<td class="num">{cz(v["drzi_jedna_ruka_kg"]*1000,0)} g</td><td class="num">{cz(v["drzi_obe_kg"]*1000,0)} g</td></tr>' for k, v in S['urovne'].items())
+    zv = ''
+    for z in r['zved']:
+        if not z['mozne']: zv += f'<tr><th scope="row">{z["vyska_mm"]} mm</th><td colspan="5"><span class="pv-no">poloha nenalezena</span></td></tr>'; continue
+        p = z['parametry']; b0 = [b for b in z['brema'] if b['brem_g'] == 0][0]
+        zv += (f'<tr><th scope="row">{z["vyska_mm"]} mm</th><td>kyčel {p["hip"]}°, koleno {p["knee"]}°, kotník {p["ank"]}°, rameno {p["sh"]}°</td>'
+               f'<td class="num">{round(b0["vyuziti"]*100)} %</td><td class="num">{cz(z["mez_serv_g"]/1000,2)} kg</td><td class="num">{cz(z["postaveni_brem_g"]/1000,1)} kg</td>'
+               f'<td class="num">{round(max(x["vyuziti"] for x in z["postaveni"])*100)} %</td></tr>')
+    j = S['urovne']['jmenovity']; pb = S['urovne']['polovina_blokovaciho']
+    return f"""<h3>Ruka bez nástavců (etapa 2)</h3>
+<p>Úchopové nástavce (nosník, svorky, táhla, prodloužený prst) jsou zrušené a na stránce se už nezobrazují. Předmět bere přímo ruka: pohyblivý prst na servu XL330
+se sevře proti pevné čelisti rámu předloktí. Čelisti jsem změřil na skutečných sítích R16, sílu z momentu serva a ramene {cz(S['rameno_mm'],0)} mm od osy k místu dotyku.</p>
+<div class="pv-scroll"><table><thead><tr><th>Natočení prstu</th><th>Šířka u špičky (z 210), mm</th><th>Šířka výš (z 220), mm</th></tr></thead><tbody>{sir}</tbody></table></div>
+<p class="muted">Čelisti se dotknou při −20°, nejvíc se rozevřou na {cz(c['nejvetsi_sirka_mm'],0)} mm. Pevná čelist je dlouhá jen {cz(c['delka_pevne_celisti_mm'],0)} mm – ruka
+bere předměty do šířky asi 45 mm za hranu, ucho, madlo nebo okraj krabice, ne celé krabice.</p>
+<div class="pv-scroll"><table><thead><tr><th>Moment XL330</th><th>N·m</th><th>Síla čelistí, N</th><th>Udrží třením 1 ruka</th><th>2 ruce</th></tr></thead><tbody>{sl}</tbody></table></div>
+<p class="muted">Tření pružných plošek μ = {cz(S['mu'],1)} (TPU o papír a plast, opatrně). <b>Úchopem třením drží ruka trvale jen asi {cz(j['drzi_jedna_ruka_kg']*1000,0)} g</b>
+(obě {cz(j['drzi_obe_kg']*1000,0)} g), krátce s proudem na polovinu blokovacího momentu {cz(pb['drzi_obe_kg'],1)} kg oběma. Těžší předmět se musí vzít za madlo nebo
+okraj tak, aby váha ležela na pevné čelisti jako na háku – pak ji nese rám, ne servo prstu, a prst jen brání vyklouznutí.</p>
+<h4>Zvednutí ze země přímo rukama</h4>
+<p>Bez nástavců musí robot do hlubokého dřepu. Polohu jsem hledal v mřížce úhlů: chodidla celou plochou na zemi, čelisti ve výšce úchopu před špičkami, nic jiného
+pod podlahou, těžiště i s břemenem nejméně 12 mm uvnitř chodidel, nejmenší vytížení serv ze statiky s břemenem 1,5 kg. Pak MuJoCo polohu usadil se servy držícími úhly
+a břemenem v čelistech, a nakonec jsem ověřil pomalé postavení (8 mezipoloh) až do stoje s předmětem u hrudi.</p>
+<div class="pv-scroll"><table><thead><tr><th>Úchop nad zemí</th><th>Dřep</th><th>Serva bez břemene</th><th>Udrží v dřepu</th><th>Postaví se s</th><th>Serva při postavení</th></tr></thead><tbody>{zv}</tbody></table></div>
+<p class="muted"><b>Ověřené výpočtem:</b> robot ze země zvedne a postaví se s 1 kg oběma rukama; v dřepu udrží 1,25–1,5 kg, víc nepovolí kyčel (STS3250 na jmenovitém momentu).
+S nástavci to byly 3 kg, protože nemusel tak hluboko. <b>Nový návrhový náklad je proto 1,5 kg oběma rukama (0,75 kg na ruku)</b>, za madlo nebo okraj; třením jen do 0,5 kg.
+<b>Odhad:</b> tření plošek, krátkodobé přetížení XL330 bez ověření ohřevu, pomalé přechody bez setrvačnosti. Pohyb Zvednutí na stránce je zatím ten původní pro nástavce
+(ruce nedosáhnou na předmět); nový pohyb bez nástavců přepíše etapa 7. Tištěný katalog R16 nástavce ještě obsahuje – netisknout. Podklady: <code>kontrola/pevnost/ruka.py</code>,
+<code>zdroj/pevnost/ukoly/ruka.json</code>.</p>"""
+
 def aplikuj(s):
+    if NASTAVCE_VYP not in s:
+        if s.count(NASTAVCE_ZAP) != 1: raise ValueError('nenalezena funkce nástavců')
+        s = s.replace(NASTAVCE_ZAP, NASTAVCE_VYP)
     if VERZE[1] not in s:
         for stara in VERZE[0]:
             if stara in s: s = s.replace(stara, VERZE[1]); break
