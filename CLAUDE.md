@@ -62,6 +62,9 @@ Vlastní díly se do volného prostoru berou plně (`prostor.vlastni_plne`), ne 
 Rámy roste `kontrola/pevnost/ram_rust.py <článek>` (STL `web/app/tisk/pevnost/ram-LL-l|p-etapaN.stl`, krk a hlava `ram-00|01-etapaN.stl` bez
 zrcadla; výsledky `zdroj/pevnost/ukoly/ramy.json`), trup `trup_skrin.py navrh|mkp` + `trup_skrin_vystup.py`
 (uzavřená skříň: korpus + 2 desky). Dlouhé výpočty jsou navazovatelné (`--pokracuj`). Hmotnost celého přepracování nejvýš +20 % (pokyn majitele 8. 12. 2026).
+Celý robot (etapa 7): `kontrola/pevnost/hmotnosti.py` (LINKS + rozdíl tisku rámů → `zdroj/pevnost/ukoly/hmotnosti.json`), `retezec.py poddajnost|dynamika|pruhyb`
+(poddajnost rámů z MKP, úkoly v MuJoCo s novými hmotnostmi – přelez přizpůsobený přes `prizpusob.js` s dočasným modelem, průhyb dlaně a chodidla z poddajnosti
+× sil v kloubech; `zatizeni_ukolu.py --hmotnosti --zaznam`). Mez řetězce 3 mm v provozu (1,5× simulace).
 
 ## Nová revize z úpravy kloubů
 

@@ -52,8 +52,8 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy do modelu simulátoru a oficiální kontrola mezer; tuhost trupu na jedné noze a nohou v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení",
-   "stav": "čeká"
+   "obsah": "hmotnosti článků s novými rámy v MuJoCo (robot 3,67 kg), dynamika všech úkolů: přelez se stávajícími servy nedoběhne (chybí ~10 % momentu serv, na mezi koleno a kotník; dvakrát pomaleji doběhne na mezi), chůze, otočení, sed a zvedání ano; průhyb řetězců z poddajnosti rámů a sil v úkolech: dlaň do 2 mm v provozu, chodidlo v chůzi až 9,5 mm (mez 3 mm) – čeká na rozhodnutí majitele; dál nové rámy do modelu simulátoru, oficiální kontrola mezer, nový pohyb Zvednutí bez nástavců, tiskový katalog a pořadí montáže",
+   "stav": "probíhá"
   },
   {
    "n": 8,

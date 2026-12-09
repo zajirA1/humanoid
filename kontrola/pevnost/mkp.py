@@ -215,7 +215,11 @@ def vyhodnot(U, sady, tuhost=(), n_komb=250, pole=False):
             for _ in range(n_komb):
                 coef = np.array([c for H_ in sada for c in _nahodne(rng, H_, 'provoz')]); d = coef @ D
                 mt = max(mt, float(np.linalg.norm(d[:3]))); mr = max(mr, float(np.degrees(np.linalg.norm(d[3:]))))
-            tuh[G['nazev']] = dict(posun_mm=mt, natoceni_deg=mr, hodnotit_natoceni=not G.get('bez_natoceni', False))
+            tuh[G['nazev']] = dict(posun_mm=mt, natoceni_deg=mr, hodnotit_natoceni=not G.get('bez_natoceni', False),
+                                   # poddajnost pro řetězec (etapa 7): řádek = jednotkový stav (1 N, 1 N·m kolem středu skupiny, pořadí skupin sady),
+                                   # sloupce = posun (mm) a natočení (rad) skupiny G jako tuhého tělesa kolem jejího těžiště
+                                   D=D.tolist(), teziste=U.X[l].mean(0).tolist(),
+                                   radky=[[H_['nazev'], k, np.asarray(H_['stred'], float).tolist()] for H_ in sada for k in range(len(jedn[H_['nazev']]))])
         out['tuhost'] = tuh; out['prvku'] = int(U.nel); out['neznamych'] = int(len(U.volne)); out['rad'] = U.rad; vysl[jmeno] = out
     return vysl
 
