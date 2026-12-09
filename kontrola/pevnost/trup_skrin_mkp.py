@@ -159,7 +159,9 @@ def main(x):
         korpus = korpus | add; k += 1
     np.savez_compressed(PRAC / 'vysledek.npz', korpus=korpus, korpus0=korpus0, ostatni=ostatni, lo=lo)
     presny = trimesh.load(PRAC / 'korpus.stl')
-    vysl, jak = RR.sjednot([presny], korpus, korpus0, lo)
+    vysl, jak = RR.sjednot([presny], korpus, korpus0, lo, plochy=14000)   # 14 000 ploch jako v etapě 4: se 40 000 má výstup manifoldu po uložení do STL nerozlišitelné vrcholy
+    # etapa 6: serva a šrouby pouzder odečíst i z přidaného zesílení – vyhlazený povrch voxelů jinak v koutech kapes vystoupí až k servům
+    vysl = TS.tm(TS.man(vysl.vertices, vysl.faces) - TS.vlastni_telesa(D['items']) - TS.srouby_pouzder(D['items']))
     hm = lambda v: RR.hmotnost_tisku(v)
     predni = PR.voxelizuj(*(lambda t: (t.vertices, t.faces))(trimesh.load(PRAC / 'predni.stl')), lo - PR.POSUN, shape, H)
     zadni = PR.voxelizuj(*(lambda t: (t.vertices, t.faces))(trimesh.load(PRAC / 'zadni.stl')), lo - PR.POSUN, shape, H)

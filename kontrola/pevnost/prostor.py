@@ -242,6 +242,23 @@ def voxelizuj(v, f, lo, shape, H):
         np.add.at(D, (ii[ok] + i0, jj[ok] + j0, k[ok]), -int(s))    # n_z < 0: paprsek vstupuje (+1), n_z > 0: vystupuje (−1)
     return np.cumsum(D, axis=2) > 0
 
+def vlastni_plne(items, L, lo, shape, H, vyber=lambda it: True):
+    """Plná obsazenost vlastních dílů článku L (mimo rám): voxely uvnitř uzavřených součástí (orientace opravená).
+    Doplňuje obsazenost z bodů povrchu – u velkých dílů s dlouhými ploškami (pouzdro serva jako kvádr) zůstanou v povrchu
+    z bodů mezery, vyplnění dutin pak selže a nový materiál by mohl dorůst dovnitř serva (zjištěno v etapě 6)."""
+    import trimesh
+    lo = np.asarray(lo, float); out = np.zeros(tuple(shape), bool); hi = lo + H * (np.asarray(shape) - 1)
+    for it in items:
+        if it['link'] != L or it['frame'] or not vyber(it): continue
+        v = np.asarray(it['v'], float)
+        if np.any(v.max(0) < lo) or np.any(v.min(0) > hi): continue
+        for c in trimesh.Trimesh(v, it['f'], process=True).split(only_watertight=False):
+            c = c.copy(); c.fix_normals()
+            if not c.is_watertight: continue
+            if c.volume < 0: c.invert()
+            out |= voxelizuj(c.vertices, c.faces, lo - POSUN, shape, H)
+    return out
+
 def hlavni_telesa(v, f, min_objem=0.5):
     """Uzavřené součásti sítě rámu (hlavní těleso a drobné kolíky); zdegenerované plošky se zahodí."""
     import trimesh

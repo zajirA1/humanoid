@@ -36,9 +36,10 @@ def main():
     N = json.loads(f.read_text()) if f.exists() else {}
     data, items = PZ.nacti(); chci = sys.argv[1:] or list(R)
     for L in chci:
-        vse = [p.name for p in PR.TISK.glob('ram-*.stl') if re.fullmatch(rf'ram-({int(L):02d}-l|{int(L) + 10:02d}-p)-etapa\d+\.stl', p.name)]
+        vzor = rf'ram-{int(L):02d}-etapa\d+\.stl' if int(L) in (0, 1) else rf'ram-({int(L):02d}-l|{int(L) + 10:02d}-p)-etapa\d+\.stl'   # krk a hlava bez strany
+        vse = [p.name for p in PR.TISK.glob('ram-*.stl') if re.fullmatch(vzor, p.name)]
         e = max(int(re.search(r'etapa(\d+)', s_).group(1)) for s_ in vse); soubory = sorted(s_ for s_ in vse if s_.endswith(f'-etapa{e}.stl'))   # jen nejnovější etapa
-        m1 = trimesh.load(PR.TISK / [s for s in soubory if '-l-' in s][0])
+        m1 = trimesh.load(PR.TISK / [s for s in soubory if '-l-' in s or int(L) in (0, 1)][0])
         ram = [it for it in items if it['frame'] and it['link'] == int(L)][0]; m0 = trimesh.util.concatenate(PR.hlavni_telesa(ram['v'], ram['f'], 1e-4))
         N[L] = dict(soubory=soubory, nahled=nahled(m0, m1), tloustka=tloustka(m1), ploch=int(len(m1.faces)), vodotesny=bool(m1.is_watertight))
         print(L, soubory, N[L]['tloustka'], N[L]['ploch'], N[L]['vodotesny'])

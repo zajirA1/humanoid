@@ -1,6 +1,7 @@
 """Přesný ořez nového rámu podle nesousedních článků (FCL na skutečných sítích ve skutečných polohách).
 
 python3 -I kontrola/pevnost/orez_presny.py <článek> [--mez 10.3] [--etapa 5] [--kola 3]
+python3 -I kontrola/pevnost/orez_presny.py <článek> --vlastni [--mez 0.5] [--pridavek 0.75] [--etapa 5]
 
 Volný prostor pro dorůstání (prostor.py) vzniká z poloh kvantovaných po 1°; u dlouhých řetězců (noha × paže, noha × druhá noha)
 to dává chybu několika milimetrů. Tento nástroj projde stejné polohy jako mezery_nove.py --pohyb vse a přelez, pro každou
@@ -8,6 +9,8 @@ polohu, kde je nový rám článku L (i jeho zrcadlový rám L+10) blíž než `
 bod na rámu a odebere nový materiál (ne materiál R16) v kouli o poloměru (mez − vzdálenost + 0,3 mm). Opakuje do splnění.
 Odebrané oblasti uloží do /tmp/ramy/zakaz-L.npz (ram_rust.py je při dalším dorůstání nepoužije), rám zapíše do STL
 a ramy.json se aktualizuje přes ram_rust.py --jen-overeni (spustit zvlášť).
+--vlastni: vlastní díly článku (serva, šrouby, páky, kryty a jejich úchyty) bez pohybu – odebere nový materiál blíž než
+mez + přídavek ke skutečným sítím dílů (body po 0,25 mm), aby serva šla vložit a kryty přichytit; materiál R16 zůstává.
 """
 import sys, json, argparse
 from pathlib import Path
@@ -56,11 +59,31 @@ def omezeni(data, items, L, mez, svety, sousedni=False):
                     out.append((pl, mez - d + 0.3, d, k, iw, LL, zrc))
     return out
 
+def orez_vlastni(L, mez, pridavek, etapa, prac):
+    """Ořez nového materiálu u vlastních dílů článku L (statický, celý rám najednou), zápis STL a voxelů; vrací odebraný objem cm³."""
+    from scipy.spatial import cKDTree
+    H = RR.H; z = np.load(prac / f'ram-{L}.npz'); new, r16, lo = z['new'], z['r16'], z['lo']
+    data, items = PZ.nacti(); ram0 = [it for it in items if it['frame'] and it['link'] == L][0]
+    body = np.vstack([PZ.vzorky(it['v'], it['f'], 0.25) for it in items if it['link'] == L and not it['frame']])
+    pridane = new & ~r16; ii = np.argwhere(pridane); dd, _ = cKDTree(body).query(lo + H * ii, distance_upper_bound=mez + pridavek + 0.1)
+    pryc = ii[dd <= mez + pridavek]; fz = prac / f'zakaz-{L}.npz'; zakaz = np.load(fz)['zakaz'] if fz.exists() else np.zeros(new.shape, bool)
+    zakaz[tuple(pryc.T)] = True
+    zakaz |= pridane & PR.vlastni_plne(items, L, lo, new.shape, H)   # i nový materiál uvnitř dílů (dál od povrchu než mez + přídavek)
+    new = r16 | (new & ~zakaz); lab, _ = ndimage.label(new); new = lab == lab[tuple(np.argwhere(r16)[0])]
+    odebrano = (int(pridane.sum()) - int((new & ~r16).sum())) * H ** 3 / 1000
+    telesa = [t for t in PR.hlavni_telesa(ram0['v'], ram0['f'], min_objem=0.5)] + [t for t in PR.hlavni_telesa(ram0['v'], ram0['f'], min_objem=1e-4) if abs(t.volume) <= 0.5]
+    vysl, jak = RR.sjednot(telesa, new, r16, lo); RR.zapis_stl(vysl, L, etapa)
+    np.savez_compressed(prac / f'ram-{L}.npz', new=new, r16=r16, lo=lo); np.savez_compressed(fz, zakaz=zakaz)
+    print(f'{L}: u vlastních dílů odebráno {odebrano:.2f} cm³ nového materiálu (voxely blíž než {mez + pridavek:.2f} mm), zapsáno: {jak}, {vysl.volume / 1000:.1f} cm³', flush=True)
+    return odebrano
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument('L', type=int); a.add_argument('--mez', type=float, default=10.3); a.add_argument('--etapa', type=int, default=5)
     a.add_argument('--kola', type=int, default=3); a.add_argument('--pracovni', default='/tmp/ramy'); a.add_argument('--sousedni', action='store_true', help='sousední články v rozsahu kloubů, mez typicky 2,3 mm')
     a.add_argument('--pridavek', type=float, default=1.0, help='o kolik dál od překážky se odebírají voxely nového materiálu (mm)')
+    a.add_argument('--vlastni', action='store_true', help='vlastní díly článku (serva, kryty a úchyty), bez pohybu; mez typicky 0,5 mm')
     x = a.parse_args(); L = x.L; prac = Path(x.pracovni); H = RR.H
+    if x.vlastni: orez_vlastni(L, x.mez, x.pridavek, x.etapa, prac); return
     z = np.load(prac / f'ram-{L}.npz'); new, r16, lo = z['new'], z['r16'], z['lo']; shape = new.shape
     g1 = [lo[i] + H * np.arange(shape[i]) for i in range(3)]
     zakaz = np.zeros(shape, bool); fz = prac / f'zakaz-{L}.npz'

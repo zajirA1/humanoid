@@ -61,7 +61,8 @@ def konfigurace(L, data, items):
             return [vlastni_body(items, 0, 0)], {'úkoly': sk}, (c['nazev'],), None
         ram = [it for it in items if it['frame'] and it['link'] == 1][0]; p = PZ.vzorky(ram['v'], ram['f'], 0.7)
         horni = p[p[:, 2] > p[:, 2].max() - 6]   # pád na hlavu: temeno
-        sk = [dict(nazev=c['nazev'], body=horni, stred=horni.mean(0), osa=np.array([0, 0, 1.0]), Z=dict(c['Z']), fak=FAK, jen_sily=True, vzd=0.8, bez_natoceni=True)]
+        # pád na hlavu je havarijní stav: jen mezní stav při 1,0× síle (stejně jako pády u trupu), provoz a tuhost se pro něj nehodnotí
+        sk = [dict(nazev=c['nazev'], body=horni, stred=horni.mean(0), osa=np.array([0, 0, 1.0]), Z=dict(c['Z']), fak=dict(provoz=(0.0, 0.0), mezni=(1.0, 0.0)), jen_sily=True, vzd=0.8, bez_natoceni=True)]
         return [vlastni_body(items, 1, 1)], {'úkoly': sk}, (c['nazev'],), None
     raise SystemExit(f'pro článek {L} není konfigurace')
 
@@ -144,9 +145,10 @@ def sjednot(telesa, vox, r16, lo, plochy=None):
     except Exception as e: print('  sjednocení selhalo:', e)
     return sit_z_voxelu(vox, lo), 'síť z voxelů'
 
-def mkp_voxely(vox, lo, fix, sady, tuhost, plochy=12000, maxvol=None, pole=True, log=print):
+def mkp_voxely(vox, lo, fix, sady, tuhost, plochy=12000, maxvol=None, pole=True, log=print, presne=False):
+    # presne: jemná síť pro ověření – když tetgen jemnou síť nesestaví, zkusí se jiné vyhlazení povrchu, nikdy hrubší síť (ta by dala nižší napětí)
     for var in (dict(), dict(sigma=1.0, taubin=10), dict(sigma=0.85, taubin=3)):
-        m = sit_z_voxelu(vox, lo, plochy=plochy, **var); nodes, elems = MK.sit_tet(m, maxvol=maxvol)
+        m = sit_z_voxelu(vox, lo, plochy=plochy, **var); nodes, elems = MK.sit_tet(m, maxvol=maxvol, presne=presne)
         if nodes is None: continue
         U = MK.Uloha(nodes, elems, fix, log=log); r = MK.vyhodnot(U, sady, tuhost=tuhost, pole=pole)
         if 'chyba' not in r: return m, r
@@ -158,8 +160,12 @@ def hmotnost_tisku(vox, obvody_mm=2.25, vypln=0.4, ro=1.27e-3):
     d = ndimage.distance_transform_edt(vox) * H; slupka = vox & (d <= obvody_mm); jadro = vox & ~slupka
     return float((slupka.sum() + vypln * jadro.sum()) * H ** 3 * ro)
 
+STRED = (0, 1)   # středové články (krk, hlava): jeden rám bez strany, nezrcadlí se (zrcadlo by dostalo číslo cizího článku L+10)
+
 def zapis_stl(vysledna, L, etapa):
     PR.TISK.mkdir(parents=True, exist_ok=True)
+    if L in STRED:
+        vysledna.export(PR.TISK / f'ram-{L:02d}-etapa{etapa}.stl'); return
     vysledna.export(PR.TISK / f'ram-{L:02d}-l-etapa{etapa}.stl')
     pr = vysledna.copy(); pr.apply_transform(np.diag([-1.0, 1, 1, 1]))
     if pr.volume < 0: pr.invert()
@@ -193,13 +199,13 @@ def main():
         print(L, 'R16', s0, {k: round(v, 3) for k, v in h0.items()}, flush=True); return
     if x.jen_overeni:   # znovu ověří hotový rám jemnou sítí (např. po zpřesnění zatížení); geometrii nemění
         z = np.load(prac / f'ram-{L}.npz'); fix, sady, tuhost, _ = konfigurace(L, data, items)
-        mj, rj = mkp_voxely(z['new'], z['lo'], fix, sady, tuhost, plochy=40000, maxvol=1.0, pole=False)
+        mj, rj = mkp_voxely(z['new'], z['lo'], fix, sady, tuhost, plochy=40000, maxvol=1.0, pole=False, presne=True)
         if 'chyba' in rj: raise SystemExit(f'{L}: jemná síť selhala {rj}')
         sj, s2, h2 = MK.kriteria(list(rj.values())); f = Path(x.vystup); R = json.loads(f.read_text())
         if x.jen_pevnost: s2 = pevnost_s(h2, 1.0)
         R[str(L)]['overeni'] = dict(krok=R[str(L)]['overeni']['krok'] if R[str(L)].get('overeni') else None, prvku=next(iter(rj.values()))['prvku'], smer_tisku=sj, hodnoty=h2, splneno=bool(all(s2.values())), kriteria=s2)
         R[str(L)]['splneno'] = bool(all(s2.values()))
-        stl = sorted(PR.TISK.glob(f'ram-{L:02d}-l-etapa*.stl'))
+        stl = sorted(PR.TISK.glob(f'ram-{L:02d}-l-etapa*.stl' if L not in STRED else f'ram-{L:02d}-etapa*.stl'))
         if stl:   # objem a hmotnost podle aktuální sítě (po přesném ořezu orez_presny.py)
             import trimesh
             R[str(L)]['objem_cm3'] = float(trimesh.load(stl[-1]).volume / 1000); R[str(L)]['hmotnost_g'] = hmotnost_tisku(z['new'])
@@ -207,15 +213,16 @@ def main():
         f.write_text(json.dumps(R, ensure_ascii=False, indent=1))
         print(L, 'ověření jemnou sítí', R[str(L)]['overeni']['prvku'], f'provoz {h2["provoz_vm"]:.1f}/{h2["provoz_napric"]:.1f} mezní {h2["mezni_vm"]:.1f}/{h2["mezni_napric"]:.1f} posun {h2["posun_mm"]:.3f} nat {h2["natoceni_deg"]:.3f}',
               'tisk', sj, 'SPLNĚNO' if R[str(L)]['splneno'] else [n for n, v in s2.items() if not v], flush=True); return
-    nove = PR.nove_ramy(items, vynech=(L, L + 10)); print(f'rám {L} ({ram["key"]}): těles {len(telesa)} + {len(drobne)} drobných, jiné nové rámy {nove}', flush=True)
+    nove = PR.nove_ramy(items, vynech=(L,) if L in STRED else (L, L + 10)); print(f'rám {L} ({ram["key"]}): těles {len(telesa)} + {len(drobne)} drobných, jiné nové rámy {nove}', flush=True)
     lo = np.floor(ram['v'].min(0) - 12) + PR.POSUN; hi = ram['v'].max(0) + 12; shape = PR.mrizka(lo, hi, H)
     cache = prac / f'prostor-{L}.npz'
     # překážky závisí na ostatních nových rámech – podpis jejich souborů hlídá platnost uložených překážek
-    podpis = ';'.join(f'{p.name}:{p.stat().st_size}' for p in sorted(PR.TISK.glob('ram-*.stl')) if not p.name.startswith((f'ram-{L:02d}-', f'ram-{L + 10:02d}-')))
+    podpis = ';'.join(f'{p.name}:{p.stat().st_size}' for p in sorted(PR.TISK.glob('ram-*.stl')) if not p.name.startswith((f'ram-{L:02d}-',) + (() if L in STRED else (f'ram-{L + 10:02d}-',))))
     z = np.load(cache) if cache.exists() else None
     if z is not None and np.allclose(z['lo'], lo) and 'podpis' in z and str(z['podpis']) == podpis: vl, bl, da = z['vl'], z['blizke'], z['daleke']
     else:
         vl, bl, da, _ = PR.prekazky2(data, items, L, lo, hi, H, PR.vsechny_polohy(data), log=None); np.savez_compressed(cache, vl=vl, blizke=bl, daleke=da, lo=lo, podpis=podpis)
+    vl = vl | PR.vlastni_plne(items, L, lo, shape, H)   # vlastní díly plně (etapa 6: z bodů povrchu se pouzdro serva nevyplnilo a rám dorostl dovnitř)
     V = np.vstack([t.vertices for t in telesa + drobne]); o = np.cumsum([0] + [len(t.vertices) for t in (telesa + drobne)[:-1]])
     F_ = np.vstack([t.faces + k for t, k in zip(telesa + drobne, o)]); r16 = PR.voxelizuj(V, F_, lo - PR.POSUN, shape, H)
     fix, sady, tuhost, zakaz = konfigurace(L, data, items); cm3 = lambda v: float(v.sum()) * H ** 3 / 1000
@@ -244,7 +251,7 @@ def main():
         print(L, 'krok', k, f'objem {row["objem_cm3"]:.1f} tisk {smer} provoz {h["provoz_vm"]:.1f}/{h["provoz_napric"]:.1f} mezní {h["mezni_vm"]:.1f}/{h["mezni_napric"]:.1f} '
               f'posun {h["posun_mm"]:.3f} nat {h["natoceni_deg"]:.3f}', 'OK' if row['splneno'] else [n for n, v in s.items() if not v], flush=True)
         if row['splneno']:
-            mj, rj = mkp_voxely(new, lo, fix, sady, tuhost, plochy=40000, maxvol=1.0, pole=False)
+            mj, rj = mkp_voxely(new, lo, fix, sady, tuhost, plochy=40000, maxvol=1.0, pole=False, presne=True)
             if 'chyba' not in rj:
                 sj, s2, h2 = MK.kriteria(list(rj.values()))
                 if x.jen_pevnost: s2 = pevnost_s(h2, 1.0)

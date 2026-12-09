@@ -7,7 +7,7 @@ Zatížení: skupiny uzlů (úchyt serva, dlaň…), každá s jednotkovými sta
 s náhodnými směry (nejhorší z n_komb kombinací) pro provoz (1,5× simulace) a mezní stav: moment v ose kloubu = blokovací moment
 jeho serva, ohyb = větší z 1,5× simulace a blokovacího momentu serv dál v řetězci (Z['Mb_mezni']), síla 1,5× simulace.
 """
-import sys
+import sys, os
 from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
@@ -138,7 +138,7 @@ class Uloha:
         """Řešení [(napětí, posuny uzlů)] pro seznam pravých stran. Iterační řešič běží ve dvou podprocesech, které sdílejí
         matici a multigrid (fork, bez kopie); když podproces spadne (paměť), dopočítá se to postupně."""
         global _UL
-        if procesu is None: procesu = 2 if len(self.volne) <= 320000 else 1   # větší úlohy ve dvou procesech nevejdou do 8 GB
+        if procesu is None: procesu = 2 if len(self.volne) <= int(os.environ.get('H22_MKP_SOUBEZNE_DO', '320000')) else 1   # větší úlohy ve dvou procesech nevejdou do 8 GB (0 = vždy postupně)
         if procesu > 1 and self.iteracni and len(RHS) >= 4:
             import multiprocessing as mp
             from concurrent.futures import ProcessPoolExecutor

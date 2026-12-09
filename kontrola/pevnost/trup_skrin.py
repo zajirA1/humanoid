@@ -42,7 +42,8 @@ def man(v, f):
 
 def tm(m):
     import trimesh
-    o = m.to_mesh(); return trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)
+    o = m.to_mesh(); t = trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=True)
+    return t
 
 def kvadr(x, y, z):
     return M3().Manifold.cube([x[1] - x[0], y[1] - y[0], z[1] - z[0]]).translate([x[0], y[0], z[0]])
@@ -161,6 +162,7 @@ def priprav():
     for it in items:   # staré kryty trupu nahrazují nosné desky
         if it['link'] == 22 and it['kind'] == 'cover': it['zruseno'] = True
     lo, hi, vl, bl, da = nacti_prostor(data, [it for it in items if not it.get('zruseno')]); shape = PR.mrizka(lo, hi, H)
+    vl = vl | PR.vlastni_plne(items, 22, lo, shape, H, vyber=lambda it: it['kind'] != 'cover')   # serva a šrouby plně (etapa 6)
     r16 = PR.voxelizuj(r16_mesh.vertices, r16_mesh.faces, lo - PR.POSUN, shape, H)
     return dict(data=data, items=items, r16_mesh=r16_mesh, r16=r16, lo=lo, hi=hi, shape=shape, vl=vl, bl=bl, da=da, nove=nove)
 
@@ -181,7 +183,8 @@ def zesileni(D, volno, t=3.0, g=0.25, prepazky=False):
         a, b = bb(o)
         out |= kv(a[0] - g - t, b[0] + g + t, a[1] - g - t, b[1] + g + t, b[2] - 8.0, DNO + 2.0) & ~kv(a[0] - g, b[0] + g, a[1] - g, b[1] + g, b[2] - 9.0, b[2] + g) \
                & ~kv(a[0] - g, b[0] + g, a[1] - g, b[1] + g, b[2] + g + t, DNO - 1.0)
-    a2, b2 = bb(2); a1, b1 = bb(12); y0, y1 = max(a2[1], a1[1]), min(b2[1], b1[1]); z0 = min(b2[2], b1[2]) - 8.0; xa, xb = b1[0] - t, a2[0] + t
+    # kýl jen mezi servy: od vnitřní stěny levého podstavce k vnitřní stěně pravého (do 0.17.0 sahal o t dovnitř obou serv – oprava etapy 6)
+    a2, b2 = bb(2); a1, b1 = bb(12); y0, y1 = max(a2[1], a1[1]), min(b2[1], b1[1]); z0 = min(b2[2], b1[2]) - 8.0; xa, xb = b1[0] + g, a2[0] - g
     out |= kv(xa, xb, y0 - g - t, y0 - g, z0, DNO + 2.0) | kv(xa, xb, y1 + g, y1 + g + t, z0, DNO + 2.0) | kv(xa, xb, y0 - g - t, y1 + g + t, z0, z0 + t)   # kýl
     for o in (8, 18):   # žlaby ramen
         a, b = bb(o); vnitrni, vnejsi = (BLOK['x'][0], b[0] - 2.0) if a[0] > 0 else (a[0] + 2.0, -BLOK['x'][0])

@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 5,
+ "etapa_hotova": 6,
  "etapy": [
   {
    "n": 0,
@@ -45,14 +45,14 @@
   },
   {
    "n": 6,
-   "nazev": "Hlava a krk",
-   "obsah": "rámy krku a hlavy, uchycení krytů",
-   "stav": "čeká"
+   "nazev": "Hlava a krk, vůle k vlastním dílům",
+   "obsah": "rám krku (pevnost i tuhost) a hlavy (pád na temeno 30 N jako mezní stav), +24 g; kryty obličeje a stehna se přichytí jako u R16; nová přesná kontrola vůle k vlastním dílům (serva, šrouby, kryty, i objem průniku) odhalila zásahy dřívějších rámů – vidlice kyčle 10,6 cm³ uvnitř pouzdra serva, otočná kyčel, krk, stehno, kotník, paže a kýl trupu v servech kyčlí; opraveno (vlastní díly plně, ořez, dorůstání), vše znovu ověřeno MKP na jemné síti a přesnou kontrolou mezer; STL „etapa6“, web vydá jen platné STL",
+   "stav": "nasazeno"
   },
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy paží do modelu a kontrola mezer; tuhost trupu na jedné noze a nohou v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení",
+   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy do modelu simulátoru a oficiální kontrola mezer; tuhost trupu na jedné noze a nohou v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení",
    "stav": "čeká"
   },
   {

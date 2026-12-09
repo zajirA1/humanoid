@@ -2,12 +2,15 @@
 
 python3 -I kontrola/pevnost/mezery_nove.py [--pohyb prelez|vse] [--bez-novych] [--krok 1] [--vynech 22] [--vystup soubor.json]
 python3 -I kontrola/pevnost/mezery_nove.py --sousedni [--vystup soubor.json]
+python3 -I kontrola/pevnost/mezery_nove.py --vlastni [--vystup soubor.json]
 
 Rámy R16 se nahradí hotovými novými rámy (web/app/tisk/pevnost). Dvojice: všechny skupiny (článek, druh) na různých
 článcích kromě přímých sousedů v kloubu; kryty i proti sousedům.
 Pravidla projektu: nesousední články a kryty ≥ 10 mm (cíl), automatická kontrola přelezu vyžaduje ≥ 9,0 mm (ladí se na 9,5).
 --sousedni: rám každého článku proti rámu a dílům souseda v celém rozsahu společného kloubu; nový rám nesmí být blíž
 než rám R16, pokud je to pod 2 mm (nový materiál ≥ 2 mm).
+--vlastni: nový rám proti vlastním dílům článku (serva, šrouby, páky, kryty a jejich úchyty); nesmí být blíž než R16,
+pokud je to pod 0,5 mm – serva jdou vložit a kryty přichytit stejně jako u R16.
 """
 import sys, json, gzip, argparse
 from pathlib import Path
@@ -68,7 +71,7 @@ def svety_poloh(data, Q):
     Pm, Em = np.array(data['P']), np.array(data['E']); I9 = list(np.eye(3).reshape(-1)) + [0, 0, 0]
     return [P.fk(list(q), I9, Pm, Em) for q in Q]
 
-def sousedni(data, items, krok=0.25):
+def sousedni(data, items, krok=0.25, jen=()):
     """Rám článku proti rámu a ostatním dílům sousedního článku při průchodu celým rozsahem společného kloubu (po 0,25°).
     Rozsah kloubu = nejmenší až největší úhel ve všech čistých pohybech (obě strany). Vrací {(dítě, rodič, druh): (mm, úhel)}."""
     import fcl
@@ -86,6 +89,7 @@ def sousedni(data, items, krok=0.25):
     req = fcl.DistanceRequest(); out = {}
     for j in range(22):
         par = P.PAR[j]
+        if jen and j not in jen and par not in jen: continue
         for ang in np.arange(np.floor(lo[j]), np.ceil(hi[j]) + krok / 2, krok):
             q = np.zeros(22); q[j] = ang; w = P.fk(list(q), I9, Pm, Em)
             for L in (j, par):
@@ -97,13 +101,80 @@ def sousedni(data, items, krok=0.25):
                 if d < out.get(k, (1e9, 0))[0]: out[k] = (float(d), float(ang))
     return out
 
+def _telesa_dilu(v, f):
+    """Uzavřené součásti dílu s opravenou orientací (pro vinutí paprsku)."""
+    import trimesh
+    out = []
+    for c in trimesh.Trimesh(v, f, process=True).split(only_watertight=False):
+        c = c.copy(); c.fix_normals()
+        if c.is_watertight and c.volume < 0: c.invert()
+        if c.is_watertight and abs(c.volume) > 1e-3: out.append(c)
+    return out
+
+def prunik(telesa_a, telesa_b, h=0.25):
+    """Objem průniku dvou skupin uzavřených těles (mm³) na mřížce h v jejich společném obalu; FCL vzdálenost průnik nerozliší
+    od dotyku (šroub v otvoru R16 má vzdálenost 0 před i po zalití otvoru)."""
+    lo = np.maximum(np.min([t.bounds[0] for t in telesa_a], 0), np.min([t.bounds[0] for t in telesa_b], 0)) - 0.5
+    hi = np.minimum(np.max([t.bounds[1] for t in telesa_a], 0), np.max([t.bounds[1] for t in telesa_b], 0)) + 0.5
+    if np.any(hi <= lo): return 0.0, None
+    lo = np.floor(lo / h) * h + PR.POSUN; shape = tuple(np.ceil((hi - lo) / h).astype(int) + 1)
+    def vox(telesa):
+        D = np.zeros(shape, bool)
+        for t in telesa:
+            v = np.asarray(t.vertices); fc = np.asarray(t.faces); tri = v[fc]
+            sel = np.all((tri[:, :, :2].max(1) >= lo[:2] - h) & (tri[:, :, :2].min(1) <= hi[:2] + h), axis=1)   # paprsky ve směru z: stačí plošky nad oblastí
+            if sel.any(): D |= PR.voxelizuj(v, fc[sel], lo - PR.POSUN, shape, h)
+        return D
+    A = vox(telesa_a)
+    if not A.any(): return 0.0, None
+    B = vox(telesa_b); AB = A & B; n = int(AB.sum())
+    return n * h ** 3, (lo + h * np.argwhere(AB).mean(0)).round(1).tolist() if n else None
+
+def vlastni(items16, itemsN, links):
+    """Rám proti každému vlastnímu dílu článku zvlášť (stejné souřadnice, bez pohybu). Vrací seznam dvojic s mezerou R16 a novou
+    a objemem průniku (R16 a nový rám); porušení = nový rám blíž než R16 pod 0,5 mm nebo průnik větší o víc než 1 mm³."""
+    import fcl, trimesh
+    def obj(V, F):
+        V = np.ascontiguousarray(V, float); F = np.ascontiguousarray(F, np.int32)
+        m = fcl.BVHModel(); m.beginModel(len(V), len(F)); m.addSubModel(V, F); m.endModel(); return fcl.CollisionObject(m, fcl.Transform())
+    req = fcl.DistanceRequest(); out = []
+    for L in links:
+        r16 = [it for it in items16 if it['link'] == L and it['frame']][0]; rn = [it for it in itemsN if it['link'] == L and it['frame']][0]
+        A16 = obj(r16['v'], r16['f']); AN = obj(rn['v'], rn['f'])
+        T16 = PR.hlavni_telesa(r16['v'], r16['f'], min_objem=1e-4); TN = rn.get('telesa') or PR.hlavni_telesa(rn['v'], rn['f'], min_objem=1e-4)
+        for it in items16:
+            if it['link'] != L or it['frame'] or (L == 22 and it['kind'] == 'cover'): continue   # kryty trupu nahradily nosné desky (etapa 4)
+            B = obj(it['v'], it['f'])
+            d0 = max(0.0, float(fcl.distance(A16, B, req, fcl.DistanceResult()))); d1 = max(0.0, float(fcl.distance(AN, B, req, fcl.DistanceResult())))   # průnik = 0
+            p0 = p1 = 0.0; kde = None
+            if d1 < 0.05:   # dotyk nebo průnik – rozliší objem průniku
+                TD = _telesa_dilu(it['v'], it['f'])
+                if TD: p0, _ = prunik(TD, T16); p1, kde = prunik(TD, TN)
+            ok = d1 >= min(d0, 0.5) - 0.05 and p1 <= p0 + 1.0
+            out.append(dict(clanek=L, dil=it['key'], druh=it['kind'], vlastnik=it.get('owner'), r16_mm=d0, nove_mm=d1, prunik_r16_mm3=p0, prunik_novy_mm3=p1, kde=kde, ok=bool(ok)))
+    return out
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--pohyb', default='prelez'); a.add_argument('--bez-novych', action='store_true')
     a.add_argument('--krok', type=int, default=1); a.add_argument('--vystup'); a.add_argument('--vynech', default='')
     a.add_argument('--sousedni', action='store_true', help='jen rámy proti sousedním článkům v celém rozsahu kloubu, R16 × nové')
-    x = a.parse_args(); data, items = PZ.nacti()
+    a.add_argument('--vlastni', action='store_true', help='nové rámy proti vlastním dílům článku (serva, kryty a úchyty), R16 × nové')
+    a.add_argument('--clanky', default='', help='jen tyto články (čárkami): --vlastni jen jejich rámy, jinak jen dvojice a klouby s nimi')
+    x = a.parse_args(); data, items = PZ.nacti(); vyber = [int(v) for v in x.clanky.split(',') if v]
+    if x.vlastni:
+        import copy
+        items16 = copy.deepcopy(items); nove = PR.nove_ramy(items)
+        out = vlastni(items16, items, sorted(L for L in nove if (L < 12 or L == 22) and (not vyber or L in vyber)))   # pravé rámy jsou zrcadlem levých
+        for L in sorted(set(o['clanek'] for o in out)):
+            o_ = [o for o in out if o['clanek'] == L]; por = [o for o in o_ if not o['ok']]
+            zm = [o for o in o_ if o['nove_mm'] < o['r16_mm'] - 0.05]
+            print(f'  článek {L:2d}: dílů {len(o_)}, nový rám blíž než R16 u {len(zm)}' + (f' (nejblíž {min(o["nove_mm"] for o in zm):.2f} mm, {min(zm, key=lambda o: o["nove_mm"])["dil"]})' if zm else ''),
+                  'OK' if not por else f'PORUŠENO {[(o["dil"], o["vlastnik"], round(o["r16_mm"], 2), round(o["nove_mm"], 2), round(o["prunik_r16_mm3"], 1), round(o["prunik_novy_mm3"], 1), o["kde"]) for o in por]}', flush=True)
+        print('vlastní díly: nové rámy', nove, 'porušení', sum(1 for o in out if not o['ok']))
+        if x.vystup: Path(x.vystup).write_text(json.dumps(out, ensure_ascii=False, indent=1))
+        return
     if x.sousedni:
-        r0 = sousedni(data, items); nove = PR.nove_ramy(items, vynech=tuple(int(v) for v in x.vynech.split(',') if v)); r1 = sousedni(data, items); out = []
+        r0 = sousedni(data, items, jen=vyber); nove = PR.nove_ramy(items, vynech=tuple(int(v) for v in x.vynech.split(',') if v)); r1 = sousedni(data, items, jen=vyber); out = []
         for k in sorted(r0):
             d0, a0 = r0[k]; d1, a1 = r1[k]; zmena = k[0] in nove or k[1] in nove
             ok = d1 >= min(d0, 2.0) - 0.05
@@ -120,13 +191,14 @@ def main():
         for n, q in S:
             qq = PR.husta(q, 2.0, 0.5) if len(q) < 12 else q[::x.krok]; Q.append(qq); nazvy += [n] * len(qq)
         W = svety_poloh(data, np.vstack(Q))
-    b = minima(G, pary(G, False), W, cut=14.0)
+    pp = [p for p in pary(G, False) if not vyber or p[0][0] in vyber or p[1][0] in vyber]
+    b = minima(G, pp, W, cut=14.0)
     r = sorted(((d, i, a_, b_) for (a_, b_), (d, i) in b.items()), key=lambda t: t[0])
     jm = (lambda i: nazvy[i]) if nazvy else (lambda i: 'prelez')
     out = [dict(mm=d, poloha=i, pohyb=jm(i), a=list(a_), b=list(b_)) for d, i, a_, b_ in r if d < 12.0]
     print('nesousední články a kryty: poloh', len(W), 'nové rámy', nove, 'minimum', round(r[0][0], 2) if r else None, flush=True)
     for d, i, a_, b_ in r[:14]:
         if d < 11.5: print('  ', round(d, 2), 'mm', a_, b_, 'poloha', i, jm(i), flush=True)
-    if x.vystup: Path(x.vystup).write_text(json.dumps(dict(poloh=len(W), nove_ramy=nove, minimum_mm=r[0][0] if r else None, dvojice=out), ensure_ascii=False, indent=1))
+    if x.vystup: Path(x.vystup).write_text(json.dumps(dict(poloh=len(W), nove_ramy=nove, minimum_mm=r[0][0] if r else None, dvojice=out, jen_clanky=vyber), ensure_ascii=False, indent=1))
 
 if __name__ == '__main__': main()

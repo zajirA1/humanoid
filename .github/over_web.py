@@ -162,6 +162,8 @@ def main():
                     raise ValueError(f"Stažený zesílený rám {cesta.name} neodpovídá vydání.")
         denied("ram-99-l-etapa3.stl", 404, "tisk-pevnost")
         denied("../tajne.php", 404, "tisk-pevnost")
+        if (pev / "platne.txt").is_file() and not (pev / "ram-08-l-etapa4.stl").exists():
+            denied("ram-08-l-etapa4.stl", 404, "tisk-pevnost")   # starší rám na serveru zůstal (nasazení nemaže), index.php ho podle platne.txt nevydá
     if get("index.php?data=kondo") != (base/"kondo-data.json").read_bytes():
         raise ValueError("Podklady Kondo na webu neodpovídají vydání.")
     catalog_path = base/"tisk/R16/catalog.json"
