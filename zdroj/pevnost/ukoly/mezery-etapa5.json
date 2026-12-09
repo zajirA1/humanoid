@@ -1,0 +1,1096 @@
+{
+ "prelez": {
+  "poloh": 1141,
+  "nove_ramy": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   22
+  ],
+  "minimum_mm": 9.505236593831876,
+  "dvojice": [
+   {
+    "mm": 9.505236593831876,
+    "poloha": 312,
+    "pohyb": "prelez",
+    "a": [
+     12,
+     "body"
+    ],
+    "b": [
+     14,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.152243265922394,
+    "poloha": 937,
+    "pohyb": "prelez",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     4,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.284608750692911,
+    "poloha": 790,
+    "pohyb": "prelez",
+    "a": [
+     17,
+     "body"
+    ],
+    "b": [
+     15,
+     "sleeve"
+    ]
+   },
+   {
+    "mm": 10.300014484393856,
+    "poloha": 700,
+    "pohyb": "prelez",
+    "a": [
+     17,
+     "body"
+    ],
+    "b": [
+     13,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.336820478559138,
+    "poloha": 1050,
+    "pohyb": "prelez",
+    "a": [
+     7,
+     "body"
+    ],
+    "b": [
+     5,
+     "sleeve"
+    ]
+   },
+   {
+    "mm": 10.57921435208172,
+    "poloha": 745,
+    "pohyb": "prelez",
+    "a": [
+     4,
+     "body"
+    ],
+    "b": [
+     7,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.691772597275017,
+    "poloha": 308,
+    "pohyb": "prelez",
+    "a": [
+     7,
+     "body"
+    ],
+    "b": [
+     15,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.063659809362365,
+    "poloha": 705,
+    "pohyb": "prelez",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     14,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.431409825582797,
+    "poloha": 695,
+    "pohyb": "prelez",
+    "a": [
+     14,
+     "body"
+    ],
+    "b": [
+     17,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.588565346531968,
+    "poloha": 756,
+    "pohyb": "prelez",
+    "a": [
+     2,
+     "body"
+    ],
+    "b": [
+     4,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.837625848035715,
+    "poloha": 402,
+    "pohyb": "prelez",
+    "a": [
+     2,
+     "body"
+    ],
+    "b": [
+     12,
+     "body"
+    ]
+   }
+  ]
+ },
+ "vse": {
+  "poloh": 7511,
+  "nove_ramy": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   22
+  ],
+  "minimum_mm": 9.505236627652605,
+  "dvojice": [
+   {
+    "mm": 9.505236627652605,
+    "poloha": 156,
+    "pohyb": "prelez",
+    "a": [
+     12,
+     "body"
+    ],
+    "b": [
+     14,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.125068664550781,
+    "poloha": 6620,
+    "pohyb": "zved-rukama-40-0",
+    "a": [
+     4,
+     "body"
+    ],
+    "b": [
+     10,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.125068664550781,
+    "poloha": 6620,
+    "pohyb": "zved-rukama-40-0",
+    "a": [
+     14,
+     "body"
+    ],
+    "b": [
+     20,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.159046948834309,
+    "poloha": 468,
+    "pohyb": "prelez",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     4,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.284608767186633,
+    "poloha": 395,
+    "pohyb": "prelez",
+    "a": [
+     17,
+     "body"
+    ],
+    "b": [
+     15,
+     "sleeve"
+    ]
+   },
+   {
+    "mm": 10.30001447499022,
+    "poloha": 350,
+    "pohyb": "prelez",
+    "a": [
+     17,
+     "body"
+    ],
+    "b": [
+     13,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.336820481929633,
+    "poloha": 525,
+    "pohyb": "prelez",
+    "a": [
+     7,
+     "body"
+    ],
+    "b": [
+     5,
+     "sleeve"
+    ]
+   },
+   {
+    "mm": 10.484066790301757,
+    "poloha": 4170,
+    "pohyb": "zvedani-mug-both-floor",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     10,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.484066790301757,
+    "poloha": 4170,
+    "pohyb": "zvedani-mug-both-floor",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     20,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.587248989471487,
+    "poloha": 372,
+    "pohyb": "prelez",
+    "a": [
+     4,
+     "body"
+    ],
+    "b": [
+     7,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.691772643621027,
+    "poloha": 154,
+    "pohyb": "prelez",
+    "a": [
+     7,
+     "body"
+    ],
+    "b": [
+     15,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.907921351142381,
+    "poloha": 4170,
+    "pohyb": "zvedani-mug-both-floor",
+    "a": [
+     10,
+     "body"
+    ],
+    "b": [
+     3,
+     "body"
+    ]
+   },
+   {
+    "mm": 10.907921351142381,
+    "poloha": 4170,
+    "pohyb": "zvedani-mug-both-floor",
+    "a": [
+     20,
+     "body"
+    ],
+    "b": [
+     13,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.069129732683983,
+    "poloha": 2960,
+    "pohyb": "chuze-power",
+    "a": [
+     7,
+     "body"
+    ],
+    "b": [
+     17,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.114049043807755,
+    "poloha": 353,
+    "pohyb": "prelez",
+    "a": [
+     22,
+     "body"
+    ],
+    "b": [
+     14,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.473981312442435,
+    "poloha": 347,
+    "pohyb": "prelez",
+    "a": [
+     14,
+     "body"
+    ],
+    "b": [
+     17,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.588565580450481,
+    "poloha": 378,
+    "pohyb": "prelez",
+    "a": [
+     2,
+     "body"
+    ],
+    "b": [
+     4,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.837626156294785,
+    "poloha": 201,
+    "pohyb": "prelez",
+    "a": [
+     2,
+     "body"
+    ],
+    "b": [
+     12,
+     "body"
+    ]
+   }
+  ]
+ },
+ "sousedni": [
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 3.0,
+   "nove_mm": 3.0,
+   "uhel": -18.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 1.1000000000000227,
+   "nove_mm": 1.4489053738512514,
+   "uhel": 17.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 1.5813918449051332,
+   "nove_mm": 1.5813918751063565,
+   "uhel": -18.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 3.0,
+   "nove_mm": 3.0,
+   "uhel": -13.0,
+   "novy_ram": false,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.641584945702796,
+   "nove_mm": 2.641584945702796,
+   "uhel": 2.5,
+   "novy_ram": false,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám × rám",
+   "r16_mm": 3.252237584763586,
+   "nove_mm": 3.252237584763586,
+   "uhel": -13.0,
+   "novy_ram": false,
+   "ok": true
+  },
+  {
+   "dite": 2,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.29220696187102685,
+   "nove_mm": 0.29220664839298227,
+   "uhel": 17.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 2,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.951467462520236,
+   "nove_mm": 2.3411666454669846,
+   "uhel": 11.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 2,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 2.302688096871827,
+   "nove_mm": 2.066409161257216,
+   "uhel": -24.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 3,
+   "rodic": 2,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 2.433941041974343,
+   "nove_mm": 2.4339414845074945,
+   "uhel": -25.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 3,
+   "rodic": 2,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 9.024823567038425,
+   "nove_mm": 7.656571444306759,
+   "uhel": -25.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 3,
+   "rodic": 2,
+   "druh": "rám × rám",
+   "r16_mm": 3.3531539578901786,
+   "nove_mm": 2.125820996650898,
+   "uhel": -22.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 4,
+   "rodic": 3,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638899,
+   "nove_mm": 1.3267994077242447,
+   "uhel": -95.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 4,
+   "rodic": 3,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.793056166727335,
+   "nove_mm": 2.79305926626532,
+   "uhel": -56.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 4,
+   "rodic": 3,
+   "druh": "rám × rám",
+   "r16_mm": 2.777427494341468,
+   "nove_mm": 2.2523029363258447,
+   "uhel": -117.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 5,
+   "rodic": 4,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638825,
+   "nove_mm": 1.3267956704423398,
+   "uhel": 5.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 5,
+   "rodic": 4,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.5168134537930675,
+   "nove_mm": 2.4765542964825764,
+   "uhel": 123.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 5,
+   "rodic": 4,
+   "druh": "rám × rám",
+   "r16_mm": 3.0353174909569294,
+   "nove_mm": 2.4490633463508296,
+   "uhel": 38.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 6,
+   "rodic": 5,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638983,
+   "nove_mm": 1.326795744804898,
+   "uhel": -5.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 6,
+   "rodic": 5,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.793056166727325,
+   "nove_mm": 2.7930555993929116,
+   "uhel": -33.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 6,
+   "rodic": 5,
+   "druh": "rám × rám",
+   "r16_mm": 2.5251994351655105,
+   "nove_mm": 2.2700294750556944,
+   "uhel": -61.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 7,
+   "rodic": 6,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.2922069618710098,
+   "nove_mm": 0.2922067397420492,
+   "uhel": 17.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 7,
+   "rodic": 6,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.0926403051017353,
+   "nove_mm": 2.4315307468550227,
+   "uhel": -11.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 7,
+   "rodic": 6,
+   "druh": "rám × rám",
+   "r16_mm": 2.0575954235987215,
+   "nove_mm": 2.0575958410766773,
+   "uhel": 19.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.292071450488986,
+   "nove_mm": 0.29207494471613427,
+   "uhel": -56.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092640305101782,
+   "nove_mm": 3.0926420706507716,
+   "uhel": 12.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 2.0410344820455184,
+   "nove_mm": 2.0410234310149087,
+   "uhel": -56.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.2920714504889596,
+   "nove_mm": 0.29207070814043135,
+   "uhel": 34.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092584776683219,
+   "nove_mm": 3.092579026525755,
+   "uhel": 46.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám × rám",
+   "r16_mm": 3.3424433092036647,
+   "nove_mm": 2.154924011533014,
+   "uhel": -12.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": -135.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092584776683298,
+   "nove_mm": 3.092577200864233,
+   "uhel": -133.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám × rám",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": -135.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 11,
+   "rodic": 10,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 2.456548280215067,
+   "nove_mm": 2.456548280215067,
+   "uhel": 30.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 11,
+   "rodic": 10,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.641579600912086,
+   "nove_mm": 2.517261430851159,
+   "uhel": 5.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 11,
+   "rodic": 10,
+   "druh": "rám × rám",
+   "r16_mm": 4.205938657281475,
+   "nove_mm": 2.4078469944902023,
+   "uhel": 8.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 12,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.29208183663760073,
+   "nove_mm": 0.2920815125048209,
+   "uhel": 21.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 12,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.951626629431493,
+   "nove_mm": 2.3327986655335984,
+   "uhel": 11.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 12,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 2.2512751789401237,
+   "nove_mm": 2.0362494879870163,
+   "uhel": 24.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 13,
+   "rodic": 12,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 2.433941041974346,
+   "nove_mm": 2.4339414845074976,
+   "uhel": 25.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 13,
+   "rodic": 12,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 9.024823567038425,
+   "nove_mm": 7.656571444306759,
+   "uhel": 25.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 13,
+   "rodic": 12,
+   "druh": "rám × rám",
+   "r16_mm": 3.3531539578901786,
+   "nove_mm": 2.125820996650898,
+   "uhel": 22.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 14,
+   "rodic": 13,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638899,
+   "nove_mm": 1.3267994077242447,
+   "uhel": 95.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 14,
+   "rodic": 13,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.793056166727335,
+   "nove_mm": 2.79305926626532,
+   "uhel": 33.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 14,
+   "rodic": 13,
+   "druh": "rám × rám",
+   "r16_mm": 2.777427494341468,
+   "nove_mm": 2.2523029363258447,
+   "uhel": 117.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 15,
+   "rodic": 14,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638825,
+   "nove_mm": 1.3267956704423398,
+   "uhel": -5.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 15,
+   "rodic": 14,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.5168134537930675,
+   "nove_mm": 2.4765542964825764,
+   "uhel": -123.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 15,
+   "rodic": 14,
+   "druh": "rám × rám",
+   "r16_mm": 3.0353174909569294,
+   "nove_mm": 2.4490633463508296,
+   "uhel": -38.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 16,
+   "rodic": 15,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 1.3267978649638983,
+   "nove_mm": 1.326795744804898,
+   "uhel": -5.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 16,
+   "rodic": 15,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.793056166727325,
+   "nove_mm": 2.7930555993929116,
+   "uhel": 33.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 16,
+   "rodic": 15,
+   "druh": "rám × rám",
+   "r16_mm": 2.5251994351655105,
+   "nove_mm": 2.2700294750556944,
+   "uhel": 61.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 17,
+   "rodic": 16,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.29220696187101214,
+   "nove_mm": 0.29220735666432657,
+   "uhel": 17.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 17,
+   "rodic": 16,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.0927286826566327,
+   "nove_mm": 2.43168125878623,
+   "uhel": 14.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 17,
+   "rodic": 16,
+   "druh": "rám × rám",
+   "r16_mm": 2.0575954235987215,
+   "nove_mm": 2.0575958410766773,
+   "uhel": -19.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 18,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.2920714504889736,
+   "nove_mm": 0.29207795509227563,
+   "uhel": 41.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 18,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092645749511219,
+   "nove_mm": 3.092647533328458,
+   "uhel": 26.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 18,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 2.0410344820455184,
+   "nove_mm": 2.0410234310149087,
+   "uhel": 56.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 19,
+   "rodic": 18,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.2920714504889434,
+   "nove_mm": 0.2920736914296125,
+   "uhel": -48.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 19,
+   "rodic": 18,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092701961997569,
+   "nove_mm": 3.0926961869339156,
+   "uhel": -51.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 19,
+   "rodic": 18,
+   "druh": "rám × rám",
+   "r16_mm": 3.3424433092036647,
+   "nove_mm": 2.154924011533014,
+   "uhel": 12.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 20,
+   "rodic": 19,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": 127.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 20,
+   "rodic": 19,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.0925685563854386,
+   "nove_mm": 3.092560973426976,
+   "uhel": 103.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 20,
+   "rodic": 19,
+   "druh": "rám × rám",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": 119.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 2.456548280215067,
+   "nove_mm": 2.456548280215067,
+   "uhel": -30.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.641579600912086,
+   "nove_mm": 2.517261430851159,
+   "uhel": -5.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám × rám",
+   "r16_mm": 4.205938657281475,
+   "nove_mm": 2.4078469944902023,
+   "uhel": -8.0,
+   "novy_ram": true,
+   "ok": true
+  }
+ ],
+ "popis": "Přesná kontrola sítí (FCL) se všemi hotovými novými rámy; kontrola/pevnost/mezery_nove.py"
+}

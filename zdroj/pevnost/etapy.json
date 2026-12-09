@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 4,
+ "etapa_hotova": 5,
  "etapy": [
   {
    "n": 0,
@@ -40,8 +40,8 @@
   {
    "n": 5,
    "nazev": "Nohy",
-   "obsah": "otočná kyčel, vidlice kyčle, stehno, bérec, kotník, chodidlo",
-   "stav": "čeká"
+   "obsah": "rámy otočné kyčle, vidlice kyčle, stehna, bérce, kotníku a chodidla dorostlé do splnění pevnosti (rozhodnutí majitele 9. 12.: tuhost nohou posoudí řetězec v etapě 7); bérec R16 vyhoví beze změny; MKP na jemné síti, přesná kontrola mezer s ořezem; +125 g na nohu; STL „etapa5“",
+   "stav": "nasazeno"
   },
   {
    "n": 6,
@@ -52,7 +52,7 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy paží do modelu a kontrola mezer; tuhost trupu na jedné noze v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení trupu",
+   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy paží do modelu a kontrola mezer; tuhost trupu na jedné noze a nohou v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení",
    "stav": "čeká"
   },
   {
