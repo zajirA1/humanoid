@@ -16,6 +16,30 @@ POHYBY = {   # název: (režim, nastavení prvků stránky)
     'zvedani': ('pickup', {'r10Object': 'box', 'r10Hands': 'both', 'r10Surface': 'floor', 'r10Mass': '0', 'r10Ballast': '0'}),
     'sed': ('sit', {}),
 }
+def varianty():
+    """Všechny pohyby stránky ve všech volbách – jen polohy kloubů, pro výpočet volného prostoru kolem rámů."""
+    V = [('tanec', 'dance', {}, None), ('sed', 'sit', {}, None), ('vychozi', 'home', {}, None)]
+    V += [(f'schody-{h}', 'stairs', {'height': h}, None) for h in ('150', '180')]
+    V += [(f'otoceni-{a}-{d}', 'turn', {'r10TurnAngle': a, 'r10Direction': d}, None) for a in ('45', '90', '180', '360') for d in ('left', 'right')]
+    V += [(f'chuze-{g}', 'walk', {}, g) for g in ('r7', 'r6', 'power')]
+    V += [(f'zvedani-{o}-{h}-{p}', 'pickup', {'r10Object': o, 'r10Hands': h, 'r10Surface': p, 'r10Mass': '0', 'r10Ballast': '0'}, None)
+          for o in ('mug', 'sock', 'box') for h in ('right', 'left', 'both') for p in ('table', 'floor')]
+    return V
+
+def export_vsech(pg, out, krok=1):
+    nazvy = []; Q = []; RT = []
+    for nazev, rezim, nast, chuze in varianty():
+        for k, v in nast.items():
+            pg.evaluate("([k,v])=>{const e=document.getElementById(k);e.value=v;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}", [k, v])
+        pg.evaluate("(m)=>window.__h22.choose(m)", rezim)
+        if chuze: pg.evaluate("(g)=>document.querySelector('[data-gait=\"'+g+'\"]').click()", chuze)
+        d = pg.evaluate("""(krok)=>{const H=window.__h22,n=H.info().frames,q=[],rt=[];
+            for(let i=0;i<n;i+=krok){H.setIdx(i);const a=H.row();q.push(Array.from(a.q).map(v=>Math.round(v*10)/10));
+              rt.push(Array.from(a.rt).map((v,k)=>k<9?Math.round(v*1e5)/1e5:Math.round(v*100)/100))}return {q,rt}}""", krok)
+        nazvy.append([nazev, len(d['q'])]); Q += d['q']; RT += d['rt']; print(nazev, len(d['q']), 'poloh')
+    with gzip.open(out / 'vsechny-polohy.json.gz', 'wt', encoding='utf-8') as f: json.dump(dict(nazvy=nazvy, krok=krok, q=Q, rt=RT), f, separators=(',', ':'))
+    print('celkem', len(Q), 'poloh')
+
 def main():
     from playwright.sync_api import sync_playwright
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'web/app/emil-h22.html'
@@ -37,5 +61,6 @@ def main():
             d.update(nazev=nazev, rezim=rezim, nastaveni=nast, zdroj=str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src))
             with gzip.open(out / f'{nazev}.json.gz', 'wt', encoding='utf-8') as f: json.dump(d, f, separators=(',', ':'))
             print(nazev, rezim, len(d['q']), 'snímků', d['hz'], 'Hz')
+        export_vsech(pg, out)
         b.close()
 if __name__ == '__main__': main()

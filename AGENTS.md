@@ -55,6 +55,12 @@ Plán přepracování po etapách (0–8) je v oddílu Pevnost na stránce (`zdr
 a kritéria v `kontrola/pevnost/kriteria.py` (PETG 40/15 MPa; provoz 1,5× simulace s rezervou 3, mezní stav blokovací moment s rezervou 1,5;
 tuhost 0,5 mm / 0,5°; tisk stěny ≥ 3 mm). Audit R16: `vypocty/pevnost-2026-12-07`. Tištěné rámy R16 nevyhovují – jen na zkoušku sestavení.
 Úchopové nástavce se ruší (ruka bere přímo). Po každé etapě nasadit (pokyn majitele 8. 12. 2026).
+Pravidla mezer pro nové rámy (od etapy 4): nový materiál ≥ 2 mm od dílů sousedních článků, ≥ 10 mm od nesousedních článků a krytů
+(návrh s rezervou 0,5 mm, `prostor.ODSTUP_BLIZKE/ODSTUP_DALEKE`), ≥ 0,5 mm od vlastních dílů, ≥ 3 mm nad podlahou (přelez 3,5 mm od podlahy i schodu);
+polohy = všechny čisté pohyby stránky + klíčové polohy vstávání a zvedání rukama (bez `schody-150/180`, `chuze-r6/r7`, ty kolidují už v R16).
+Přesná kontrola sítí: `kontrola/pevnost/mezery_nove.py` (`--pohyb prelez|vse`, `--sousedni`). Rámy roste `kontrola/pevnost/ram_rust.py <článek>`
+(STL `web/app/tisk/pevnost/ram-LL-l|p-etapaN.stl`, výsledky `zdroj/pevnost/ukoly/ramy.json`), trup `trup_skrin.py navrh|mkp` + `trup_skrin_vystup.py`
+(uzavřená skříň: korpus + 2 desky). Dlouhé výpočty jsou navazovatelné (`--pokracuj`). Hmotnost celého přepracování nejvýš +20 % (pokyn majitele 8. 12. 2026).
 
 ## Nová revize z úpravy kloubů
 

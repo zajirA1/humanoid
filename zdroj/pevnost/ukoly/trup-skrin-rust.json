@@ -1,0 +1,159 @@
+{
+ "popis": "Zkouška dorůstání skříně se zesílením (hrubá síť, stav B = stoj na jedné noze se švihovou nohou), 9. 12. 2026; nepoužito – rozhodnutí majitele: skříň bez dorůstání",
+ "kroky": [
+  {
+   "krok": 0,
+   "objem_korpusu_cm3": 357.48775,
+   "prvku": 370557,
+   "hodnoty": {
+    "provoz_vm": 3.664018154144287,
+    "provoz_napric": 1.74286949634552,
+    "mezni_vm": 7.9034013748168945,
+    "mezni_napric": 3.736845016479492,
+    "posun_mm": 1.2480064957937096,
+    "natoceni_deg": 0.735610972388029,
+    "stavy": {
+     "A": {
+      "provoz_vm": 2.1859123706817627,
+      "mezni_vm": 3.6532814502716064,
+      "provoz_napric": 1.1390856504440308,
+      "mezni_napric": 1.8941848278045654,
+      "tuhost": {
+       "rameno L": {
+        "posun_mm": 0.2826564627650001,
+        "natoceni_deg": 0.391212165688798,
+        "hodnotit_natoceni": true
+       },
+       "rameno P": {
+        "posun_mm": 0.26778238294365914,
+        "natoceni_deg": 0.3958310607493239,
+        "hodnotit_natoceni": true
+       }
+      }
+     },
+     "C hruď": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.5142320394515991,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.6034048795700073,
+      "tuhost": {}
+     },
+     "C záda": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.4553375244140625,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.5289797186851501,
+      "tuhost": {}
+     },
+     "C rameno": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.8708008527755737,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.5648702383041382,
+      "tuhost": {}
+     },
+     "B": {
+      "provoz_vm": 3.664018154144287,
+      "mezni_vm": 7.9034013748168945,
+      "provoz_napric": 1.74286949634552,
+      "mezni_napric": 3.736845016479492,
+      "tuhost": {
+       "rameno L": {
+        "posun_mm": 0.7691310708064922,
+        "natoceni_deg": 0.735610972388029,
+        "hodnotit_natoceni": true
+       },
+       "rameno P": {
+        "posun_mm": 1.2480064957937096,
+        "natoceni_deg": 0.7000508930352095,
+        "hodnotit_natoceni": true
+       },
+       "kyčel P": {
+        "posun_mm": 0.7361046404577517,
+        "natoceni_deg": 0.49203809222018446,
+        "hodnotit_natoceni": true
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "krok": 1,
+   "objem_korpusu_cm3": 514.8365,
+   "prvku": 282758,
+   "hodnoty": {
+    "provoz_vm": 2.1047065258026123,
+    "provoz_napric": 0.9940475225448608,
+    "mezni_vm": 4.600890159606934,
+    "mezni_napric": 2.095609188079834,
+    "posun_mm": 0.6579799449747061,
+    "natoceni_deg": 0.3980845995474347,
+    "stavy": {
+     "A": {
+      "provoz_vm": 1.2309157848358154,
+      "mezni_vm": 2.0463688373565674,
+      "provoz_napric": 0.6168433427810669,
+      "mezni_napric": 1.029032588005066,
+      "tuhost": {
+       "rameno L": {
+        "posun_mm": 0.11887702091122308,
+        "natoceni_deg": 0.179844855830304,
+        "hodnotit_natoceni": true
+       },
+       "rameno P": {
+        "posun_mm": 0.11086553791415638,
+        "natoceni_deg": 0.16949784437379875,
+        "hodnotit_natoceni": true
+       }
+      }
+     },
+     "C hruď": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.332041621208191,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.4449242353439331,
+      "tuhost": {}
+     },
+     "C záda": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.1666126251220703,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.3835356831550598,
+      "tuhost": {}
+     },
+     "C rameno": {
+      "provoz_vm": 0.0,
+      "mezni_vm": 1.1856698989868164,
+      "provoz_napric": 0.0,
+      "mezni_napric": 0.32950496673583984,
+      "tuhost": {}
+     },
+     "B": {
+      "provoz_vm": 2.1047065258026123,
+      "mezni_vm": 4.600890159606934,
+      "provoz_napric": 0.9940475225448608,
+      "mezni_napric": 2.095609188079834,
+      "tuhost": {
+       "rameno L": {
+        "posun_mm": 0.4158738034670239,
+        "natoceni_deg": 0.3980845995474347,
+        "hodnotit_natoceni": true
+       },
+       "rameno P": {
+        "posun_mm": 0.6579799449747061,
+        "natoceni_deg": 0.30925639592283943,
+        "hodnotit_natoceni": true
+       },
+       "kyčel P": {
+        "posun_mm": 0.4099291319095394,
+        "natoceni_deg": 0.23850465904107787,
+        "hodnotit_natoceni": true
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

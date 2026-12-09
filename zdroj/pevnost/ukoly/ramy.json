@@ -1,0 +1,267 @@
+{
+ "8": {
+  "ram": "r11_clear_L_shoulder_pitch_ram",
+  "objem_r16_cm3": 40.065375,
+  "hmotnost_r16_g": 40.74956925000001,
+  "objem_cm3": 72.60090270898345,
+  "hmotnost_g": 67.08130475,
+  "kroky": [
+   {
+    "krok": 0,
+    "objem_cm3": 72.883625,
+    "hmotnost_g": 67.08130475,
+    "smer_tisku": "z",
+    "hodnoty": {
+     "provoz_vm": 2.453619956970215,
+     "provoz_napric": 1.4978911876678467,
+     "mezni_vm": 4.33020544052124,
+     "mezni_napric": 2.4535627365112305,
+     "posun_mm": 0.24121257918447958,
+     "natoceni_deg": 0.3373179255040893
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "prvku": 138910
+   }
+  ],
+  "overeni": {
+   "krok": 0,
+   "prvku": 431970,
+   "smer_tisku": "z",
+   "hodnoty": {
+    "provoz_vm": 2.8280367851257324,
+    "provoz_napric": 1.5351128578186035,
+    "mezni_vm": 4.772042274475098,
+    "mezni_napric": 2.4953372478485107,
+    "posun_mm": 0.28444320365943987,
+    "natoceni_deg": 0.3687520829979075
+   },
+   "splneno": true,
+   "kriteria": {
+    "provoz_vm": true,
+    "provoz_napric": true,
+    "mezni_vm": true,
+    "mezni_napric": true,
+    "posun": true,
+    "natoceni": true
+   }
+  },
+  "splneno": true,
+  "sit": "sjednoceno s přesnou sítí R16",
+  "vodotesny": true,
+  "zatizeni": {
+   "Rameno · boční zdvih": {
+    "F": 18.06,
+    "Mb": 1.107,
+    "Mx": 0.497,
+    "kloub": "Rameno · boční zdvih",
+    "stall": 2.941995,
+    "Mb_mezni": 2.941995
+   }
+  },
+  "ploch": 16472,
+  "r16": {
+   "smer_tisku": "z",
+   "hodnoty": {
+    "provoz_vm": 31.42990493774414,
+    "provoz_napric": 14.289456367492676,
+    "mezni_vm": 52.03340148925781,
+    "mezni_napric": 23.895729064941406,
+    "posun_mm": 7.044069380204031,
+    "natoceni_deg": 7.393436641242812
+   },
+   "prvku": 165538
+  }
+ },
+ "9": {
+  "ram": "r11_clear_L_shoulder_roll_ram",
+  "objem_r16_cm3": 31.396625,
+  "hmotnost_r16_g": 32.42459225,
+  "objem_cm3": 48.565658974054585,
+  "hmotnost_g": 48.18884825,
+  "kroky": [
+   {
+    "krok": 0,
+    "objem_cm3": 49.139,
+    "hmotnost_g": 48.18884825,
+    "smer_tisku": "z",
+    "hodnoty": {
+     "provoz_vm": 3.945575714111328,
+     "provoz_napric": 1.8312461376190186,
+     "mezni_vm": 4.5352463722229,
+     "mezni_napric": 2.160391330718994,
+     "posun_mm": 0.33057987194038296,
+     "natoceni_deg": 0.38716193672016164
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "prvku": 154891
+   }
+  ],
+  "overeni": {
+   "krok": 0,
+   "prvku": 374177,
+   "smer_tisku": "z",
+   "hodnoty": {
+    "provoz_vm": 3.9118072986602783,
+    "provoz_napric": 1.7686299085617065,
+    "mezni_vm": 4.545821189880371,
+    "mezni_napric": 2.0997323989868164,
+    "posun_mm": 0.3185424292659094,
+    "natoceni_deg": 0.3664259518639913
+   },
+   "splneno": true,
+   "kriteria": {
+    "provoz_vm": true,
+    "provoz_napric": true,
+    "mezni_vm": true,
+    "mezni_napric": true,
+    "posun": true,
+    "natoceni": true
+   }
+  },
+  "splneno": true,
+  "sit": "sjednoceno s přesnou sítí R16",
+  "vodotesny": true,
+  "zatizeni": {
+   "Loket": {
+    "F": 18.92,
+    "Mb": 0.42,
+    "Mx": 1.052,
+    "kloub": "Loket",
+    "stall": 2.941995,
+    "Mb_mezni": 0.52
+   }
+  },
+  "ploch": 14830,
+  "r16": {
+   "smer_tisku": "z",
+   "hodnoty": {
+    "provoz_vm": 24.216529846191406,
+    "provoz_napric": 12.422788619995117,
+    "mezni_vm": 29.58173179626465,
+    "mezni_napric": 15.166633605957031,
+    "posun_mm": 3.837377526664816,
+    "natoceni_deg": 6.217548447785757
+   },
+   "prvku": 148185
+  }
+ },
+ "10": {
+  "ram": "r8_L_elbow_ram",
+  "objem_r16_cm3": 33.50625,
+  "hmotnost_r16_g": 35.20887675,
+  "objem_cm3": 79.67393608077187,
+  "hmotnost_g": 72.56535525,
+  "kroky": [
+   {
+    "krok": 0,
+    "objem_cm3": 78.088125,
+    "hmotnost_g": 70.92572175000001,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 2.05586314201355,
+     "provoz_napric": 0.7726708054542542,
+     "mezni_vm": 2.05586314201355,
+     "mezni_napric": 0.7726708054542542,
+     "posun_mm": 0.45777627036112606,
+     "natoceni_deg": 0.0
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": false,
+     "natoceni": true
+    },
+    "prvku": 100446
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 80.244375,
+    "hmotnost_g": 72.56535525,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 1.9795022010803223,
+     "provoz_napric": 0.7273218035697937,
+     "mezni_vm": 1.9795022010803223,
+     "mezni_napric": 0.7273218035697937,
+     "posun_mm": 0.4302437164518918,
+     "natoceni_deg": 0.0
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true,
+     "posun": true,
+     "natoceni": true
+    },
+    "prvku": 95046
+   }
+  ],
+  "overeni": {
+   "krok": 1,
+   "prvku": 395130,
+   "smer_tisku": "x",
+   "hodnoty": {
+    "provoz_vm": 2.11210298538208,
+    "provoz_napric": 0.7247834801673889,
+    "mezni_vm": 2.11210298538208,
+    "mezni_napric": 0.7247834801673889,
+    "posun_mm": 0.45759575609944037,
+    "natoceni_deg": 0.0
+   },
+   "splneno": true,
+   "kriteria": {
+    "provoz_vm": true,
+    "provoz_napric": true,
+    "mezni_vm": true,
+    "mezni_napric": true,
+    "posun": true,
+    "natoceni": true
+   }
+  },
+  "splneno": true,
+  "sit": "sjednoceno s přesnou sítí R16",
+  "vodotesny": true,
+  "zatizeni": {
+   "dlaň a čelist": {
+    "F": 18.92,
+    "Mb": 0.0,
+    "Mx": 0.0,
+    "stall": 0.0
+   }
+  },
+  "ploch": 15114,
+  "r16": {
+   "smer_tisku": "x",
+   "hodnoty": {
+    "provoz_vm": 15.131631851196289,
+    "provoz_napric": 5.332993984222412,
+    "mezni_vm": 15.131631851196289,
+    "mezni_napric": 5.332993984222412,
+    "posun_mm": 5.170574384861893,
+    "natoceni_deg": 0.0
+   },
+   "prvku": 174205
+  }
+ }
+}

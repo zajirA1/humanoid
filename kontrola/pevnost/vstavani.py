@@ -4,14 +4,14 @@ python3 -I kontrola/pevnost/vstavani.py [--vystup soubor.json]
 Pohyb: leh na břiše → ruce pod rameny → klik (dlaně a holeně na zemi) → kolena pod boky (dlaně a holeně) → dřep s rukama
 na zemi (dlaně a chodidla) → postavení (konec pohybu zvedání ze země). Každá poloha se vybere ze zkoušených úhlů tak, aby
 dotykové body ležely na podlaze, nic jiného do podlahy nezasahovalo, statika jádra simulátoru měla řešení a serva byla co nejméně
-vytížená; pak se poloha usadí v MuJoCo (serva drží úhly) a změří se vnitřní síly v kloubech. Pomalé přechody, bez setrvačnosti.
+vytížená a nesousední díly robota od sebe zůstaly aspoň 10 mm (stejná metoda jako automatická kontrola mezer); pak se poloha usadí v MuJoCo (serva drží úhly) a změří se vnitřní síly v kloubech. Pomalé přechody, bez setrvačnosti.
 """
 import sys, json, itertools, argparse, subprocess, tempfile
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation as Rot
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
 import mujoco, prepocet as P, tempo_schodu as T
 MM = 1e-3
 PALM = {10: [146, -12, 205], 20: [-146, -12, 205]}            # střed dlaně (koule r 12 mm) v souřadnicích článku
@@ -73,6 +73,10 @@ FAZE = [   # název, dotyky, mřížka parametrů (volitelně nejvyšší příp
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--vystup'); x = a.parse_args()
     data = T.nacti_prizpusobeni((210,))[210]; geo, _ = P.nacti_geometrii(data['edits'], pouze_vrcholy=True)
+    import paze as PZ, mezery_nove as MN   # vlastní kolize: nesousední díly aspoň 10 mm od sebe
+    _, items = PZ.nacti(); GG = MN.skupiny(items); pary = MN.pary(GG, False)
+    def mezera(q):
+        b = MN.minima(GG, pary, MN.svety_poloh(data, [q]), cut=12.0); return min((d for d, _ in b.values()), default=12.0)
     vysl = []
     for nazev, dot, mrizka, *mez in FAZE:
         kont = [(l, p) for l, p in PALM.items()] + ([(l, p) for l, p in SHIN.items()] if 'holeně' in dot else [(l, p) for l, ps in SOLE.items() for p in ps])
@@ -83,6 +87,7 @@ def main():
             q = q_z(**dict(zip(keys, vals)))
             rt, rozptyl, mz = koren(data, q, kont, geo, kcl)
             if rozptyl > 3 or mz < 3 or (mez and mz > mez[0]): continue
+            if mezera(q) < 10.0: continue
             fl = [v for l, p in kont for v in [l, *p]]
             s = statika(q, rt, fl)
             if s['s50'] is None: continue
@@ -92,7 +97,7 @@ def main():
         kl, naklon, odch = usad(data, geo, q, rt, s['ff'] or [0] * 22)
         jm = int(np.argmax([abs(t) / l if j not in (11, 21) else 0 for j, (t, l) in enumerate(zip(s['tau'], P.LIM))]))
         w = P.fk(list(q), rt, np.array(data['P']), np.array(data['E']))
-        vysl.append(dict(faze=nazev, dotyky=dot, mozna=True, hlava_z=float((w[1][0] @ np.array(data['P'][1]) + w[1][1])[2]), panev_z=float((w[22][0] @ np.array(data['P'][2]) + w[22][1])[2]),
+        vysl.append(dict(faze=nazev, dotyky=dot, mozna=True, mezera_dilu_mm=float(mezera(q)), hlava_z=float((w[1][0] @ np.array(data['P'][1]) + w[1][1])[2]), panev_z=float((w[22][0] @ np.array(data['P'][2]) + w[22][1])[2]),
                          vyuziti_mujoco=max(kl[P.JN[j]]['tau'] / P.LIM[j] for j in range(22) if j not in (11, 21)),
                          kloub_mujoco=max((kl[P.JN[j]]['tau'] / P.LIM[j], P.JN[j]) for j in range(22) if j not in (11, 21))[1], parametry=par, vyuziti_statika=s50, kloub=P.JN[jm], min_vyska_mm=mz,
                          naklon_po_usazeni_deg=naklon, odchylka_kloubu_deg=odch, tau_statika=s['tau'], klouby=kl, q=list(map(float, q)), rt=rt))

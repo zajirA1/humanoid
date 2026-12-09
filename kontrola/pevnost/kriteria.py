@@ -21,7 +21,7 @@ MEZE = dict(
     mezni_z=PETG['pevnost_napric_MPa'] / REZERVA_MEZNI,        # 10 MPa
     posun_mm=0.5, natoceni_deg=0.5, retezec_mm=3.0,
     stena_mm=3.0, kolem_sroubu_mm=3.0, zaobleni_mm=2.0,
-    narust_hmotnosti=0.10,
+    narust_hmotnosti=0.20,    # rozhodnutí majitele 8. 12. 2026 (dříve 10 %)
 )
 
 

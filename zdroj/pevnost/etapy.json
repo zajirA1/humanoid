@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 3,
+ "etapa_hotova": 4,
  "etapy": [
   {
    "n": 0,
@@ -28,14 +28,14 @@
   {
    "n": 3,
    "nazev": "Paže",
-   "obsah": "rámy ramene, bočního ramene a předloktí zesílené do volného prostoru (1 284 poloh, odstup 2 mm), MKP: provoz i mezní stav a tuhost vyhovují; +96 cm³ na paži (ověřeno i jemnou sítí); STL ke stažení",
+   "obsah": "rámy ramene, bočního ramene a předloktí zesílené do volného prostoru; v etapě 4 přepočítané podle přísnějších pravidel mezer (sousední články 2 mm, nesousední 10 mm, s rezervou 0,5 mm, všechny pohyby); MKP na jemné síti: provoz, mezní stav i tuhost vyhovují; +96 cm³ (asi 80 g) na paži; STL „etapa4“",
    "stav": "nasazeno"
   },
   {
    "n": 4,
    "nazev": "Trup",
-   "obsah": "rám trupu R16 spočítán (nejslabší díl); pevnostní varianta unese provoz, mezní stav i pád přes chránič, tuhost ve stoji na jedné noze nesplní (4,5 mm místo 0,5 mm); uzavřená skříň (nosné kryty) je správný směr – čeká na rozhodnutí majitele",
-   "stav": "probíhá"
+   "obsah": "uzavřená skříň: korpus, přední a zadní deska 2,5 mm na zálisky M3, podstavce serv kyčlí, kýl a žlaby serv ramen; pevnost ve všech stavech s velkou rezervou, tuhost na obou nohou vyhovuje, na jedné noze natočení ano (0,44°), posun ne (0,78 mm) – posoudí etapa 7 v řetězci (rozhodnutí majitele 9. 12.); paže přepočítané s přísnějšími mezerami; oprava polohy vstávání; STL ke stažení",
+   "stav": "nasazeno"
   },
   {
    "n": 5,
@@ -52,7 +52,7 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy paží do modelu a kontrola mezer",
+   "obsah": "hmotnosti, mezery, dynamika všech úkolů s novými díly a břemenem, tuhost řetězců, serva; nový tiskový katalog a pořadí montáže; nový pohyb Zvednutí bez nástavců na stránce; nové rámy paží do modelu a kontrola mezer; tuhost trupu na jedné noze v řetězci (dlaň a chodidlo ≤ 3 mm), případné zesílení trupu",
    "stav": "čeká"
   },
   {
