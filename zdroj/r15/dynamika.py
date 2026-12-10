@@ -1,5 +1,5 @@
 """Jmenovitá dynamika hotového pohybu R15 pro stránku: špička momentu serva v každé poloze.
-python3 -I dynamika.py <pohyb.json> <výstup.json>"""
+python3 -I dynamika.py <pohyb.json> <výstup.json>   (jiná revize: H22_DATA=zdroj/revize/R17/data)"""
 import sys,os,json,subprocess
 KD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','kontrola'); sys.path.insert(0,KD)
 import numpy as np, prepocet as P
@@ -7,7 +7,7 @@ from scipy.ndimage import gaussian_filter1d
 src,out=sys.argv[1],sys.argv[2]; tmp=out+'.tmp'
 Q=json.load(open(src)); fix=dict(q=Q['q'],rt=Q['rt'],drift=[0]*len(Q['q']),shift=[0]*len(Q['q']))
 json.dump(fix,open(tmp+'f','w')); json.dump({},open(tmp+'u','w'))
-subprocess.run(['node',os.path.join(KD,'prizpusob.js'),os.path.join(KD,'data','model.json'),tmp+'u',tmp,tmp+'f'],check=True,capture_output=True)
+subprocess.run(['node',os.path.join(KD,'prizpusob.js'),os.path.join(P.DATA,'model.json'),tmp+'u',tmp,tmp+'f'],check=True,capture_output=True)   # P.DATA: H22_DATA jako v prepocet.py
 A=json.load(open(tmp)); F=A['frames']
 for x in (tmp,tmp+'f',tmp+'u'): os.remove(x)
 G,_=P.nacti_geometrii({})

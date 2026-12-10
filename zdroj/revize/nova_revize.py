@@ -156,7 +156,7 @@ def main():
     s = sub1(s, r"'R\d+ · statický moment při nejvýhodnějším rozdělení sil mezi opory", f"'{rev} · statický moment při nejvýhodnějším rozdělení sil mezi opory")
     s = sub1(s, r"vk\('Dynamická simulace R\d+ · špička momentu serva'", f"vk('Dynamická simulace {rev} · špička momentu serva'")
     s = sub1(s, r"link\.download='Emil-H22-R\d+-prelez-21cm\.html'", f"link.download='Emil-H22-{rev}-prelez-21cm.html'")
-    s = sub1(s, r'zvolte pracovní sestavu R\d+ \(konstrukce R12[^)]*\)', f'zvolte pracovní sestavu {rev} (konstrukce R12 s posunutými servy, pohyb přelezu {rev})')
+    s = sub1(s, r'zvolte pracovní sestavu R\d+ \([^)]*\)', f'zvolte pracovní sestavu {rev} (konstrukce {prev} s posunutými servy, pohyb přelezu {rev})')
     s = sub1(s, r'vybere pracovní sestavu R\d+\.', f'vybere pracovní sestavu {rev}.')
     # oddíl revize
     dyn_prev = stare['vychozi-dynamika.json']; dyn_new = {kk: bool(v.get('uspech')) for kk, v in R2['dynamika'].items()}
@@ -208,7 +208,9 @@ def main():
            '.rev-sec .r13-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.rev-tip{position:absolute;pointer-events:none;background:#193733;color:#fff;font-size:12.5px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);visibility:hidden;z-index:2}'
            '.rev-sec table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}.rev-sec th,.rev-sec td{border-bottom:1px solid #dbe4dc;padding:5px 8px;text-align:left;vertical-align:top}.rev-sec thead th{font-weight:600;color:#3d5a50;border-bottom:1px solid #9fb5a9}'
            '.rev-sec details{border-top:1px solid #cfdbd1;padding:9px 0}.rev-sec summary{cursor:pointer;font-weight:600;font-size:15px}.rev-sec .r13-scroll{overflow-x:auto}.rev-sec ul{margin:6px 0;padding-left:20px;max-width:95ch}</style>')
-    a_ = s.index('<aside id="r14"'); i0 = s.index('<section', a_)
+    a_ = s.index('<aside id="r14"'); i0 = s.index(f'<section id="rev{prev}" class="rev-sec"', a_) if f'<section id="rev{prev}" class="rev-sec"' in s else s.index('<section', a_)   # horní oddíl předchozí revize (ne oddíl Pevnost)
+    for a2, b2 in ((f"$('rev{prev}')", f"$('rev{rev}')"), (f"jump.href='#rev{prev}'", f"jump.href='#rev{rev}'"), (f"textContent='Zpráva o konstrukci {prev}'", f"textContent='Zpráva o konstrukci {rev}'")):
+        if s.count(a2) == 1: s = s.replace(a2, b2)   # zprávu nové revize přesune skript stránky pod pracovní plochu
     depth, pos = 0, i0                         # konec předchozího horního oddílu (vnořené <section> se počítají)
     for mm in re.finditer(r'<section\b|</section>', s[i0:]):
         depth += 1 if mm.group(0) != '</section>' else -1

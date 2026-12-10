@@ -2,7 +2,7 @@
 python3 -I kontrola/prepocet.py <upravy.json> <výstupní složka> [--rychle]"""
 import sys,os,json,gzip,math,subprocess,time,hashlib
 import numpy as np
-TU=os.path.dirname(os.path.abspath(__file__)); DATA=os.path.join(TU,'data'); sys.path.insert(0,TU)
+TU=os.path.dirname(os.path.abspath(__file__)); DATA=os.environ.get('H22_DATA') or os.path.join(TU,'data'); sys.path.insert(0,TU)   # H22_DATA: data jiné revize (pevnostní etapy = R16)
 MEZE=dict(max_vyuziti=0.85,mezera_dilu_mm=9.0,odstup_schod_mm=3.0,posun_opory_mm=0.5)
 CIL_DOLADENI=9.5
 ROBUST=dict(rezerva_mm=15.0,predzatizeni_N=5.0)   # slabé místo: rezerva těžiště nebo zatížení nezbytné opory pod touto hodnotou   # doladění volných končetin míří s rezervou 0,5 mm nad mez
@@ -28,7 +28,7 @@ def nacti_geometrii(edits, *, pouze_vrcholy=False):
         m=fcl.BVHModel(); m.beginModel(len(v),len(f)); m.addSubModel(np.ascontiguousarray(v,float),np.ascontiguousarray(f,np.int32)); m.endModel(); return m
     groups={}
     import ram   # rám se přizpůsobí posunu serva (stejně jako v prohlížeči)
-    items=[dict(it,v=np.array(it['v'],float).reshape(-1,3)) for it in items]; ram.prizpusob(items,edits,PAR)
+    items=[dict(it,v=np.array(it['v'],float).reshape(-1,3)) for it in items]; ram.prizpusob(items,edits,PAR,zaklad=M.get('zaklad'))
     for it in items:
         v=it['v']; f=np.array(it['f'],int).reshape(-1,3); j=it['owner']; e=edits.get(str(j)) if isinstance(j,int) else None
         if e and it['kind']=='cad' and not it['frame'] and j<22:

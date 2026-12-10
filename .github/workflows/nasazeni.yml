@@ -42,14 +42,16 @@ jobs:
       - name: Sestavení tiskových podkladů R16
         if: hashFiles('zdroj/tisk/generuj.py') != ''
         run: |
-          if [ "$(python -c 'import json; print(json.load(open("kontrola/data/model.json"))["revize"])')" = "R16" ]; then
+          # Katalog R16 (ověřené projekty a G-code) patří k modelu R16 – ten od vydání R17 leží v zdroj/revize/R16/data.
+          # Nosné rámy a skříň trupu R17 vydává zvlášť tiskový katalog pevnosti (web/app/tisk/pevnost).
+          if [ "$(python -c 'import json; print(json.load(open("zdroj/revize/R16/data/model.json"))["revize"])')" = "R16" ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq openscad libgeos-dev
             python -m venv "$RUNNER_TEMP/tisk-r16"
             export PATH="$RUNNER_TEMP/tisk-r16/bin:$PATH"
             python -m pip install numpy==2.3.5 scipy==1.17.0 lib3mf==2.5.0 libigl==2.6.3
             # Nasazujeme přesné projekty, pro které Bambu Studio uložilo dráhy a spotřebu.
-            echo '6bb8d8983fcffd494817bb2fd11163a1999a181831895f74b4da15eb9ed1bc8c  kontrola/data/model.json' | sha256sum -c -
+            echo '6bb8d8983fcffd494817bb2fd11163a1999a181831895f74b4da15eb9ed1bc8c  zdroj/revize/R16/data/model.json' | sha256sum -c -
             python -m zipfile -e zdroj/revize/R16/tisk-overeny.zip web/app/tisk/R16
             python -I testy/t_tisk.py --lib3mf --rezy --cgal
             python -I zdroj/tisk/pripoj_kobru.py

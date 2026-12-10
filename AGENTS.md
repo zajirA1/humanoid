@@ -91,6 +91,31 @@ Tiskový katalog nových rámů (část 5): `tisk_ramu.py` → projekty 3MF vedl
 nastavení z `web/app/tisk/emil/miska.3mf` + 5 obvodů, 40 % gyroid, podpěry stromové) a `tisk-ramu.json` (orientace, podpěry, pořadí montáže).
 Směr vrstev = `smer_tisku` z MKP (díl ve sliceru neotáčet); `index.php?data=tisk-pevnost` vydává STL i 3MF podle `platne.txt`. Plátkování tu není (chybí slicer).
 
+## Vydání R17 (etapa 8 pevnosti)
+
+`kontrola/data` je od vydání R17 revize R17 (nové rámy z `web/app/tisk/pevnost/platne.txt`, skříň trupu = korpus s příznakem `zapeceno` + desky,
+hmotnosti `zdroj/pevnost/ukoly/hmotnosti.json`, výchozí pohyb = doladěný přelez). R16 je archivovaná v `zdroj/revize/R16/data`; pevnostní nástroje
+(`kontrola/pevnost/*`) počítají dál nad R16 (`import r16` nastaví `H22_DATA`, stejně jako `prepocet.py`, `tempo_schodu.py`, `rozpis.py` a `zdroj/r15/dynamika.py`).
+Rám se `zapeceno` přetvoří jen o úpravu nad základ revize (`kontrola/ram.py`, v prohlížeči `r14RamRozdil` v `r14ui.js`).
+Postup: `kontrola/pevnost/prelez_r17.py` (přelez R17, viz níže) → `zdroj/revize/revize_pevnost.py data --pohyb zdroj/pevnost/ukoly/prelez-r17-pohyb.json`
+(geometrie a model R17 do `zdroj/revize/R17/data`) → `revize_pevnost.py kontrola` (plná kontrola,
+srovnávací hodnoty) → `H22_DATA=zdroj/revize/R17/data python3 -I zdroj/r15/dynamika.py zdroj/revize/R17/pohyb.json zdroj/revize/R17/dynamika.json`,
+`H22_DATA=… python3 -I kontrola/rozpis.py zdroj/revize/R17/rozpis.json --krok 2`, `H22_DATA=… python3 -I kontrola/tempo_schodu.py zdroj/revize/R17/tempo-schodu.json --revize R17 --procesy 2`
+→ stránka: `zdroj/revize/stranka_r17.py` (na stránku R16 0.22: sítě R17 v bloku `r17Data` ve formátu readCAD, hmotnosti i `r10MassModels.r9`, přelez, statika,
+mračna bodů, časování, oddíl `revR17` s R16 uvnitř) → `zdroj/revize/zved_r17.py` (pohyb Zvednutí v sestavě R17 = zvednutí rukama z etapy 7) →
+`zdroj/pevnost/sestav.py` → `stranka_r17.py --data` (zkopíruje R17 do `kontrola/data`). Katalog R16 (ověřené projekty a G-code) se ve workflow
+Nasazení sestavuje proti `zdroj/revize/R16/data/model.json`.
+Doladěný přelez z etapy 7 s novými rámy procházel schodem (FCL: holeň −12,9 mm, díly 1,2 mm – `zdroj/revize/R17/mezery-etapa7.json`); MuJoCo to nevidí
+(kontaktní tvary jen chodidla, návleky a dlaně). Doladění pánve proto hlídá i mezery: `kontrola/pevnost/mezery_pole.py` (vzdálenostní pole skupin dílů,
+mřížka 1 mm, 1000 bodů povrchu; proti FCL −0,6…+0,7 mm u dílů, 0…+1,1 mm od schodu; `H22_DATA=zdroj/revize/R17/data python3 -I kontrola/pevnost/mezery_pole.py <bin>`).
+Přelez R17 = `kontrola/pevnost/prelez_r17.py` → `zdroj/pevnost/ukoly/prelez-r17-pohyb.json`: z uzlů etapy 7 nejdřív volné končetiny (`prelez_volne.py` –
+postup automatické kontroly `kontrola/doladeni.py`, mezery z polí, cíl 10,5/4,5 mm, změna nejvýš 20°), pak posun pánve v oknech s mezerou pod cílem
+(`prelez_ladeni.js` s `mezery_pole`, `cil_dily`, `cil_okoli` a **stropem statiky `j_strop` 0,70** – J nad max(0,70; výchozí J snímku) se silně trestá;
+bez stropu ladění mezer zvedlo J v 288–420 na 0,90 a robot v MuJoCo padal při zvedání zadní nohy v 50–54 s). Okna a cíle jsou v `PRUCHODY` skriptu.
+Celé ladění pánve přes všechna okna s mezerami (`prelez_tezsi.py ladeni --pole …`) se neosvědčilo (J 1,07, hodinu výpočtu).
+Zkoušky skutečného tisku: `kontrola/pevnost/zkousky.py` → vzorky `web/app/tisk/pevnost/vzorek-*.stl|3mf` (ohyb XY a Z, kapsy serv) a `zkousky.json`
+(zkušební závaží rámů a předpověď posunu z poddajnosti MKP); `index.php?data=tisk-pevnost` vydává i `vzorek-*` podle `platne.txt`.
+
 ## Nová revize z úpravy kloubů
 
 Workflow *Nová revize* (`.github/workflows/nova-revize.yml`, vstup = označení prošlého plného přepočtu) spustí

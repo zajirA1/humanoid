@@ -8,6 +8,7 @@ se stlačí nebo natáhne nejvýš na polovinu (do 2026-12 bylo K = 1,6 → spá
 Posuny od více kloubů se sčítají. Pro tisk nosných dílů přetvoření nestačí – posun serva o víc než pár mm řeší nový úchyt.
 Zjednodušení: tvar rámu se jen plynule přetvoří (žádné nové žebro ani výřez), tloušťka stěn v přechodu se mění.
 Není to díl k tisku; střety přetvořeného rámu s ostatními díly hlásí kontrola (rozpis.py).
+Od R17: rám s příznakem 'zapeceno' (skříň trupu z pevnostních etap) už posun základu revize obsahuje – přetvoří ho jen úprava navíc.
 """
 import numpy as np
 R0 = 5.0       # mm kolem obálky dílů serva, kde se rám posouvá celý (stejně jako r14Ram.R0 v r14ui.js)
@@ -44,14 +45,45 @@ def posun_bodu(P, link, obl):
         S += _hladke(dist / R)[:, None] * D[None, :]
     return S
 
-def prizpusob(items, edits, PAR):
-    """items: seznam dictů s 'v' (n×3 numpy, původní poloha) – rámy se přetvoří na místě; vrátí počet změněných rámů"""
+def _vektor(e, klic):
+    d = np.array(e.get('d', [0, 0, 0]), float)
+    if klic == 'd': return d
+    return np.array(e['E'], float) if 'E' in e else (d.copy() if e.get('carry') else np.zeros(3))
+
+def rozdil(edits, zaklad):
+    """úprava bez posunů základu revize (po kloubech d − d_z, E − E_z)"""
+    out = {}
+    for k in set(edits or {}) | set(zaklad or {}):
+        e, z = (edits or {}).get(k, {}), (zaklad or {}).get(k, {})
+        d, E = _vektor(e, 'd') - _vektor(z, 'd'), _vektor(e, 'E') - _vektor(z, 'E')
+        if np.linalg.norm(d) >= 0.05 or np.linalg.norm(E) >= 0.05: out[k] = dict(d=d.tolist(), E=E.tolist())
+    return out
+
+def poloha_se_zakladem(it, zaklad):
+    """vrcholy dílu serva po posunu o základ revize (stejné pravidlo jako prepocet.nacti_geometrii)"""
+    j = it['owner']; e = (zaklad or {}).get(str(j)) if isinstance(j, int) else None
+    if not e or it['kind'] != 'cad' or it['frame'] or j >= 22: return it['v']
+    d, E = _vektor(e, 'd'), _vektor(e, 'E')
+    return it['v'] + (d - E if it['link'] == j else d)
+
+def prizpusob(items, edits, PAR, zaklad=None):
+    """items: seznam dictů s 'v' (n×3 numpy, původní poloha) – rámy se přetvoří na místě; vrátí počet změněných rámů.
+    Rám s 'zapeceno' (R17: skříň trupu navržená kolem serv už posunutých o základ revize) má posun základu v sobě: přetvoří se jen
+    o rozdíl úpravy proti základu a oblasti se berou z poloh dílů serv posunutých o základ (bez úpravy uživatele se nemění)."""
     for it in items: it['_v0'] = it['v']
     obl = oblasti(items, edits, PAR); n = 0
-    if obl:
+    obl_z = []
+    if any(it.get('zapeceno') for it in items):
+        r = rozdil(edits, zaklad)
+        if r:
+            for it in items: it['_v0'] = poloha_se_zakladem(it, zaklad)
+            obl_z = oblasti(items, r, PAR)
+    if obl or obl_z:
         for it in items:
-            if it['frame'] and it['kind'] == 'cad' and any(l == it['link'] for l, *_ in obl):
-                S = posun_bodu(it['v'], it['link'], obl)
+            if not (it['frame'] and it['kind'] == 'cad'): continue
+            o = obl_z if it.get('zapeceno') else obl
+            if any(l == it['link'] for l, *_ in o):
+                S = posun_bodu(it['v'], it['link'], o)
                 if np.abs(S).max() > 1e-6: it['v'] = it['v'] + S; it['_ram'] = True; n += 1
     for it in items: it.pop('_v0', None)
     return n

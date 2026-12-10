@@ -1,4 +1,4 @@
-"""Kontrola kompletních úloh a rychlostí přehrávače R16 v prohlížeči Chromium."""
+"""Kontrola kompletních úloh a rychlostí přehrávače (R16, R17) v prohlížeči Chromium."""
 import argparse
 import json
 from pathlib import Path
@@ -80,18 +80,21 @@ with sync_playwright() as pw:
             if page.locator("#play").inner_text() == "Pauza":
                 click("#play")
         print(f"{key} · čas odpovídá při 0,1×, 1× i 10×", flush=True)
-    change("#h22Tempo", "cil_10_s")
-    seek(1100)
-    assert "záznam" in page.locator("#h22TrackNote").inner_text().lower()
-    def model_picture():
-        box = page.locator("#canvas").bounding_box()
-        assert box and box["height"] > 0
-        return page.screenshot(clip=box, animations="allow")
-    simulated = model_picture()
-    change("#h22Track","planned")
-    assert simulated != model_picture(), "Povelový plán a pád v simulaci musí dát různý obraz."
-    change("#h22Track","measured")
-    print("Kamera vykresluje rozdíl mezi skutečným záznamem z MuJoCo a povely", flush=True)
+    if page.locator('#h22Tempo option[value="cil_10_s"]').count():   # experiment 10 s se záznamem pádu má jen R16 (R17 ho nepočítá)
+        change("#h22Tempo", "cil_10_s")
+        seek(1100)
+        assert "záznam" in page.locator("#h22TrackNote").inner_text().lower()
+        def model_picture():
+            box = page.locator("#canvas").bounding_box()
+            assert box and box["height"] > 0
+            return page.screenshot(clip=box, animations="allow")
+        simulated = model_picture()
+        change("#h22Track","planned")
+        assert simulated != model_picture(), "Povelový plán a pád v simulaci musí dát různý obraz."
+        change("#h22Track","measured")
+        print("Kamera vykresluje rozdíl mezi skutečným záznamem z MuJoCo a povely", flush=True)
+    else:
+        print("Experiment 10 s v časování není (R17) – rozdíl záznamu a povelů se nekontroluje", flush=True)
     change("#h22Tempo", "vybrany")
     seek(0)
     click("#r11StairFault")

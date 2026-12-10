@@ -16,7 +16,7 @@ import sys, json, argparse
 from pathlib import Path
 import numpy as np
 from scipy import ndimage
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import prepocet as P
 import paze as PZ, prostor as PR, mezery_nove as MN, ram_rust as RR
 

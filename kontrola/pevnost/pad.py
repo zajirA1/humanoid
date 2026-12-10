@@ -7,7 +7,7 @@ Tuhost dopadu: solref 4 ms (tvrdá podlaha, tvrdý plast) – špičky sil jsou 
 import sys, json, re, argparse
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import mujoco, prepocet as P, tempo_schodu as T
 MM = 1e-3
 

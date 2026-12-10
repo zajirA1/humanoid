@@ -16,7 +16,7 @@ Pravá strana: rámy jsou zrcadlem levých → D se zrcadlí (síla a posun jako
 import sys, json, argparse
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 UK = ROOT / 'zdroj/pevnost/ukoly'; ZZ = Path('/tmp/retezec')
 UKOLY = ('prelez', 'chuze', 'otoceni', 'zvedani', 'sed')
 # zvednutí rukama bez nástavců s nejtěžším předmětem, který projde (záznamy dělá zved_rukama.py simulace --zaznam, úsek s předmětem)
@@ -152,7 +152,7 @@ def pruhyb_ukolu(z, Pd, konce, t_od=1.0, trup=None):
 
 def cmd_pruhyb():
     import paze as PZ, kriteria as K
-    Pd = json.loads((UK / 'poddajnost.json').read_text()); M = json.loads((ROOT / 'kontrola/data/model.json').read_text())
+    Pd = json.loads((UK / 'poddajnost.json').read_text()); M = json.loads((r16.DATA / 'model.json').read_text())
     S = np.array(M['SOLE']['left']).mean(0); konce = {'noha L': (7, S), 'noha P': (17, S * [-1, 1, 1]), 'ruka L': (10, PZ.DLAN), 'ruka P': (20, PZ.DLAN * [-1, 1, 1])}
     out = dict(popis='Průhyb chodidla a dlaně vůči úchytu končetiny na trupu (mm) z poddajnosti nových rámů a sil v kloubech v úkolech '
                      '(MuJoCo s hmotnostmi nových rámů); provoz = 1,5× simulace; trup jako pevný bod, jeho podíl zvlášť (horní odhad).',

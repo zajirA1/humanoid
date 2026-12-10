@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 7,
+ "etapa_hotova": 8,
  "etapy": [
   {
    "n": 0,
@@ -58,8 +58,8 @@
   {
    "n": 8,
    "nazev": "Vydání R17",
-   "obsah": "revize R17: nové rámy, hmotnosti, doladěný přelez 40 s a zvednutí rukama do simulátoru, oficiální kontrola mezer a dynamiky, tiskový katalog R17; dokumentace, zkušební vzorky a zatěžovací zkouška skutečného tisku",
-   "stav": "čeká"
+   "obsah": "revize R17 v simulátoru (aplikace 0.23.0): sítě nových rámů a skříně trupu, hmotnosti z tisku (3,80 kg) a zvednutí ze země rukama bez nástavců; doladěný přelez z etapy 7 s novými rámy procházel schodem (FCL −12,9 mm, díly 1,2 mm) – opraven doladěním volných končetin a posunem pánve s podmínkou mezer a stropem statiky (kontrola/pevnost/prelez_r17.py); oficiální kontrola R17 prošla: mezera dílů 9,58 mm, odstup od schodu 3,10 mm, servo nejvýš 74,6 %, dynamika 9 z 9 variant; tempo přelezu 40 s (všech 7 kontaktních zkoušek); katalog dílů R17 v panelu (nahrazené a zrušené karty R16, STL a 3MF nových rámů); zkušební vzorky (ohyb napříč a podél vrstev, kapsy serv) a zatěžovací zkouška rámů s předpovědí posunu z MKP; dokumentace",
+   "stav": "nasazeno"
   }
  ]
 }

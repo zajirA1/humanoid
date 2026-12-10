@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import prepocet as P, tempo_schodu as T, ram, kriteria as K
 warnings.filterwarnings('ignore')
 H = 0.5            # voxel, mm
@@ -35,7 +35,7 @@ DLAN = np.array([146.0, -12.0, 205.0]); CELIST = np.array([152.0, -13.0, 216.0])
 
 def nacti():
     data = T.nacti_prizpusobeni((210,))[210]
-    items = json.load(gzip.open(ROOT / 'kontrola/data/geometrie.json.gz', 'rt'))
+    items = json.load(gzip.open(r16.DATA / 'geometrie.json.gz', 'rt'))
     items = [dict(it, v=np.array(it['v'], float).reshape(-1, 3), f=np.array(it['f'], int).reshape(-1, 3)) for it in items]
     ram.prizpusob(items, data['edits'], P.PAR)
     for it in items:
@@ -56,7 +56,7 @@ def vzorky(v, f, krok=1.0):
     return np.vstack(out)
 
 def polohy(data):
-    M = json.loads((ROOT / 'kontrola/data/model.json').read_text()); Q = [np.array(M['q'])[::4]]
+    M = json.loads((r16.DATA / 'model.json').read_text()); Q = [np.array(M['q'])[::4]]
     for p in ['chuze', 'otoceni', 'zvedani', 'sed']:
         Q.append(np.array(json.load(gzip.open(ROOT / f'zdroj/pevnost/pohyby/{p}.json.gz', 'rt'))['q'])[::4])
     U = ROOT / 'zdroj/pevnost/ukoly'

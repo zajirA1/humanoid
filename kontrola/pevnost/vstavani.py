@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation as Rot
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import mujoco, prepocet as P, tempo_schodu as T
 MM = 1e-3
 PALM = {10: [146, -12, 205], 20: [-146, -12, 205]}            # střed dlaně (koule r 12 mm) v souřadnicích článku
@@ -46,7 +46,7 @@ def min_z(data, geo, q, rt, kontaktni_clanky):
 def statika(q, rt, fl):
     with tempfile.TemporaryDirectory() as td:
         a, b = Path(td) / 'v.json', Path(td) / 'o.json'; a.write_text(json.dumps(dict(frames=[dict(q=list(map(float, q)), rt=rt, fl=fl)])))
-        subprocess.run(['node', str(ROOT / 'kontrola/pevnost/statika_pohybu.js'), str(ROOT / 'kontrola/data/model.json'), str(a), str(b)], check=True, capture_output=True)
+        subprocess.run(['node', str(ROOT / 'kontrola/pevnost/statika_pohybu.js'), str(r16.DATA / 'model.json'), str(a), str(b)], check=True, capture_output=True)
         return json.loads(b.read_text())['frames'][0]
 
 def usad(data, geo, q, rt, ff):

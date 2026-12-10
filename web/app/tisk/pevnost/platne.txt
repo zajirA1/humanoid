@@ -44,3 +44,13 @@ ram-20-p-etapa6.3mf
 ram-22-korpus-etapa6.3mf
 ram-22-predni-etapa6.3mf
 ram-22-zadni-etapa6.3mf
+vzorek-kapsa-sts3215.stl
+vzorek-kapsa-sts3250.stl
+vzorek-kapsa-xl330.stl
+vzorek-ohyb-xy.stl
+vzorek-ohyb-z.stl
+vzorek-kapsa-sts3215.3mf
+vzorek-kapsa-sts3250.3mf
+vzorek-kapsa-xl330.3mf
+vzorek-ohyb-xy.3mf
+vzorek-ohyb-z.3mf

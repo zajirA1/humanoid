@@ -10,7 +10,7 @@ Pravé články (12–20) jsou zrcadlem levých v ose x, krk a hlava a trup jsou
 import sys, json, argparse, re
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import paze as PZ, prostor as PR
 
 def teziste(meshes):
@@ -28,7 +28,7 @@ def nove_site(L):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--vystup', default=str(ROOT / 'zdroj/pevnost/ukoly/hmotnosti.json')); x = a.parse_args()
-    M = json.loads((ROOT / 'kontrola/data/model.json').read_text()); LINKS = [list(map(float, l)) for l in M['LINKS']]
+    M = json.loads((r16.DATA / 'model.json').read_text()); LINKS = [list(map(float, l)) for l in M['LINKS']]
     R = json.loads((ROOT / 'zdroj/pevnost/ukoly/ramy.json').read_text()); T = json.loads((ROOT / 'zdroj/pevnost/ukoly/trup-skrin.json').read_text())
     data, items = PZ.nacti(); out = {}; nove = [list(l) for l in LINKS]
     for L in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 22]:

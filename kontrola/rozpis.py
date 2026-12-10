@@ -49,7 +49,7 @@ def nacti_dily(edits,odkazy=None):
     import fcl,gzip
     import ram
     items=json.load(gzip.open(os.path.join(PR.DATA,'geometrie.json.gz'),'rt')); out=[]
-    items=[dict(it,v=np.array(it['v'],float).reshape(-1,3)) for it in items]; ram.prizpusob(items,edits,PR.PAR)
+    items=[dict(it,v=np.array(it['v'],float).reshape(-1,3)) for it in items]; ram.prizpusob(items,edits,PR.PAR,zaklad=PR.M.get('zaklad'))
     for it in items:
         v=it['v']; f=np.array(it['f'],int).reshape(-1,3); j=it['owner']; e=edits.get(str(j)) if isinstance(j,int) else None; zm=bool(it.get('_ram'))
         if e and it['kind']=='cad' and not it['frame'] and j<22:

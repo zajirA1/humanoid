@@ -1,0 +1,165 @@
+{
+ "popis": "Přesné mezery (FCL, každá 2. poloha) doladěného přelezu z etapy 7 s geometrií R17 – před opravou doladění (etapa 8).",
+ "dily_mm": 1.16,
+ "dily_s": 51.3,
+ "okoli_mm": -12.9,
+ "okoli_s": 20.7,
+ "useky_okoli": [
+  {
+   "od": 84,
+   "do": 84,
+   "mm": 2.7719698090936475,
+   "i": 84,
+   "co": [
+    4,
+    "body"
+   ]
+  },
+  {
+   "od": 104,
+   "do": 142,
+   "mm": -12.895136287110432,
+   "i": 124,
+   "co": [
+    5,
+    "body"
+   ]
+  },
+  {
+   "od": 274,
+   "do": 276,
+   "mm": 2.659923334009445,
+   "i": 276,
+   "co": [
+    14,
+    "body"
+   ]
+  },
+  {
+   "od": 344,
+   "do": 382,
+   "mm": -0.05372169864685361,
+   "i": 366,
+   "co": [
+    15,
+    "body"
+   ]
+  }
+ ],
+ "useky_dily": [
+  {
+   "od": 216,
+   "do": 216,
+   "mm": 8.969050670965464,
+   "i": 216,
+   "co": [
+    [
+     4,
+     "body"
+    ],
+    [
+     7,
+     "body"
+    ]
+   ]
+  },
+  {
+   "od": 252,
+   "do": 262,
+   "mm": 6.379861910670356,
+   "i": 260,
+   "co": [
+    [
+     4,
+     "body"
+    ],
+    [
+     7,
+     "body"
+    ]
+   ]
+  },
+  {
+   "od": 282,
+   "do": 300,
+   "mm": 4.978497295465361,
+   "i": 292,
+   "co": [
+    [
+     2,
+     "body"
+    ],
+    [
+     4,
+     "body"
+    ]
+   ]
+  },
+  {
+   "od": 308,
+   "do": 314,
+   "mm": 1.1600172881227124,
+   "i": 308,
+   "co": [
+    [
+     7,
+     "body"
+    ],
+    [
+     15,
+     "body"
+    ]
+   ]
+  },
+  {
+   "od": 742,
+   "do": 746,
+   "mm": 1.1969228779504208,
+   "i": 744,
+   "co": [
+    [
+     7,
+     "body"
+    ],
+    [
+     3,
+     "body"
+    ]
+   ]
+  },
+  {
+   "od": 806,
+   "do": 806,
+   "mm": 8.988746297514194,
+   "i": 806,
+   "co": [
+    [
+     7,
+     "body"
+    ],
+    [
+     5,
+     "sleeve"
+    ]
+   ]
+  },
+  {
+   "od": 996,
+   "do": 1006,
+   "mm": 7.56941574146212,
+   "i": 1002,
+   "co": [
+    [
+     22,
+     "body"
+    ],
+    [
+     14,
+     "body"
+    ]
+   ]
+  }
+ ],
+ "shrnuti": "nejmenší odstup od podlahy a schodu -12,9 mm (průnik), nejmenší mezera dílů 1,2 mm. Pod mezí 3 mm od schodu: levé stehno 14 s (2,8 mm); levá holeň 17–24 s (-12,9 mm); pravé stehno 46 s (2,7 mm); pravá holeň 57–64 s (-0,1 mm). Pod mezí 9 mm mezi díly: levé stehno × levé chodidlo 36 s (9,0 mm); levé stehno × levé chodidlo 42–44 s (6,4 mm); levá kyčel (otočný díl) × levé stehno 47–50 s (5,0 mm); levé chodidlo × pravá holeň 51–52 s (1,2 mm); levé chodidlo × levá kyčel 124 s (1,2 mm); levé chodidlo × levá holeň (návlek) 134 s (9,0 mm); trup × pravé stehno 166–168 s (7,6 mm).",
+ "poloh": 571
+}

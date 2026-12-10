@@ -1,0 +1,502 @@
+{
+ "popis": "Etapa 8 – zkoušky skutečného tisku (R17): zkušební vzorky PETG, vůle kapes serv a zatěžovací zkouška nosných rámů.",
+ "profil": {
+  "wall_loops": "5",
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "top_shell_layers": "6",
+  "bottom_shell_layers": "6",
+  "top_shell_thickness": "1.2",
+  "bottom_shell_thickness": "1.2",
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "support_threshold_angle": "45",
+  "support_on_build_plate_only": "0",
+  "brim_type": "auto_brim",
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2"
+ },
+ "vzorky": [
+  {
+   "stl": "vzorek-ohyb-xy.stl",
+   "projekt": "vzorek-ohyb-xy.3mf",
+   "rozmery_mm": [
+    90.0,
+    10.0,
+    6.0
+   ],
+   "objem_cm3": 5.38,
+   "vodotesny": true,
+   "osa_tisku": "z",
+   "podpery": false,
+   "id": "vzorek-ohyb-xy",
+   "nazev": "Ohybový vzorek XY (naplocho – napětí podél vrstev)",
+   "smer_napeti": "xy",
+   "pevnost_predpoklad_mpa": 40.0,
+   "lom_predpoklad_N": 48.0,
+   "lom_predpoklad_kg": 4.89,
+   "vzorec": "σ = 6·F·a / (b·h²) = F·a / W",
+   "a_mm": 50.0,
+   "b_mm": 10.0,
+   "h_mm": 6.0,
+   "W_mm3": 60.0,
+   "upnuti_mm": 30.0
+  },
+  {
+   "stl": "vzorek-ohyb-z.stl",
+   "projekt": "vzorek-ohyb-z.3mf",
+   "rozmery_mm": [
+    10.0,
+    6.0,
+    90.0
+   ],
+   "objem_cm3": 5.38,
+   "vodotesny": true,
+   "osa_tisku": "x",
+   "podpery": false,
+   "id": "vzorek-ohyb-z",
+   "nazev": "Ohybový vzorek Z (nastojato – napětí napříč vrstvami (soudržnost vrstev))",
+   "smer_napeti": "z",
+   "pevnost_predpoklad_mpa": 15.0,
+   "lom_predpoklad_N": 18.0,
+   "lom_predpoklad_kg": 1.83,
+   "vzorec": "σ = 6·F·a / (b·h²) = F·a / W",
+   "a_mm": 50.0,
+   "b_mm": 10.0,
+   "h_mm": 6.0,
+   "W_mm3": 60.0,
+   "upnuti_mm": 30.0
+  }
+ ],
+ "kapsy": [
+  {
+   "stl": "vzorek-kapsa-sts3250.stl",
+   "projekt": "vzorek-kapsa-sts3250.3mf",
+   "rozmery_mm": [
+    54.6,
+    45.2,
+    35.3
+   ],
+   "objem_cm3": 15.77,
+   "vodotesny": true,
+   "osa_tisku": "y",
+   "podpery": true,
+   "id": "vzorek-kapsa-sts3250",
+   "nazev": "Kapsa STS3250 – stehno, servo kolena",
+   "servo": "STS3250",
+   "z_ramu": "ram-04-l-etapa6.stl",
+   "clanek": 4,
+   "kloub": 5,
+   "oblast_mm": [
+    [
+     29.8,
+     -21.4,
+     129.9
+    ],
+    [
+     76.0,
+     15.4,
+     187.1
+    ]
+   ],
+   "vule_model_mm": 0.5
+  },
+  {
+   "stl": "vzorek-kapsa-sts3215.stl",
+   "projekt": "vzorek-kapsa-sts3215.3mf",
+   "rozmery_mm": [
+    54.6,
+    36.7,
+    47.7
+   ],
+   "objem_cm3": 17.48,
+   "vodotesny": true,
+   "osa_tisku": "x",
+   "podpery": true,
+   "id": "vzorek-kapsa-sts3215",
+   "nazev": "Kapsa STS3215 – paže, servo lokte",
+   "servo": "STS3215",
+   "z_ramu": "ram-09-l-etapa7.stl",
+   "clanek": 9,
+   "kloub": 10,
+   "oblast_mm": [
+    [
+     132.8,
+     -21.4,
+     324.9
+    ],
+    [
+     180.5,
+     15.4,
+     382.1
+    ]
+   ],
+   "vule_model_mm": 0.5
+  },
+  {
+   "stl": "vzorek-kapsa-xl330.stl",
+   "projekt": "vzorek-kapsa-xl330.3mf",
+   "rozmery_mm": [
+    46.0,
+    32.0,
+    35.0
+   ],
+   "objem_cm3": 15.17,
+   "vodotesny": true,
+   "osa_tisku": "x",
+   "podpery": true,
+   "id": "vzorek-kapsa-xl330",
+   "nazev": "Kapsa XL330 – krk, servo předklonu hlavy",
+   "servo": "XL330",
+   "z_ramu": "ram-00-etapa7.stl",
+   "clanek": 0,
+   "kloub": 1,
+   "oblast_mm": [
+    [
+     -17.5,
+     -15.5,
+     527.0
+    ],
+    [
+     17.5,
+     30.5,
+     559.0
+    ]
+   ],
+   "vule_model_mm": 0.5
+  }
+ ],
+ "ramy": [
+  {
+   "clanek": 0,
+   "stl": "ram-00-etapa7.stl",
+   "skupina": "Předklon hlavy",
+   "provoz_sila_N": 7.1,
+   "zkusebni_kg": 0.8,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.039,
+     "natoceni_deg": 0.079
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.02,
+     "natoceni_deg": 0.041
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.031,
+     "natoceni_deg": 0.103
+    }
+   ],
+   "nejpoddajnejsi": "x",
+   "stred_od_uchytu_mm": 15.8,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 2.0,
+   "provoz_napric_mpa": 0.8
+  },
+  {
+   "clanek": 1,
+   "stl": "ram-01-etapa6.stl",
+   "skupina": "temeno hlavy (pád)",
+   "provoz_sila_N": 30.0,
+   "zkusebni_kg": 3.1,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 2.542,
+     "natoceni_deg": 2.164
+    },
+    {
+     "osa": "y",
+     "posun_mm": 2.427,
+     "natoceni_deg": 2.44
+    },
+    {
+     "osa": "z",
+     "posun_mm": 1.078,
+     "natoceni_deg": 1.163
+    }
+   ],
+   "nejpoddajnejsi": "x",
+   "stred_od_uchytu_mm": 7.1,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 0.0,
+   "provoz_napric_mpa": 0.0
+  },
+  {
+   "clanek": 2,
+   "stl": "ram-02-l-etapa7.stl",
+   "skupina": "Kyčel · boční náklon",
+   "provoz_sila_N": 53.2,
+   "zkusebni_kg": 5.5,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.09,
+     "natoceni_deg": 0.23
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.065,
+     "natoceni_deg": 0.275
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.093,
+     "natoceni_deg": 0.412
+    }
+   ],
+   "nejpoddajnejsi": "z",
+   "stred_od_uchytu_mm": 31.6,
+   "smer_tisku": "y",
+   "provoz_vm_mpa": 8.3,
+   "provoz_napric_mpa": 4.9
+  },
+  {
+   "clanek": 3,
+   "stl": "ram-03-l-etapa7.stl",
+   "skupina": "Kyčel · předozadní pohyb",
+   "provoz_sila_N": 58.5,
+   "zkusebni_kg": 6.0,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.099,
+     "natoceni_deg": 0.215
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.23,
+     "natoceni_deg": 0.307
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.061,
+     "natoceni_deg": 0.239
+    }
+   ],
+   "nejpoddajnejsi": "y",
+   "stred_od_uchytu_mm": 23.4,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 10.0,
+   "provoz_napric_mpa": 4.8
+  },
+  {
+   "clanek": 4,
+   "stl": "ram-04-l-etapa6.stl",
+   "skupina": "Koleno",
+   "provoz_sila_N": 64.7,
+   "zkusebni_kg": 6.6,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 1.629,
+     "natoceni_deg": 1.291
+    },
+    {
+     "osa": "y",
+     "posun_mm": 1.069,
+     "natoceni_deg": 1.392
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.466,
+     "natoceni_deg": 0.41
+    }
+   ],
+   "nejpoddajnejsi": "x",
+   "stred_od_uchytu_mm": 21.6,
+   "smer_tisku": "y",
+   "provoz_vm_mpa": 11.3,
+   "provoz_napric_mpa": 4.4
+  },
+  {
+   "clanek": 5,
+   "stl": "ram-05-l-etapa7.stl",
+   "skupina": "Kotník · předozadní pohyb",
+   "provoz_sila_N": 70.0,
+   "zkusebni_kg": 7.2,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.038,
+     "natoceni_deg": 0.102
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.174,
+     "natoceni_deg": 0.568
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.033,
+     "natoceni_deg": 0.137
+    }
+   ],
+   "nejpoddajnejsi": "y",
+   "stred_od_uchytu_mm": 12.9,
+   "smer_tisku": "y",
+   "provoz_vm_mpa": 12.6,
+   "provoz_napric_mpa": 3.3
+  },
+  {
+   "clanek": 6,
+   "stl": "ram-06-l-etapa7.stl",
+   "skupina": "Kotník · boční náklon",
+   "provoz_sila_N": 73.1,
+   "zkusebni_kg": 7.5,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.043,
+     "natoceni_deg": 0.095
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.073,
+     "natoceni_deg": 0.219
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.017,
+     "natoceni_deg": 0.055
+    }
+   ],
+   "nejpoddajnejsi": "y",
+   "stred_od_uchytu_mm": 18.9,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 9.0,
+   "provoz_napric_mpa": 4.1
+  },
+  {
+   "clanek": 7,
+   "stl": "ram-07-l-etapa7.stl",
+   "skupina": "chodidlo na podlaze",
+   "provoz_sila_N": 73.1,
+   "zkusebni_kg": 7.5,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.073,
+     "natoceni_deg": 0.213
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.053,
+     "natoceni_deg": 0.191
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.129,
+     "natoceni_deg": 0.212
+    }
+   ],
+   "nejpoddajnejsi": "z",
+   "stred_od_uchytu_mm": 31.7,
+   "smer_tisku": "y",
+   "provoz_vm_mpa": 6.6,
+   "provoz_napric_mpa": 4.6
+  },
+  {
+   "clanek": 8,
+   "stl": "ram-08-l-etapa7.stl",
+   "skupina": "Rameno · boční zdvih",
+   "provoz_sila_N": 29.9,
+   "zkusebni_kg": 3.1,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.069,
+     "natoceni_deg": 0.177
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.065,
+     "natoceni_deg": 0.151
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.037,
+     "natoceni_deg": 0.043
+    }
+   ],
+   "nejpoddajnejsi": "x",
+   "stred_od_uchytu_mm": 31.5,
+   "smer_tisku": "y",
+   "provoz_vm_mpa": 3.2,
+   "provoz_napric_mpa": 1.6
+  },
+  {
+   "clanek": 9,
+   "stl": "ram-09-l-etapa7.stl",
+   "skupina": "Loket",
+   "provoz_sila_N": 34.6,
+   "zkusebni_kg": 3.6,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.125,
+     "natoceni_deg": 0.257
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.062,
+     "natoceni_deg": 0.278
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.014,
+     "natoceni_deg": 0.054
+    }
+   ],
+   "nejpoddajnejsi": "x",
+   "stred_od_uchytu_mm": 33.7,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 7.5,
+   "provoz_napric_mpa": 2.6
+  },
+  {
+   "clanek": 10,
+   "stl": "ram-10-l-etapa6.stl",
+   "skupina": "dlaň a čelist",
+   "provoz_sila_N": 34.6,
+   "zkusebni_kg": 3.6,
+   "osy": [
+    {
+     "osa": "x",
+     "posun_mm": 0.628,
+     "natoceni_deg": 1.654
+    },
+    {
+     "osa": "y",
+     "posun_mm": 0.684,
+     "natoceni_deg": 0.996
+    },
+    {
+     "osa": "z",
+     "posun_mm": 0.129,
+     "natoceni_deg": 0.385
+    }
+   ],
+   "nejpoddajnejsi": "y",
+   "stred_od_uchytu_mm": 12.0,
+   "smer_tisku": "x",
+   "provoz_vm_mpa": 7.0,
+   "provoz_napric_mpa": 1.9
+  }
+ ],
+ "kriteria_prijeti": [
+  "Vzorek: zatěžovat po 0,5 kg s odstupem 30 s až do lomu; zapsat hmotnost při lomu a místo lomu. Vyhoví, když vydrží aspoň polovinu předpokladu (rezerva rámů v provozu je nejméně 3) – nižší výsledek u Z znamená slabou soudržnost vrstev (teplota trysky, chlazení, sušení PETG).",
+  "Kapsa: servo vklouzne rukou bez násilí a bez viklání, šrouby pouzdra jdou dotáhnout bez praskání stěny. Těsná kapsa: zvětšit vůli ve sliceru (XY kompenzace děr) a vzorek zopakovat.",
+  "Rám: zkušební závaží 60 s – bez prasknutí, zbělání nebo vrzání; po odlehčení se vzdálenost os kloubů změní nejvýš o 0,1 mm (posuvné měřítko). Změřený posun může být kvůli vůli serva a upnutí větší než předpověď MKP; víc než trojnásobek předpovědi znamená poddajnější tisk nebo chybu upnutí – zastavit a zkontrolovat."
+ ],
+ "zkousky_robota": [
+  "Stání 5 minut na napájení: teplota serv kotníků a kolen pod 60 °C, žádné cukání.",
+  "Dřep a vstávání bez předmětu (pohyb Zvednutí rukama, dřep 80 mm), robot jištěný lankem nad sebou.",
+  "Zvednutí oběma rukama 0,25 → 0,5 → 0,75 kg z výšky 80 mm, potom 40 mm; po každém kroku zkontrolovat rámy a šrouby.",
+  "Přelez schodu: nejdřív 205 mm v tempu 45 s s jištěním, potom 210 mm v 40 s; po přelezu zkontrolovat rámy holení, kotníků a dlaní.",
+  "Po všech zkouškách znovu změřit vzdálenosti os kloubů a porovnat s mírou před zkouškou."
+ ]
+}

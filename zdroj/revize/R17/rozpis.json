@@ -1,0 +1,100 @@
+{
+ "revize": "R17",
+ "krok": 2,
+ "poloh": 571,
+ "dvojice": [
+  {
+   "a": "levá kyčel (otočný díl)",
+   "b": "levé stehno",
+   "mm": 9.64,
+   "cas_s": 49.3
+  },
+  {
+   "a": "pravé chodidlo",
+   "b": "pravá holeň – návlek",
+   "mm": 9.7,
+   "cas_s": 131.7
+  },
+  {
+   "a": "trup",
+   "b": "pravé stehno",
+   "mm": 9.89,
+   "cas_s": 168.0
+  },
+  {
+   "a": "levé chodidlo",
+   "b": "levá holeň – návlek",
+   "mm": 9.89,
+   "cas_s": 134.3
+  },
+  {
+   "a": "levá holeň",
+   "b": "levé stehno – kryt",
+   "mm": 10.06,
+   "cas_s": 166.7
+  },
+  {
+   "a": "levé chodidlo",
+   "b": "pravá holeň",
+   "mm": 10.15,
+   "cas_s": 51.3
+  },
+  {
+   "a": "trup",
+   "b": "levé stehno",
+   "mm": 10.16,
+   "cas_s": 156.0
+  },
+  {
+   "a": "levá kyčel (otočný díl)",
+   "b": "pravá kyčel (otočný díl)",
+   "mm": 10.22,
+   "cas_s": 52.7
+  },
+  {
+   "a": "pravé chodidlo",
+   "b": "pravá kyčel",
+   "mm": 10.39,
+   "cas_s": 117.0
+  },
+  {
+   "a": "pravá holeň",
+   "b": "pravé stehno – kryt",
+   "mm": 10.39,
+   "cas_s": 166.7
+  },
+  {
+   "a": "levé stehno",
+   "b": "levé chodidlo",
+   "mm": 10.55,
+   "cas_s": 34.0
+  },
+  {
+   "a": "levé chodidlo",
+   "b": "levá kyčel",
+   "mm": 10.77,
+   "cas_s": 124.0
+  },
+  {
+   "a": "pravá kyčel (otočný díl)",
+   "b": "pravé stehno",
+   "mm": 11.42,
+   "cas_s": 167.0
+  },
+  {
+   "a": "trup",
+   "b": "pravá kyčel",
+   "mm": 11.47,
+   "cas_s": 41.7
+  },
+  {
+   "a": "levé stehno",
+   "b": "pravé stehno",
+   "mm": 13.14,
+   "cas_s": 51.7
+  }
+ ],
+ "sousedni": [],
+ "varovani": [],
+ "poznamka": "Jmenovitá geometrie sítí dílů v polohách výchozího pohybu (6 Hz); mezi polohami může být mezera menší. Rám je přizpůsobený posunu serva plynulým přetvořením (kontrola/ram.py) – skutečný díl bude jiný, výsledek je odhad."
+}

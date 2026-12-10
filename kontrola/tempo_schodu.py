@@ -1,9 +1,11 @@
 """Časová optimalizace přelezu a její nezávislé přehrání v kontaktním modelu.
 
 python kontrola/tempo_schodu.py zdroj/revize/R16/tempo-schodu.json
+H22_DATA=zdroj/revize/R17/data python kontrola/tempo_schodu.py zdroj/revize/R17/tempo-schodu.json --revize R17 --procesy 2
 Výpočet vyžaduje Node, numpy, scipy, mujoco==3.3.7 a python-fcl==0.7.0.11.
 """
 import argparse
+import os
 import hashlib
 import json
 import tempfile
@@ -12,13 +14,15 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 
+import sys
 import mujoco
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # i při spuštění s python3 -I
 import prepocet as P
 
 KONTROLA = Path(__file__).resolve().parent
-MODEL = KONTROLA / "data" / "model.json"
+MODEL = Path(os.environ.get("H22_DATA") or KONTROLA / "data") / "model.json"   # H22_DATA jako v prepocet.py
 RYCHLY_CAS = 18.5
 ZDROJE = {
     "STS3215-C018": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3215-c018/main/",
@@ -224,12 +228,84 @@ def popisy_ui(vystup):
         "Záznam ukazuje začátek pádu. Povelové polohy ukazují celý požadovaný přelez."
     )
 
+POKUSY_R17 = [(33, "běžný"), (36, "běžný"), (40, "běžný"), (45, "běžný"), (50, "běžný")]
+
+def popis_r17(vystup):
+    def cs(hodnota, mista):
+        return f"{hodnota:.{mista}f}".replace(".", ",")
+    v = vystup["vybrany"]; minima = v["mezery_skutecne_simulace"]
+    zk = next(z["varianty"] for z in vystup["zkousky"] if z["delka_s"] == v["delka_s"] and z["profil"] == "běžný")
+    vysky = "; ".join(f"schod {h} mm: od okolí {cs(zk[f'schod {h} mm']['mezery_skutecne_simulace']['okoli']['mm'], 1)} mm"
+                      for h in (205, 215) if "mezery_skutecne_simulace" in zk.get(f"schod {h} mm", {}))
+    v["popis_ui"] = (
+        f"R17 · doladěný přelez {cs(v['delka_s'], 0)} s s hmotnostmi nových rámů ({cs(vystup['hmotnost_kg'], 2)} kg). "
+        f"Všech sedm kontaktních zkoušek ověřilo dokončení a stabilitu. Na schodu 210 mm byla nejmenší vzorkovaná mezera mezi díly "
+        f"{cs(minima['dily']['mm'], 1)} mm a od okolí {cs(minima['okoli']['mm'], 1)} mm při nejistotě ±2 mm"
+        + (f" ({vysky})" if vysky else "") + ". Fyzicky neověřeno.")
+
+def main_r17(args):
+    """R17 (pevnostní etapy): stejný postup výběru a stejná kritéria jako R16, prověřené délky 33–50 s profilu „běžný“
+    (kratší časy těžší robot podle etapy 7 nezvládá); experimenty 10 s a 18,5 s se pro R17 nepočítají."""
+    global DATA, G, PARY
+    DATA = nacti_prizpusobeni()
+    G, PARY = P.nacti_geometrii(DATA[210]["edits"])
+    zdroj = KONTROLA.parent / "zdroj" / "revize" / "R17" / "pohyb.json"
+    if zdroj.exists():   # pohyb z automatické kontroly R17
+        plan = json.loads(zdroj.read_text()); soucet = hashlib.sha256(zdroj.read_bytes()).hexdigest()
+    else:                # před kontrolou: výchozí pohyb modelu R17 (kontrola ho bez úprav nemění)
+        plan = {"q": P.M["q"], "rt": P.M["rt"]}; soucet = hashlib.sha256(json.dumps(plan, separators=(",", ":")).encode()).hexdigest()
+    if P.M["revize"] != "R17" or not np.allclose(plan["q"], P.M["q"], atol=1e-5) or not np.allclose(plan["rt"], P.M["rt"], atol=1e-6):
+        raise ValueError("Výsledky R17 vyžadují model a pohyb R17 (H22_DATA=zdroj/revize/R17/data).")
+    mereni = {}; vybrany = profil = None
+    with ProcessPoolExecutor(max_workers=args.procesy, mp_context=get_context("fork")) as pool:
+        ukoly = [(t, p, v, False, False) for t, p in POKUSY_R17 for v in list(ZATEZ)[:3]]
+        for (t, p, v, _, _), r in zip(ukoly, pool.map(vypocti, ukoly)):
+            mereni.setdefault((t, p), {})[v] = r
+            print(f"{t} s {v}: dokončil {r['dokoncil']}", flush=True)
+        for (t, p), vysledky in mereni.items():
+            if all(r["dokoncil"] for r in vysledky.values()):
+                dalsi = [(t, p, v, False, False) for v in list(ZATEZ)[3:]]
+                for (_, _, v, _, _), r in zip(dalsi, pool.map(vypocti, dalsi)):
+                    vysledky[v] = r
+                    print(f"{t} s {v}: dokončil {r['dokoncil']}", flush=True)
+                if all(r["dokoncil"] for r in vysledky.values()):
+                    vybrany, profil = t, p
+                    break
+        if vybrany is None:
+            raise ValueError("Žádný prověřený rozvrh R17 nedokončil všechny varianty.")
+        ukoly = [(vybrany, profil, v, v == "nominál", True) for v in list(ZATEZ)[:3]]
+        audit = list(pool.map(vypocti, ukoly))
+    for v, r in zip(list(ZATEZ)[:3], audit):
+        mereni[(vybrany, profil)][v] = {k: x for k, x in r.items() if k not in ("moment", "casy_s", "odchylka_mm", "odchylka_panve_mm", "panev_mm", "zaznam")}
+    vystup = {
+        "revize": "R17", "kontrolni_soucet_pohybu": soucet,
+        "mujoco": mujoco.__version__, "zdrojovy_cas_s": (len(plan["q"])-1)/P.HZ,
+        "krok_dynamiky_s": 0.001, "ustaleni_pred_s": 1, "ustaleni_po_s": 3,
+        "hmotnost_kg": round(float(sum(l[0] for l in P.M["LINKS"])), 4),
+        "vybrany": {"delka_s": vybrany, **audit[0]},
+        "zkousky": [{"delka_s": t, "profil": p, "varianty": v} for (t, p), v in mereni.items()],
+        "zdroje_pohonu": ZDROJE, "predpoklady": [
+            "R17: rámy a skříň trupu z pevnostních etap, hmotnosti z tisku rámů. Polohy = doladěný přelez z etapy 7 (posun pánve v uzlech) upravený pro rámy R17: volné končetiny a posun pánve s podmínkou mezer dílů, odstupu od schodu a stropem statiky (kontrola/pevnost/prelez_r17.py); pořadí opor zachováno; schody 205 a 215 mm z něj přizpůsobí jádro simulátoru. Úseky s rychlou změnou kloubů mají více času.",
+            "Model používá projektové pracovní meze momentu a pracovní lineární aproximaci směrové závislosti momentu na otáčkách ze dvou katalogových bodů. Měření křivek pod zatížením, napájení ani ohřevu není k dispozici.",
+            "Odchylka trupu <25 mm a <8° na konci povelů i po 3 s, dvě chodidla na horní ploše s normálovou reakcí >0,5 N, dráha trupu bez odchylky >60 mm a příkaz pod otáčkami naprázdno. Tato kritéria hodnotí dokončení. Sítě na ujeté dráze kontrolovány zvlášť.",
+            "Ruční, kolenní a chodidlové kontakty v dynamice jsou zjednodušené. Rámy jsou v dynamice tuhé (průhyb řetězců řeší pevnostní etapa 7 zvlášť). Vzorkování sítí 25 Hz včetně ustálení není souvislá kontrola. Záporné mezery signalizují průnik. Odhad nejistoty geometrie projektu ±2 mm.",
+            "Varianty zátěže jsou testované jednotlivě. Nejde o provozní povolení ani měření skutečného robota.",
+        ],
+    }
+    popis_r17(vystup)
+    args.vystup.parent.mkdir(exist_ok=True, parents=True)
+    args.vystup.write_text(json.dumps(vystup, ensure_ascii=False, separators=(",", ":"))+"\n")
+    print(f"R17: vybráno {vybrany} s; výsledek {args.vystup}")
+
 def main():
     global DATA, G, PARY
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("vystup", type=Path)
     cli.add_argument("--procesy", type=int, default=4)
+    cli.add_argument("--revize", default="R16", choices=("R16", "R17"), help="R17: H22_DATA=zdroj/revize/R17/data")
     args = cli.parse_args()
+    if args.revize == "R17":
+        return main_r17(args)
     DATA = nacti_prizpusobeni()
     G, PARY = P.nacti_geometrii(DATA[210]["edits"])
     zdroj = KONTROLA.parent / "zdroj" / "revize" / "R16" / "pohyb.json"

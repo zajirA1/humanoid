@@ -1,0 +1,20 @@
+přizpůsobeno 1141 poloh za 2440 ms
+[     3 s] statika hotová, upraveno kloubů: 2
+[    13 s] geometrie 28 skupin, 347 dvojic
+[   132 s] mezery po přizpůsobení 9.58 3.1
+[   132 s] mezery hotové 9.58 3.1
+[   133 s] robustnost: slabých poloh 129 (R16 211 )
+[   147 s] dynamika nominal True 7.7
+[   164 s] dynamika schod 205 mm True 9.6
+[   181 s] dynamika schod 215 mm True 10.6
+[   195 s] dynamika tření 0,35 True 7.2
+[   209 s] dynamika hmotnost +10 % True 8.0
+[   224 s] dynamika o 5 mm blíž True 11.8
+[   238 s] dynamika serva 85 % True 7.8
+[   254 s] dynamika schod 202 mm True 15.6
+[   272 s] dynamika schod 218 mm True 4.9
+[   343 s] rozpis: dvojic 347 poloh 381
+[   542 s] posunutá serva: dvojic dílů 385 + 960
+[   542 s] rozpis hotový: nejmenší 9.58 sousední varování 0
+[   542 s] srovnávací hodnoty zapsány R17
+[   542 s] HOTOVO PROŠLO

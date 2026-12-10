@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from scipy import ndimage
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import paze as PZ, prostor as PR
 
 def nahled(m0, m1, dpi=70):

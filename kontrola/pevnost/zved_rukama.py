@@ -23,7 +23,7 @@ v čelistech (bod sevření ruka.CELIST), oběma rukama napůl, s --jedna-ruka c
 import sys, json, gzip, argparse, tempfile
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 UK = ROOT / 'zdroj/pevnost/ukoly'; POH = ROOT / 'zdroj/pevnost/pohyby'; VYSTUP = UK / 'zved-rukama.json'
 HZ = 50
 OTEVRENO, SEVRENO = 30.0, 0.0   # úhel prstu (°): otevřené čelisti 30°, sevřené na madle 0° (šířka asi 18 mm, ruka.json 'celisti')
@@ -110,7 +110,7 @@ def statika(Q, RT, links):
     """Statika jádra simulátoru (obě chodidla celou plochou) → využití serv k jmenovitému momentu po snímcích."""
     import subprocess, prepocet as P, vstavani as V
     kont = [(l, p) for l, ps in V.SOLE.items() for p in ps]; fl = [v for l, p in kont for v in [l, *p]]
-    M = json.loads((ROOT / 'kontrola/data/model.json').read_text()); M['LINKS'] = links
+    M = json.loads((r16.DATA / 'model.json').read_text()); M['LINKS'] = links
     with tempfile.TemporaryDirectory() as td:
         mp, a, b = Path(td) / 'm.json', Path(td) / 'v.json', Path(td) / 'o.json'; mp.write_text(json.dumps(M))
         a.write_text(json.dumps(dict(frames=[dict(q=list(map(float, q)), rt=rt, fl=fl) for q, rt in zip(Q, RT)])))

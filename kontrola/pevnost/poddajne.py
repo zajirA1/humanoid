@@ -17,7 +17,7 @@ poddajný model bez korekce a poddajný model s korekcí – odchylka trupu, cho
 import sys, json, math
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import prepocet as P
 UK = ROOT / 'zdroj/pevnost/ukoly'
 NOHY = {'L': (2, 3, 4, 5, 6, 7), 'P': (12, 13, 14, 15, 16, 17)}
@@ -271,7 +271,7 @@ def main():
     import argparse
     a = argparse.ArgumentParser(); a.add_argument('ukoly', nargs='*'); x = a.parse_args()
     LN = json.loads((UK / 'hmotnosti.json').read_text())['LINKS_nove']; Pd = json.loads((UK / 'poddajnost.json').read_text())
-    M = json.loads((ROOT / 'kontrola/data/model.json').read_text()); bod_l = np.array(M['SOLE']['left']).mean(0)
+    M = json.loads((r16.DATA / 'model.json').read_text()); bod_l = np.array(M['SOLE']['left']).mean(0)
     f = UK / 'poddajne.json'; out = json.loads(f.read_text()) if f.exists() else {}
     out['popis'] = __doc__.strip().splitlines()[0]
     out['pruziny'] = {str(L): dict(teziste_mm=p['cg'].round(2).tolist(), k_t_N_mm=(p['k_t'] / 1000).round(2).tolist(), k_r_Nm_deg=(p['k_r'] * math.pi / 180).round(3).tolist(),

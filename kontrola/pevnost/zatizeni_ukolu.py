@@ -7,9 +7,9 @@ Výstup: pro každý kloub maximum síly, ohybového momentu, momentu v ose a mo
 import sys, json, gzip, argparse
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import mujoco, prepocet as P, tempo_schodu as T
-MODEL = ROOT / 'kontrola/data/model.json'   # při nových hmotnostech dočasná kopie s jinými LINKS (simuluj, prizpusobit=True)
+MODEL = r16.DATA / 'model.json'   # při nových hmotnostech dočasná kopie s jinými LINKS (simuluj, prizpusobit=True)
 
 def nacti(pohyb):
     data = T.nacti_prizpusobeni((210,))[210]

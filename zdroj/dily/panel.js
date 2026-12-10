@@ -8,7 +8,13 @@ function r16CreateParts() {
   const touches=new Set(), localStatic=!document.querySelector('meta[name="robot-api"]');
   const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('cs');
   let lastAvailable=null;
-  const current=()=>r9IsActive()&&String(r14Rev)==='R16'&&!r14View;
+  const current=()=>r9IsActive()&&['R16','R17'].includes(String(r14Rev))&&!r14View;
+  // R17 (etapa 8 pevnosti): katalog R16 zůstává (ověřené projekty a G-code); nosné rámy, skříň trupu, kryty trupu a nástavce jsou nahrazené
+  // nebo zrušené – platné tiskové soubory R17 jsou v katalogu pevnosti (index.php?data=tisk-pevnost). Mapa ze stránky (r17Data.katalog).
+  const R17K=String(r14Rev)==='R17'&&window.r17Data?.katalog?window.r17Data.katalog:null;
+  function pevnostURL(file){if(!/^[a-z0-9-]+\.(stl|3mf)$/.test(file))return null;if(location.protocol==='file:')return null;return localStatic?'tisk/pevnost/'+file:'index.php?data=tisk-pevnost&file='+encodeURIComponent(file);}
+  function linkPevnost(parent,title,file){const url=pevnostURL(file);if(!url)return;const a=document.createElement('a');a.textContent=title;a.href=url;a.download=file;parent.append(a);}
+  function r17Soubory(stls){const dl=$('r16PartDownloads');for(const f of stls){const k=f.replace(/\.stl$/,'');linkPevnost(dl,'Platný díl R17 · '+k+' · projekt 3MF (Kobra S1 Max)',k+'.3mf');linkPevnost(dl,'STL',f);}}
   const changed=()=>typeof r14Has==='function'&&r14Has();
   const relative=s=>typeof s==='string'&&!s.includes('..')&&!s.startsWith('/')&&/^[A-Za-z0-9_./-]+$/.test(s);
   function fileURL(file){
@@ -129,7 +135,7 @@ function r16CreateParts() {
     $('r16PartEmpty').textContent=ref?'Náhled této součásti není k dispozici.':'Vyber součást v seznamu nebo klikni na robota.';
     $('r16PartTitle').textContent=row?.name||(ref?fallbackName(ref):'Katalog dílů');
     $('r16PartType').textContent=row?[row.category,row.side==='L'?'levá strana':row.side==='P'?'pravá strana':''].filter(Boolean).join(' · '):'Díly robota H22';
-    $('r16PartSource').textContent=ref||row?(changed()?'R16 s pracovní úpravou kloubů. Náhled odpovídá aktuálnímu modelu.':'Konstrukce H22 · R16'):'';
+    $('r16PartSource').textContent=ref||row?(changed()?r14Rev+' s pracovní úpravou kloubů. Náhled odpovídá aktuálnímu modelu.':'Konstrukce H22 · '+r14Rev+(R17K&&row?' · tiskový katalog R16':'')):'';
     $('r16PartFacts').replaceChildren();$('r16PartDownloads').replaceChildren();
     $('r16PartProcess').hidden=true;$('r16PartProcessBody').replaceChildren();
     if(ref){
@@ -151,6 +157,10 @@ function r16CreateParts() {
       if(row.weight_estimate_g!=null && typeof row.weight_estimate_g==='number')fact('Odhad hmotnosti',fmt(row.weight_estimate_g,1)+' g');
       const note=Array.isArray(row.notes)?row.notes.join(' '):row.notes;
       $('r16PartNote').textContent=note||'';
+      const r17n=R17K?.nahrazeno?.[row.id],r17z=R17K?.zruseno?.includes(row.id)||(R17K&&/^n-/.test(row.id));
+      if(r17n){fact('R17','Nahrazeno novým rámem z pevnostních etap – tento soubor tiskni jen pro R16');$('r16PartNote').textContent='V R17 je tento díl nahrazený (pevnost, tuhost a mezery ověřené pro celého robota). Platný soubor je níže, tisk podle oddílu Pevnost. '+($('r16PartNote').textContent||'');r17Soubory(r17n);}
+      else if(r17z){fact('R17','Zrušeno – netisknout');$('r16PartNote').textContent=(/^n-/.test(row.id)?'Úchopové nástavce zrušila etapa 2 pevnosti, ruka bere předměty přímo. ':'Kryty trupu nahradily v R17 nosné desky skříně trupu. ')+($('r16PartNote').textContent||'');}
+      else if(R17K)fact('R17','Beze změny – platí i pro R17');
       if(row.printable&&row.files?.model3mf){
         if(changed())$('r16PartNote').textContent+=' Tiskový soubor je ověřen pro základní R16. Pro jeho stažení obnov výchozí geometrii.';
         else{
@@ -166,7 +176,12 @@ function r16CreateParts() {
           showProcess(row);
         }
       }
-    }else $('r16PartNote').textContent=ref?'U této součásti není přiřazen katalogový tiskový soubor.':'';
+    }else if(ref&&R17K&&R17K.dily?.[ref.key]){const d=R17K.dily[ref.key],strana=ref.link>=12&&ref.link<=21?'P':ref.link>=2&&ref.link<=10?'L':'';
+      $('r16PartTitle').textContent=d.nazev+(strana?(strana==='L'?' · levý':' · pravý'):'');$('r16PartType').textContent='Nosný díl R17 · pevnostní etapy';
+      fact('R17','Nový díl z pevnostních etap (MKP, mezery a tisk ověřené výpočtem)');
+      $('r16PartNote').textContent='Tiskni podle projektu 3MF – směr vrstev daný pevnostním výpočtem, díl ve sliceru neotáčet. Podrobnosti a zkoušky tisku v oddílu Pevnost.';
+      r17Soubory(strana==='P'&&d.stl_p?[d.stl_p]:d.stl);}
+    else $('r16PartNote').textContent=ref?'U této součásti není přiřazen katalogový tiskový soubor.':'';
     const j=ref?.owner;$('r16GoJoint').hidden=!Number.isInteger(j)||j<0||j>=22;
     draw();
   }
@@ -218,7 +233,7 @@ function r16CreateParts() {
   new ResizeObserver(draw).observe(viewport);
   function refreshAvailability(){
     const active=current();lastAvailable=active;toggle.disabled=trigger.disabled=!active;
-    trigger.title=active?'Prohlédnout geometrii a tiskové soubory':'Katalog je určen pro základní R16 a její pracovní úpravy. Vrať se z historického pohybu k současné sestavě.';
+    trigger.title=active?'Prohlédnout geometrii a tiskové soubory':'Katalog je určen pro současnou revizi a její pracovní úpravy. Vrať se z historického pohybu k současné sestavě.';
     if(!active&&dialog.open)dialog.close();
   }
   $('r8Assembly').addEventListener('change',refreshAvailability);refreshAvailability();
@@ -287,6 +302,6 @@ function r16CreateParts() {
     }catch(error){saveStatus.textContent='HTML se nepodařilo uložit. '+error.message;}
     finally{saveButton.disabled=false;}
   }
-  if(String(r14Rev)==='R16')saveButton.onclick=saveOffline;
+  if(['R16','R17'].includes(String(r14Rev)))saveButton.onclick=saveOffline;
   return {capture,tap};
 }

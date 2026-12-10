@@ -36,7 +36,7 @@ def nahled(m0, m1):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('vysledek'); a.add_argument('stl'); a.add_argument('--etapa', type=int, default=3); x = a.parse_args()
-    sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import paze as PZ
+    sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16; import paze as PZ
     R = json.loads(Path(x.vysledek).read_text()); data, items = PZ.nacti()
     cil = ROOT / 'web/app/tisk/pevnost'; cil.mkdir(parents=True, exist_ok=True); out = {}
     for L, r in sorted(R.items(), key=lambda kv: int(kv[0])):

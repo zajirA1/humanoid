@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation as Rot
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import mujoco, prepocet as P, tempo_schodu as T
 import vstavani as V
 
@@ -34,7 +34,7 @@ def site(v, f, krok=0.7):
     return np.vstack(out)
 
 def celisti():
-    it = json.load(gzip.open(ROOT / 'kontrola/data/geometrie.json.gz', 'rt')); pev = []; poh = []
+    it = json.load(gzip.open(r16.DATA / 'geometrie.json.gz', 'rt')); pev = []; poh = []
     for x in it:
         v = np.array(x['v']).reshape(-1, 3); f = np.array(x['f']).reshape(-1, 3)
         if v[:, 0].mean() < 0: continue
@@ -104,7 +104,7 @@ def vyuziti(tau):
 
 def statika_b(q, rt, fl, brem_g, data):
     import subprocess, tempfile
-    M = json.loads((ROOT / 'kontrola/data/model.json').read_text()); L = links_s_bremenem(dict(links=M['LINKS']), brem_g); M['LINKS'] = L
+    M = json.loads((r16.DATA / 'model.json').read_text()); L = links_s_bremenem(dict(links=M['LINKS']), brem_g); M['LINKS'] = L
     with tempfile.TemporaryDirectory() as td:
         mp, a, b = Path(td) / 'm.json', Path(td) / 'v.json', Path(td) / 'o.json'; mp.write_text(json.dumps(M))
         a.write_text(json.dumps(dict(frames=[dict(q=list(map(float, q)), rt=rt, fl=fl)])))

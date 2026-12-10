@@ -8,7 +8,7 @@ import sys, json, argparse
 from pathlib import Path
 import numpy as np
 import trimesh
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('vysledek'); a.add_argument('stl'); a.add_argument('--etapa', type=int, default=4); x = a.parse_args()

@@ -1,4 +1,7 @@
-"""Sestaví katalog součástí a tiskových prototypů přímo z konstrukce vydané revize."""
+"""Sestaví katalog součástí a tiskových prototypů přímo z konstrukce vydané revize.
+
+Katalog R16 se sestavuje ze stránky R16 (web/app/emil-h22.html v commitu 1fafce1, --html); od vydání R17 má stránka nové rámy
+a skříň trupu, jejichž tiskové projekty jsou v katalogu pevnosti (web/app/tisk/pevnost, kontrola/pevnost/tisk_ramu.py)."""
 import argparse
 import hashlib
 import json
@@ -153,7 +156,7 @@ def main():
     parser.add_argument('--html',type=Path,default=ROOT/'web/app/emil-h22.html')
     parser.add_argument('--without-projects',action='store_true')
     args=parser.parse_args()
-    model=json.loads((ROOT/'kontrola/data/model.json').read_bytes())
+    model=json.loads((ROOT/'zdroj/revize/R16/data/model.json').read_bytes())   # katalog R16 patří k modelu R16 (od R17 není v kontrola/data)
     if model.get('revize')!='R16':raise ValueError('Pro tuto sadu tiskových přípravků je nutná revize R16')
     items,offsets=vstup(args.html,model)
     groups=sestav_skupiny(items)

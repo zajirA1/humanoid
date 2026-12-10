@@ -37,23 +37,27 @@ function r14Apply(on,edits=r14Edits){
 const r14BaseKey=k=>['L_knee_ram','r8_L_knee_ram'].includes(k)?k+'_R5':k;
 function r14ItemBox(k){if(r14BoxCache[k])return r14BoxCache[k];const m=sourceMeshes[r14BaseKey(r14Key0[k])];if(!m)return null;const v=m[0],t=r14Items0[k],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
  for(let i=0;i<v.length;i+=3){const p=pos(t,[v[i],v[i+1],v[i+2]]);for(let a=0;a<3;a++){if(p[a]<lo[a])lo[a]=p[a];if(p[a]>hi[a])hi[a]=p[a]}}return r14BoxCache[k]=[lo,hi]}
-function r14RamObl(ef){const out=[];for(const key in ef){const j=+key,e=ef[key];if(!(j>=0&&j<22))continue;const d=e.d||[0,0,0],E=e.E||[0,0,0];
+// rám s příznakem zapeceno (R17: skříň trupu navržená kolem serv už posunutých o základ revize) se přetvoří jen o úpravu navíc,
+// oblasti z dílů serv posunutých o základ (stejně jako kontrola/ram.py rozdil a poloha_se_zakladem)
+function r14RamRozdil(ef){const out={},v=(e,k)=>k==='d'?(e.d||[0,0,0]):(e.E||(e.carry?(e.d||[0,0,0]):[0,0,0]));for(const k of new Set([...Object.keys(ef||{}),...Object.keys(r14Zaklad)])){const e=(ef||{})[k]||{},z=r14Zaklad[k]||{};
+ const d=sub(v(e,'d'),v(z,'d')),E=sub(v(e,'E'),v(z,'E'));if(norm(d)>=.05||norm(E)>=.05)out[k]={d,E}}return out}
+function r14RamObl(ef,zak){const out=[];for(const key in ef){const j=+key,e=ef[key];if(!(j>=0&&j<22))continue;const d=e.d||[0,0,0],E=e.E||[0,0,0];
  for(const [link,D] of [[par[j],d],[j,sub(d,E)]]){if(norm(D)<.05)continue;const kde=link===par[j]?[par[j],j]:[j],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];let any=false;
-  r9RenderItems.forEach((o,k)=>{if(o.owner!==j||!kde.includes(o.link)||o.frame)return;const b=r14ItemBox(k);if(!b)return;any=true;for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],b[0][a]);hi[a]=Math.max(hi[a],b[1][a])}});
+  r9RenderItems.forEach((o,k)=>{if(o.owner!==j||!kde.includes(o.link)||o.frame)return;const b=r14ItemBox(k);if(!b)return;any=true;const z=zak&&zak[j],s=z?(o.link===j?sub(z.d||[0,0,0],z.E||[0,0,0]):(z.d||[0,0,0])):[0,0,0];for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],b[0][a]+s[a]);hi[a]=Math.max(hi[a],b[1][a]+s[a])}});
   if(any)out.push({link,lo:lo.map(x=>x-r14Ram.R0),hi:hi.map(x=>x+r14Ram.R0),D:D.slice()})}}return out}
 function r14RamShift(p,link,obl){const s=[0,0,0];for(const b of obl){if(b.link!==link)continue;let g2=0;for(let a=0;a<3;a++){const g=Math.max(b.lo[a]-p[a],p[a]-b.hi[a],0);g2+=g*g}
  const R=Math.max(r14Ram.RMIN,r14Ram.K*norm(b.D)),t=Math.min(1,Math.sqrt(g2)/R),w=1-t*t*(3-2*t);if(w>0)for(let a=0;a<3;a++)s[a]+=w*b.D[a]}return s}
 function r14Inv(t){const [a,b,c,d,e,f,g,h,i]=t,A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C,D=-(b*i-c*h),E=a*i-c*g,F=-(a*h-b*g),G=b*f-c*e,H=-(a*f-c*d),I=a*e-b*d;
  const m=[A/det,D/det,G/det,B/det,E/det,H/det,C/det,F/det,I/det];return p=>{const x=p[0]-t[9],y=p[1]-t[10],z=p[2]-t[11];return [m[0]*x+m[3]*y+m[6]*z,m[1]*x+m[4]*y+m[7]*z,m[2]*x+m[5]*y+m[8]*z]}}
-function r14RamDeform(obl){r9RenderItems.forEach((o,k)=>{if(!o.frame)return;const L=obl.filter(b=>b.link===o.link);if(!L.length){o.key=r14Key0[k];return}
+function r14RamDeform(obl,oblZ){r9RenderItems.forEach((o,k)=>{if(!o.frame)return;const L=(o.zapeceno?(oblZ||[]):obl).filter(b=>b.link===o.link);if(!L.length){o.key=r14Key0[k];return}
  const sig=JSON.stringify(L);if(r14RamCache[k]&&r14RamCache[k].sig===sig){o.key=r14RamCache[k].name;return}
  const base=r14BaseKey(r14Key0[k]),m=sourceMeshes[base];if(!m)return;const v=m[0],t=r14Items0[k],inv=r14Inv(t),nv=new Float32Array(v.length);let moved=false;
  for(let i=0;i<v.length;i+=3){const p=pos(t,[v[i],v[i+1],v[i+2]]),s=r14RamShift(p,o.link,L);if(s[0]||s[1]||s[2]){moved=true;const q=inv([p[0]+s[0],p[1]+s[1],p[2]+s[2]]);nv[i]=q[0];nv[i+1]=q[1];nv[i+2]=q[2]}else{nv[i]=v[i];nv[i+1]=v[i+1];nv[i+2]=v[i+2]}}
  if(!moved){o.key=r14Key0[k];r14RamCache[k]={sig,name:r14Key0[k]};return}
  const name='r14ram'+k+'_'+base;rnd.add(name,nv,m[1]);sourceMeshes[name]=[nv,m[1]];r14RamCache[k]={sig,name};o.key=name})}
 // přetvoření rámu po krátké pauze (při tažení posuvníkem rám počká), export a kontrola ho vynutí hned
-function r14RamPlan(ef,hned){if(!r14Ram)return;const obl=r14RamObl(ef),sig=JSON.stringify(obl);if(sig===r14RamSig&&!hned)return;clearTimeout(r14RamT);
- const run=()=>{r14RamSig=sig;r14RamDeform(obl);if(typeof render==='function')render()};if(hned||!obl.length)run();else r14RamT=setTimeout(run,180)}
+function r14RamPlan(ef,hned){if(!r14Ram)return;const obl=r14RamObl(ef),oblZ=r9RenderItems.some(o=>o.zapeceno)?r14RamObl(r14RamRozdil(ef),r14Zaklad):[],sig=JSON.stringify([obl,oblZ]);if(sig===r14RamSig&&!hned)return;clearTimeout(r14RamT);
+ const run=()=>{r14RamSig=sig;r14RamDeform(obl,oblZ);if(typeof render==='function')render()};if(hned||!(obl.length||oblZ.length))run();else r14RamT=setTimeout(run,180)}
 window.r14RamNow=()=>{if(r14Active)r14RamPlan(r14Eff(r14Edits),true)};
 window.r14RamInfo=()=>r9RenderItems.map((o,k)=>o.key!==r14Key0[k]?r14Key0[k]+' → '+o.key:null).filter(Boolean);
 function r14Sync(){const on=r9IsActive();if(on!==r14AppliedOn||r14Ver!==r14AppliedVer)r14Apply(on)}

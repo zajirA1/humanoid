@@ -9,7 +9,7 @@ import sys, json, argparse
 from pathlib import Path
 import numpy as np
 import trimesh
-ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost')); import r16
 import paze as PZ, prostor as PR, ramy_vystup as RV, trup_skrin as TS
 
 def main():
