@@ -93,6 +93,32 @@ KRK = {
     1: dict(nazev='temeno hlavy (pád)', Z=dict(F=30.0, Mb=0.0, Mx=0.0, stall=0.0)),
 }
 
+OBALKA7 = ROOT / 'zdroj/pevnost/ukoly/obalka-etapa7.json'
+ZATIZENI_ZDROJ = 'etapa 1 (obalka.json, robot R16 3,03 kg)'
+
+def zatizeni_etapa7():
+    """Etapa 7: zatížení rámů z úkolů těžšího robota (obalka-etapa7.json – hmotnosti nových rámů, doladěný přelez, břemeno 1,5 kg).
+    Každá složka (F, Mb, Mx) je větší z hodnoty etapy 1 a nové obálky na horší straně; blokovací momenty se nemění. Volá se při
+    importu, bez souboru zůstávají hodnoty etapy 1."""
+    global ZATIZENI_ZDROJ
+    if not OBALKA7.exists(): return
+    ob = json.loads(OBALKA7.read_text()).get('obalka') or {}
+    if not ob: return
+    def env(j):   # horší strana
+        vs = [ob[j + s] for s in (' · L', ' · P') if j + s in ob] or ([ob[j]] if j in ob else [])
+        return {k: max(v[k] for v in vs) for k in ('F', 'Mb', 'Mx')} if vs else None
+    def zvys(Z, e, nasobek=1.0):
+        if e is None: return
+        for k in ('F', 'Mb', 'Mx'): Z[k] = max(Z[k], nasobek * e[k])
+    for L, c in NOHY.items(): zvys(c['Z'], env('Kotník · boční náklon' if L == 7 else c['nazev']))
+    zvys(KRK[0]['Z'], env('Předklon hlavy'), 3.0)   # hlava ×3 (ráz při chůzi a vstávání) jako v etapě 6
+    for L, j in ((8, 'Rameno · boční zdvih'), (9, 'Loket')): zvys(PZ.ZATIZENI[L], env(j))
+    e10 = env('Loket')
+    if e10: PZ.ZATIZENI[10]['F'] = max(PZ.ZATIZENI[10]['F'], e10['F'])
+    ZATIZENI_ZDROJ = 'etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)'
+
+zatizeni_etapa7()
+
 def pristup(items, L, lo, shape, delka=30.0, r=3.0):
     """Volný přístup šroubovákem: válce v ose šroubů pák vlastního kloubu a šroubů pouzder serv nesených rámem, za oba konce."""
     import trimesh
@@ -178,6 +204,7 @@ def main():
     a.add_argument('--jen-overeni', action='store_true', help='jen znovu ověří uložený výsledek jemnou sítí')
     a.add_argument('--od-vysledku', action='store_true', help='začne z uloženého výsledku oříznutého do dnešního volného prostoru')
     a.add_argument('--jen-r16', action='store_true', help='jen MKP rámu R16 pro srovnání (zapíše ramy.json[L].r16)')
+    a.add_argument('--rezerva', type=float, default=0.9, help='kroky na hrubé síti musí splnit meze × rezerva (jemná síť pak 1,0); menší = s větší rezervou')
     a.add_argument('--jen-pevnost', action='store_true', help='dorůstat jen do splnění pevnosti (tuhost se jen vykáže; nohy – rozhodnutí majitele 9. 12.)')
     a.add_argument('--odstup-blizke', type=float, default=PR.ODSTUP_BLIZKE, help='odstup nového materiálu od sousedních článků při návrhu (mm); větší, když přesná kontrola najde méně než 2 mm')
     a.add_argument('--odstup-daleke', type=float, default=PR.ODSTUP_DALEKE, help='odstup od nesousedních článků a krytů při návrhu (mm); u dlouhých řetězců (noha × paže) dává kvantování úhlů chybu několika mm')
@@ -229,11 +256,15 @@ def main():
     volno = PR.volno2(vl, bl, da, H, lo, odstup_blizke=x.odstup_blizke, odstup_daleke=x.odstup_daleke) & ~pristup(items, L, lo, shape)
     if zakaz is not None:
         g = np.stack(np.meshgrid(*[lo[i] + H * np.arange(shape[i]) for i in range(3)], indexing='ij'), -1); volno &= ~zakaz(g)
+    fz = prac / f'zakaz-{L}.npz'   # oblasti odebrané přesným ořezem (orez_presny.py) – znovu do nich nerůst
+    if fz.exists():
+        zk = np.load(fz)['zakaz']
+        if zk.shape == volno.shape: volno &= ~zk; print(f'  zakázané oblasti z přesného ořezu {cm3(zk):.2f} cm³', flush=True)
     kand = np.argwhere(volno & (ndimage.distance_transform_edt(~r16) * H <= 9))   # podlaha a schod: nový materiál aspoň 3 mm (při přelezu 3,5 mm) od nich
     u_zeme = PR.u_podlahy_a_schodu(data, L, lo + H * kand); volno[tuple(kand[u_zeme].T)] = False
     print(f'  u podlahy či schodu zakázáno {len(kand[u_zeme]) * H ** 3 / 1000:.1f} cm³', flush=True)
     print(f'  R16 {cm3(r16):.1f} cm³, volný prostor do 6 mm od rámu {cm3(volno & (ndimage.distance_transform_edt(~r16) * H <= 6)):.1f} cm³', flush=True)
-    new = r16.copy(); rows = []; rez = 0.9; rez_p = 0.9; k = 0; overeni = None; prubeh = prac / f'prubeh-{L}.npz'
+    new = r16.copy(); rows = []; rez = x.rezerva; rez_p = x.rezerva; k = 0; overeni = None; prubeh = prac / f'prubeh-{L}.npz'
     if x.od_vysledku and (prac / f'ram-{L}.npz').exists():   # vyjít z dřívějšího výsledku oříznutého do dnešního volného prostoru (zpřísněná pravidla, nové sousední rámy)
         z = np.load(prac / f'ram-{L}.npz'); assert np.allclose(z['lo'], lo) and z['new'].shape == r16.shape
         stare = z['new']; new = r16 | (stare & volno); lab, n = ndimage.label(new); new = lab == lab[tuple(np.argwhere(r16)[0])]

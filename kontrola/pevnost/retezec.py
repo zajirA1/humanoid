@@ -105,7 +105,8 @@ def pruhyb_ukolu(z, Pd, konce, t_od=1.0):
             cw = np.einsum('nij,j->ni', R, cg) + p
             dl = tw + np.cross(th, kon - cw); celkem += dl; prisp[L] = dl
         mag = np.linalg.norm(celkem, axis=1); i_max = ok[np.argmax(mag[ok])]
-        mez_sim = 3.0 / 1.5   # mez řetězce v provozu (1,5× simulace) převedená na simulaci
+        import kriteria as K
+        mez_sim = (K.MEZE['retezec_nohy_mm'] if nazev.startswith('noha') else K.MEZE['retezec_mm']) / K.FAKTOR_PROVOZ   # mez řetězce v provozu převedená na simulaci
         vys[nazev] = dict(max_mm=float(mag[i_max]), p95_mm=float(np.percentile(mag[ok], 95)), p50_mm=float(np.median(mag[ok])), cas_s=float(t[i_max]),
                           podil_nad_mezi=float((mag[ok] > mez_sim).mean()),
                           prispevky_mm={str(L): float(np.linalg.norm(v[i_max])) for L, v in prisp.items()},
@@ -118,7 +119,7 @@ def cmd_pruhyb():
     S = np.array(M['SOLE']['left']).mean(0); konce = {'noha L': (7, S), 'noha P': (17, S * [-1, 1, 1]), 'ruka L': (10, PZ.DLAN), 'ruka P': (20, PZ.DLAN * [-1, 1, 1])}
     out = dict(popis='Průhyb chodidla a dlaně vůči úchytu končetiny na trupu (mm) z poddajnosti nových rámů a sil v kloubech v úkolech '
                      '(MuJoCo s hmotnostmi nových rámů); provoz = 1,5× simulace; trup jako pevný bod, jeho podíl zvlášť (horní odhad).',
-               faktor_provoz=K.FAKTOR_PROVOZ, mez_mm=K.MEZE['retezec_mm'], ukoly={})
+               faktor_provoz=K.FAKTOR_PROVOZ, mez_mm=K.MEZE['retezec_mm'], mez_nohy_mm=K.MEZE['retezec_nohy_mm'], ukoly={})
     for u in UKOLY:
         f = ZZ / f'zz-{u}.npz'
         if not f.exists(): continue
@@ -132,7 +133,8 @@ def cmd_pruhyb():
     souhrn = {}
     for r in RETEZY:
         mx = max((v[r]['max_mm'], u) for u, v in out['ukoly'].items())
-        souhrn[r] = dict(sim_mm=mx[0], ukol=mx[1], provoz_mm=K.FAKTOR_PROVOZ * mx[0], s_trupem_horni_mm=K.FAKTOR_PROVOZ * mx[0] + out['trup_horni_odhad_mm'].get(r, 0.0))
+        souhrn[r] = dict(sim_mm=mx[0], ukol=mx[1], provoz_mm=K.FAKTOR_PROVOZ * mx[0], s_trupem_horni_mm=K.FAKTOR_PROVOZ * mx[0] + out['trup_horni_odhad_mm'].get(r, 0.0),
+                         mez_mm=K.MEZE['retezec_nohy_mm'] if r.startswith('noha') else K.MEZE['retezec_mm'])
     out['souhrn'] = souhrn; (UK / 'retezec.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
     for r, v in souhrn.items(): print(f'{r}: {v["sim_mm"]:.2f} mm v úkolu {v["ukol"]}, provoz {v["provoz_mm"]:.2f} mm, s trupem nejvýš {v["s_trupem_horni_mm"]:.2f} mm')
 

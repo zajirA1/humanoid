@@ -119,14 +119,19 @@ class Uloha:
                          2 * mu * e[:, 0, 1], 2 * mu * e[:, 1, 2], 2 * mu * e[:, 0, 2]], 1).astype(np.float32)
 
     def prave_strany(self, uz, stred, jen_sily=False, smer=None):
-        """Pravé strany jednotkových stavů skupiny uzlů: 3 síly (1 N) a 3 momenty (1 N·m) kolem středu; se zadaným směrem jen 1 N tím směrem."""
-        r = self.X[uz] - stred; Ic = np.eye(3) * (r * r).sum() - r.T @ r + np.eye(3) * 1e-6; out = []
+        """Pravé strany jednotkových stavů skupiny uzlů: 3 síly (1 N) působící v bodě stred a 3 čisté momenty (1 N·m); se zadaným
+        směrem jen 1 N tím směrem v bodě stred. Uzly nesou rovnoměrnou sílu a rozložení momentu kolem svého těžiště c, které je
+        k c přepočtené tak, aby výslednice k bodu stred byla přesně (F, M): M_c = M + (stred − c) × F.
+        (Do 10. 12. 2026 působila síla v těžišti uzlů a moment se rozkládal kolem bodu stred, takže nesl i vedlejší sílu –
+        u úchytů vzdálených od osy dalšího kloubu to zkreslovalo napětí i poddajnost; viz overeni.py.)"""
+        X = self.X[uz]; c = X.mean(0); r = X - c; Ic = np.eye(3) * (r * r).sum() - r.T @ r + np.eye(3) * 1e-6; out = []
         for k in range(1 if smer is not None else 3 if jen_sily else 6):
             Fv = np.zeros(3); Mv = np.zeros(3)
             if smer is not None: Fv = np.asarray(smer, float) / np.linalg.norm(smer)
             elif k < 3: Fv[k] = 1.0
             else: Mv[k - 3] = 1000.0
-            f = Fv / len(uz) + np.cross(np.linalg.solve(Ic, Mv), r); b = np.zeros(self.N)
+            Mc = Mv + np.cross(np.asarray(stred, float) - c, Fv)          # N·mm
+            f = Fv / len(uz) + np.cross(np.linalg.solve(Ic, Mc), r); b = np.zeros(self.N)
             for ax in range(3): b[self.basis.nodal_dofs[ax, uz]] += f[:, ax]
             out.append(b[self.volne])
         return out

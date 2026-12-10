@@ -4,7 +4,7 @@
   "objem_r16_cm3": 40.065375,
   "hmotnost_r16_g": 40.74956925000001,
   "objem_cm3": 71.48170315193295,
-  "hmotnost_g": 65.83981625,
+  "hmotnost_g": 65.48529575,
   "kroky": [
    {
     "krok": 0,
@@ -33,40 +33,43 @@
   ],
   "overeni": {
    "krok": 0,
-   "prvku": 432164,
-   "smer_tisku": "z",
+   "prvku": 500124,
+   "smer_tisku": "y",
    "hodnoty": {
-    "provoz_vm": 2.9779388904571533,
-    "provoz_napric": 1.6093206405639648,
-    "mezni_vm": 4.975446701049805,
-    "mezni_napric": 2.597676992416382,
-    "posun_mm": 0.30118381293459273,
-    "natoceni_deg": 0.3744787714151555
+    "provoz_vm": 5.88468599319458,
+    "provoz_napric": 2.4500012397766113,
+    "mezni_vm": 11.053876876831055,
+    "mezni_napric": 3.9017038345336914,
+    "posun_mm": 0.4332522994278852,
+    "natoceni_deg": 1.0735208946577879
    },
-   "splneno": true,
+   "splneno": false,
    "kriteria": {
     "provoz_vm": true,
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true,
     "posun": true,
-    "natoceni": true
-   }
+    "natoceni": false
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
-  "splneno": true,
+  "splneno": false,
   "sit": "sjednoceno s přesnou sítí R16",
   "vodotesny": true,
   "zatizeni": {
    "Rameno · boční zdvih": {
-    "F": 18.06,
+    "F": 24.452865115182856,
     "Mb": 1.107,
-    "Mx": 0.497,
+    "Mx": 0.5367227702618739,
     "kloub": "Rameno · boční zdvih",
     "stall": 2.941995,
     "Mb_mezni": 2.941995
    }
   },
-  "ploch": 16472,
+  "ploch": 38252,
   "r16": {
    "smer_tisku": "z",
    "hodnoty": {
@@ -78,14 +81,15 @@
     "natoceni_deg": 7.393436641242812
    },
    "prvku": 165538
-  }
+  },
+  "stl": "ram-08-l-etapa6.stl"
  },
  "9": {
   "ram": "r11_clear_L_shoulder_roll_ram",
   "objem_r16_cm3": 31.396625,
   "hmotnost_r16_g": 32.42459225,
   "objem_cm3": 47.82794000633053,
-  "hmotnost_g": 47.0526745,
+  "hmotnost_g": 46.721236250000004,
   "kroky": [
    {
     "krok": 0,
@@ -114,40 +118,43 @@
   ],
   "overeni": {
    "krok": 0,
-   "prvku": 366027,
-   "smer_tisku": "z",
+   "prvku": 445916,
+   "smer_tisku": "x",
    "hodnoty": {
-    "provoz_vm": 4.605154514312744,
-    "provoz_napric": 2.013178825378418,
-    "mezni_vm": 5.295319080352783,
-    "mezni_napric": 2.355856418609619,
-    "posun_mm": 0.40176390641136633,
-    "natoceni_deg": 0.45273300823684626
+    "provoz_vm": 13.090048789978027,
+    "provoz_napric": 5.007429122924805,
+    "mezni_vm": 17.417016983032227,
+    "mezni_napric": 5.989014148712158,
+    "posun_mm": 0.6756235786094307,
+    "natoceni_deg": 2.5134360418297392
    },
-   "splneno": true,
+   "splneno": false,
    "kriteria": {
     "provoz_vm": true,
-    "provoz_napric": true,
+    "provoz_napric": false,
     "mezni_vm": true,
     "mezni_napric": true,
-    "posun": true,
-    "natoceni": true
-   }
+    "posun": false,
+    "natoceni": false
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
-  "splneno": true,
+  "splneno": false,
   "sit": "sjednoceno s přesnou sítí R16",
   "vodotesny": true,
   "zatizeni": {
    "Loket": {
-    "F": 18.92,
-    "Mb": 0.42,
+    "F": 28.466711279449036,
+    "Mb": 0.6279029239514871,
     "Mx": 1.052,
     "kloub": "Loket",
     "stall": 2.941995,
     "Mb_mezni": 0.52
    }
   },
-  "ploch": 14830,
+  "ploch": 35834,
   "r16": {
    "smer_tisku": "z",
    "hodnoty": {
@@ -159,14 +166,15 @@
     "natoceni_deg": 6.217548447785757
    },
    "prvku": 148185
-  }
+  },
+  "stl": "ram-09-l-etapa6.stl"
  },
  "10": {
   "ram": "r8_L_elbow_ram",
   "objem_r16_cm3": 33.50625,
   "hmotnost_r16_g": 35.20887675,
   "objem_cm3": 77.62806693175439,
-  "hmotnost_g": 70.15607,
+  "hmotnost_g": 69.41664425,
   "kroky": [
    {
     "krok": 0,
@@ -219,38 +227,41 @@
   ],
   "overeni": {
    "krok": 1,
-   "prvku": 415370,
+   "prvku": 492531,
    "smer_tisku": "x",
    "hodnoty": {
-    "provoz_vm": 2.098494052886963,
-    "provoz_napric": 0.7287002801895142,
-    "mezni_vm": 2.098494052886963,
-    "mezni_napric": 0.7287002801895142,
-    "posun_mm": 0.4581619587988549,
+    "provoz_vm": 5.715496063232422,
+    "provoz_napric": 1.5881346464157104,
+    "mezni_vm": 5.715496063232422,
+    "mezni_napric": 1.5881346464157104,
+    "posun_mm": 0.8470117659531304,
     "natoceni_deg": 0.0
    },
-   "splneno": true,
+   "splneno": false,
    "kriteria": {
     "provoz_vm": true,
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true,
-    "posun": true,
+    "posun": false,
     "natoceni": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
-  "splneno": true,
+  "splneno": false,
   "sit": "sjednoceno s přesnou sítí R16",
   "vodotesny": true,
   "zatizeni": {
    "dlaň a čelist": {
-    "F": 18.92,
+    "F": 28.466711279449036,
     "Mb": 0.0,
     "Mx": 0.0,
     "stall": 0.0
    }
   },
-  "ploch": 15114,
+  "ploch": 38246,
   "r16": {
    "smer_tisku": "x",
    "hodnoty": {
@@ -262,27 +273,50 @@
     "natoceni_deg": 0.0
    },
    "prvku": 174205
-  }
+  },
+  "stl": "ram-10-l-etapa6.stl"
  },
  "2": {
   "ram": "r12_L_hip_yaw_ram",
   "objem_r16_cm3": 41.2425,
   "hmotnost_r16_g": 43.078146000000004,
-  "objem_cm3": 51.542657701045925,
-  "hmotnost_g": 53.42613775,
+  "objem_cm3": 60.55135276931596,
+  "hmotnost_g": 61.35801800000001,
   "kroky": [
    {
     "krok": 0,
-    "objem_cm3": 51.869125,
-    "hmotnost_g": 53.42613775,
-    "smer_tisku": "z",
+    "objem_cm3": 51.812875,
+    "hmotnost_g": 53.319362500000004,
+    "smer_tisku": "y",
     "hodnoty": {
-     "provoz_vm": 8.42588996887207,
-     "provoz_napric": 3.6988449096679688,
-     "mezni_vm": 15.300760269165039,
-     "mezni_napric": 6.56104850769043,
-     "posun_mm": 0.5652192436124696,
-     "natoceni_deg": 0.9652400651286179
+     "provoz_vm": 12.855022430419922,
+     "provoz_napric": 8.145496368408203,
+     "mezni_vm": 20.10265350341797,
+     "mezni_napric": 12.121966361999512,
+     "posun_mm": 0.8287107511342533,
+     "natoceni_deg": 2.9370742542307515
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": false
+    },
+    "prvku": 229610
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 62.34725,
+    "hmotnost_g": 62.77629050000001,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 6.8912482261657715,
+     "provoz_napric": 4.135072231292725,
+     "mezni_vm": 10.980508804321289,
+     "mezni_napric": 6.1946821212768555,
+     "posun_mm": 0.3861966899390298,
+     "natoceni_deg": 1.3161711207579498
     },
     "splneno": true,
     "kriteria": {
@@ -291,20 +325,20 @@
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 239369
+    "prvku": 181700
    }
   ],
   "overeni": {
-   "krok": 0,
-   "prvku": 385835,
-   "smer_tisku": "z",
+   "krok": 1,
+   "prvku": 391305,
+   "smer_tisku": "y",
    "hodnoty": {
-    "provoz_vm": 8.510695457458496,
-    "provoz_napric": 3.4083666801452637,
-    "mezni_vm": 15.476968765258789,
-    "mezni_napric": 6.06126594543457,
-    "posun_mm": 0.5072586177238133,
-    "natoceni_deg": 1.049761335544303
+    "provoz_vm": 7.459014892578125,
+    "provoz_napric": 4.47576904296875,
+    "mezni_vm": 11.774741172790527,
+    "mezni_napric": 6.813287734985352,
+    "posun_mm": 0.44265797145165003,
+    "natoceni_deg": 1.490787641964341
    },
    "splneno": true,
    "kriteria": {
@@ -312,7 +346,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -320,46 +357,79 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "Kyčel · boční náklon": {
-    "F": 40.12,
-    "Mb": 1.472,
-    "Mx": 1.933,
+    "F": 53.19180677472055,
+    "Mb": 1.665937100709634,
+    "Mx": 2.322457311848051,
     "stall": 6.72456,
     "Mb_mezni": 4.707192
    }
   },
-  "ploch": 43258,
-  "r16": {
-   "smer_tisku": "z",
-   "hodnoty": {
-    "provoz_vm": 17.986923217773438,
-    "provoz_napric": 7.967403411865234,
-    "mezni_vm": 32.52721405029297,
-    "mezni_napric": 14.086647033691406,
-    "posun_mm": 1.6479419645835247,
-    "natoceni_deg": 3.3146644026875003
-   },
-   "prvku": 188577
-  }
+  "ploch": 40242,
+  "stl": "ram-02-l-etapa7.stl"
  },
  "3": {
   "ram": "r11_ST3250_L_hip_roll_ram",
   "objem_r16_cm3": 21.05475,
   "hmotnost_r16_g": 23.52684525,
-  "objem_cm3": 61.99335627971681,
-  "hmotnost_g": 58.77569525,
+  "objem_cm3": 77.27849441156201,
+  "hmotnost_g": 70.60457050000001,
   "kroky": [
    {
     "krok": 0,
-    "objem_cm3": 61.460125,
-    "hmotnost_g": 58.02747475000001,
-    "smer_tisku": "y",
+    "objem_cm3": 64.778625,
+    "hmotnost_g": 60.1654245,
+    "smer_tisku": "x",
     "hodnoty": {
-     "provoz_vm": 10.732036590576172,
-     "provoz_napric": 4.578344345092773,
-     "mezni_vm": 14.61750316619873,
-     "mezni_napric": 6.258303165435791,
-     "posun_mm": 0.9162249809343702,
-     "natoceni_deg": 1.506989500700843
+     "provoz_vm": 11.238131523132324,
+     "provoz_napric": 5.685807704925537,
+     "mezni_vm": 14.133752822875977,
+     "mezni_napric": 6.825719356536865,
+     "posun_mm": 0.8398647965736863,
+     "natoceni_deg": 2.1594131375877166
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 118520
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 66.10725,
+    "hmotnost_g": 61.327855500000005,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 10.77660083770752,
+     "provoz_napric": 5.220539569854736,
+     "mezni_vm": 13.603434562683105,
+     "mezni_napric": 6.559201240539551,
+     "posun_mm": 0.7900907132325504,
+     "natoceni_deg": 2.168426636312605
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 111826
+   },
+   {
+    "krok": 2,
+    "objem_cm3": 67.264125,
+    "hmotnost_g": 62.328933000000006,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 10.188033103942871,
+     "provoz_napric": 5.286524772644043,
+     "mezni_vm": 12.867670059204102,
+     "mezni_napric": 6.510278701782227,
+     "posun_mm": 0.7584512522987837,
+     "natoceni_deg": 1.9391656099130536
     },
     "splneno": false,
     "kriteria": {
@@ -368,42 +438,284 @@
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 119560
+    "prvku": 105872
    },
    {
-    "krok": 1,
-    "objem_cm3": 62.361125,
-    "hmotnost_g": 58.77569525,
-    "smer_tisku": "y",
+    "krok": 3,
+    "objem_cm3": 68.379375,
+    "hmotnost_g": 63.29372025,
+    "smer_tisku": "x",
     "hodnoty": {
-     "provoz_vm": 10.736346244812012,
-     "provoz_napric": 4.415164947509766,
-     "mezni_vm": 14.637094497680664,
-     "mezni_napric": 6.114352226257324,
-     "posun_mm": 0.8541320590500594,
-     "natoceni_deg": 1.409021791192737
+     "provoz_vm": 9.921880722045898,
+     "provoz_napric": 5.276394367218018,
+     "mezni_vm": 12.480777740478516,
+     "mezni_napric": 6.353268146514893,
+     "posun_mm": 0.7738854341856314,
+     "natoceni_deg": 1.670436309775545
     },
-    "splneno": true,
+    "splneno": false,
     "kriteria": {
      "provoz_vm": true,
-     "provoz_napric": true,
+     "provoz_napric": false,
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 119197
+    "prvku": 104047
+   },
+   {
+    "krok": 4,
+    "objem_cm3": 69.418,
+    "hmotnost_g": 64.15519300000001,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.956107139587402,
+     "provoz_napric": 5.079699993133545,
+     "mezni_vm": 12.482603073120117,
+     "mezni_napric": 6.220232009887695,
+     "posun_mm": 0.7250016513204925,
+     "natoceni_deg": 1.7423115840170842
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 104455
+   },
+   {
+    "krok": 5,
+    "objem_cm3": 70.511,
+    "hmotnost_g": 65.07276800000001,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.639805793762207,
+     "provoz_napric": 5.036267280578613,
+     "mezni_vm": 12.033453941345215,
+     "mezni_napric": 6.153285980224609,
+     "posun_mm": 0.7167589520706945,
+     "natoceni_deg": 1.5643897043605504
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 100702
+   },
+   {
+    "krok": 6,
+    "objem_cm3": 71.5895,
+    "hmotnost_g": 65.96602250000001,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.517363548278809,
+     "provoz_napric": 4.9820332527160645,
+     "mezni_vm": 11.916202545166016,
+     "mezni_napric": 6.018894195556641,
+     "posun_mm": 0.6637483039643103,
+     "natoceni_deg": 1.754607479356585
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 100230
+   },
+   {
+    "krok": 7,
+    "objem_cm3": 72.533125,
+    "hmotnost_g": 66.78075925,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.263250350952148,
+     "provoz_napric": 4.954761981964111,
+     "mezni_vm": 11.51724624633789,
+     "mezni_napric": 5.9855146408081055,
+     "posun_mm": 0.6564279712583467,
+     "natoceni_deg": 1.5242239638595558
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 96701
+   },
+   {
+    "krok": 8,
+    "objem_cm3": 73.40275,
+    "hmotnost_g": 67.51189825,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.281864166259766,
+     "provoz_napric": 4.793268203735352,
+     "mezni_vm": 11.60815143585205,
+     "mezni_napric": 5.733832359313965,
+     "posun_mm": 0.6342365665410657,
+     "natoceni_deg": 1.6826123858621562
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 99883
+   },
+   {
+    "krok": 9,
+    "objem_cm3": 74.346,
+    "hmotnost_g": 68.32501575,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.91834831237793,
+     "provoz_napric": 5.139626979827881,
+     "mezni_vm": 11.12570571899414,
+     "mezni_napric": 6.12266731262207,
+     "posun_mm": 0.604866753062107,
+     "natoceni_deg": 1.5656935900381335
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 98914
+   },
+   {
+    "krok": 10,
+    "objem_cm3": 75.123375,
+    "hmotnost_g": 68.994528,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.914209365844727,
+     "provoz_napric": 4.846044540405273,
+     "mezni_vm": 11.178396224975586,
+     "mezni_napric": 5.851790428161621,
+     "posun_mm": 0.5771904673901542,
+     "natoceni_deg": 1.6550707623663832
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 97700
+   },
+   {
+    "krok": 11,
+    "objem_cm3": 75.82475,
+    "hmotnost_g": 69.60371525000001,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.826354026794434,
+     "provoz_napric": 4.847896099090576,
+     "mezni_vm": 11.036198616027832,
+     "mezni_napric": 5.897639751434326,
+     "posun_mm": 0.5735240358167752,
+     "natoceni_deg": 1.5965783224533334
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 97051
+   },
+   {
+    "krok": 12,
+    "objem_cm3": 76.483125,
+    "hmotnost_g": 70.19925,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.762393951416016,
+     "provoz_napric": 4.746223449707031,
+     "mezni_vm": 10.941493034362793,
+     "mezni_napric": 5.686225891113281,
+     "posun_mm": 0.5988240954506766,
+     "natoceni_deg": 1.5105210311596624
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 93373
+   },
+   {
+    "krok": 13,
+    "objem_cm3": 77.2675,
+    "hmotnost_g": 70.848982,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.357921600341797,
+     "provoz_napric": 4.914762496948242,
+     "mezni_vm": 10.364916801452637,
+     "mezni_napric": 5.90859317779541,
+     "posun_mm": 0.5664822590412221,
+     "natoceni_deg": 1.445866751703804
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 91705
+   },
+   {
+    "krok": 14,
+    "objem_cm3": 78.090625,
+    "hmotnost_g": 71.576311,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.628304481506348,
+     "provoz_napric": 4.961974620819092,
+     "mezni_vm": 10.746115684509277,
+     "mezni_napric": 5.892941474914551,
+     "posun_mm": 0.5589452122720941,
+     "natoceni_deg": 1.4976820202189611
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 94596
    }
   ],
   "overeni": {
-   "krok": 1,
-   "prvku": 374004,
-   "smer_tisku": "y",
+   "krok": null,
+   "prvku": 469768,
+   "smer_tisku": "x",
    "hodnoty": {
-    "provoz_vm": 10.84311294555664,
-    "provoz_napric": 4.251071929931641,
-    "mezni_vm": 14.820258140563965,
-    "mezni_napric": 5.840092658996582,
-    "posun_mm": 0.9365747975579811,
-    "natoceni_deg": 1.5878235054512446
+    "provoz_vm": 9.45443058013916,
+    "provoz_napric": 4.467316150665283,
+    "mezni_vm": 12.471512794494629,
+    "mezni_napric": 5.668630123138428,
+    "posun_mm": 0.7333576879494275,
+    "natoceni_deg": 1.6874841907524722
    },
    "splneno": true,
    "kriteria": {
@@ -411,7 +723,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -419,33 +734,22 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "Kyčel · předozadní pohyb": {
-    "F": 43.76,
-    "Mb": 1.786,
+    "F": 58.47675258309167,
+    "Mb": 2.0816237945704623,
     "Mx": 1.6,
     "stall": 4.707192,
     "Mb_mezni": 2.941995
    }
   },
-  "ploch": 37640,
-  "r16": {
-   "smer_tisku": "x",
-   "hodnoty": {
-    "provoz_vm": 89.19572448730469,
-    "provoz_napric": 35.4239501953125,
-    "mezni_vm": 121.62481689453125,
-    "mezni_napric": 47.32609939575195,
-    "posun_mm": 11.450526271737532,
-    "natoceni_deg": 19.15639898860098
-   },
-   "prvku": 132224
-  }
+  "ploch": 40388,
+  "stl": "ram-03-l-etapa7.stl"
  },
  "4": {
   "ram": "r12_L_hip_pitch_ram",
   "objem_r16_cm3": 52.608625,
   "hmotnost_r16_g": 53.494527250000004,
   "objem_cm3": 95.14349415397668,
-  "hmotnost_g": 86.27745,
+  "hmotnost_g": 85.32733125,
   "kroky": [
    {
     "krok": 0,
@@ -494,15 +798,15 @@
   ],
   "overeni": {
    "krok": 1,
-   "prvku": 460930,
-   "smer_tisku": "x",
+   "prvku": 455863,
+   "smer_tisku": "y",
    "hodnoty": {
-    "provoz_vm": 10.997426986694336,
-    "provoz_napric": 3.8828725814819336,
-    "mezni_vm": 13.23646354675293,
-    "mezni_napric": 4.538871765136719,
-    "posun_mm": 3.665814671353034,
-    "natoceni_deg": 2.583189772076368
+    "provoz_vm": 11.34738826751709,
+    "provoz_napric": 4.384383201599121,
+    "mezni_vm": 14.195119857788086,
+    "mezni_napric": 5.10377836227417,
+    "posun_mm": 3.5327399370840693,
+    "natoceni_deg": 3.50580656854511
    },
    "splneno": true,
    "kriteria": {
@@ -510,7 +814,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "voxely z STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -518,14 +825,14 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "Koleno": {
-    "F": 48.56,
+    "F": 64.69387775095258,
     "Mb": 1.83,
     "Mx": 1.569,
     "stall": 4.707192,
     "Mb_mezni": 2.941995
    }
   },
-  "ploch": 46408,
+  "ploch": 46124,
   "r16": {
    "smer_tisku": "z",
    "hodnoty": {
@@ -537,27 +844,28 @@
     "natoceni_deg": 19.023462048406902
    },
    "prvku": 228444
-  }
+  },
+  "stl": "ram-04-l-etapa6.stl"
  },
  "5": {
   "ram": "r12_L_knee_ram",
   "objem_r16_cm3": 26.68125,
   "hmotnost_r16_g": 28.636150500000003,
-  "objem_cm3": 26.406606962426466,
-  "hmotnost_g": 28.636150500000003,
+  "objem_cm3": 44.55547133736412,
+  "hmotnost_g": 44.1709175,
   "kroky": [
    {
     "krok": 0,
-    "objem_cm3": 26.68125,
-    "hmotnost_g": 28.636150500000003,
-    "smer_tisku": "y",
+    "objem_cm3": 41.101625,
+    "hmotnost_g": 41.28112775,
+    "smer_tisku": "x",
     "hodnoty": {
-     "provoz_vm": 8.593549728393555,
-     "provoz_napric": 3.411491870880127,
-     "mezni_vm": 9.859477043151855,
-     "mezni_napric": 3.7345681190490723,
-     "posun_mm": 1.4507151202307695,
-     "natoceni_deg": 5.047734915852017
+     "provoz_vm": 9.912236213684082,
+     "provoz_napric": 3.511984348297119,
+     "mezni_vm": 13.219639778137207,
+     "mezni_napric": 4.608146667480469,
+     "posun_mm": 0.47507372177201035,
+     "natoceni_deg": 1.5711430852416248
     },
     "splneno": true,
     "kriteria": {
@@ -566,20 +874,64 @@
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 150599
+    "prvku": 140263
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 42.9655,
+    "hmotnost_g": 42.90215575,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 9.970911026000977,
+     "provoz_napric": 2.910069465637207,
+     "mezni_vm": 13.416686058044434,
+     "mezni_napric": 3.865107774734497,
+     "posun_mm": 0.5147163636169404,
+     "natoceni_deg": 1.5047148936948105
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": false,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 138845
+   },
+   {
+    "krok": 2,
+    "objem_cm3": 44.681375,
+    "hmotnost_g": 44.402756000000004,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 8.298219680786133,
+     "provoz_napric": 2.607741594314575,
+     "mezni_vm": 11.081294059753418,
+     "mezni_napric": 3.3781697750091553,
+     "posun_mm": 0.39665343492037736,
+     "natoceni_deg": 1.1601864261808552
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 129977
    }
   ],
   "overeni": {
-   "krok": 0,
-   "prvku": 215732,
+   "krok": 2,
+   "prvku": 432852,
    "smer_tisku": "y",
    "hodnoty": {
-    "provoz_vm": 8.939200401306152,
-    "provoz_napric": 2.688410758972168,
-    "mezni_vm": 10.429886817932129,
-    "mezni_napric": 2.938328504562378,
-    "posun_mm": 1.0498978369109981,
-    "natoceni_deg": 4.3754649195080875
+    "provoz_vm": 10.06590461730957,
+    "provoz_napric": 2.9764163494110107,
+    "mezni_vm": 13.131702423095703,
+    "mezni_napric": 3.8978946208953857,
+    "posun_mm": 0.5050422975078539,
+    "natoceni_deg": 1.4289524644711347
    },
    "splneno": true,
    "kriteria": {
@@ -587,7 +939,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -595,9 +950,9 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "Kotník · předozadní pohyb": {
-    "F": 53.01,
+    "F": 69.96023053748644,
     "Mb": 2.203,
-    "Mx": 1.604,
+    "Mx": 1.7258325756698172,
     "stall": 4.707192,
     "Mb_mezni": 2.941995
    },
@@ -608,61 +963,28 @@
     "stall": 0.0
    }
   },
-  "ploch": 10410,
-  "r16": {
-   "smer_tisku": "y",
-   "hodnoty": {
-    "provoz_vm": 8.593549728393555,
-    "provoz_napric": 3.411491870880127,
-    "mezni_vm": 9.859477043151855,
-    "mezni_napric": 3.7345681190490723,
-    "posun_mm": 1.4507151202307695,
-    "natoceni_deg": 5.047734915852017
-   },
-   "prvku": 150599
-  }
+  "ploch": 40888,
+  "stl": "ram-05-l-etapa7.stl"
  },
  "6": {
   "ram": "r11_ST3250_L_ankle_pitch_ram",
   "objem_r16_cm3": 28.479875,
   "hmotnost_r16_g": 29.854461500000003,
-  "objem_cm3": 38.89475971324273,
-  "hmotnost_g": 38.62225575,
+  "objem_cm3": 40.84914874076301,
+  "hmotnost_g": 39.915973,
   "kroky": [
    {
     "krok": 0,
-    "objem_cm3": 37.116125,
-    "hmotnost_g": 37.063457750000005,
+    "objem_cm3": 39.073125,
+    "hmotnost_g": 38.40099,
     "smer_tisku": "x",
     "hodnoty": {
-     "provoz_vm": 14.917247772216797,
-     "provoz_napric": 4.7286272048950195,
-     "mezni_vm": 14.911547660827637,
-     "mezni_napric": 4.718558311462402,
-     "posun_mm": 0.7231427152416913,
-     "natoceni_deg": 1.4527852155991368
-    },
-    "splneno": false,
-    "kriteria": {
-     "provoz_vm": false,
-     "provoz_napric": false,
-     "mezni_vm": true,
-     "mezni_napric": true
-    },
-    "prvku": 182724
-   },
-   {
-    "krok": 1,
-    "objem_cm3": 39.121875,
-    "hmotnost_g": 38.62225575,
-    "smer_tisku": "x",
-    "hodnoty": {
-     "provoz_vm": 9.49898910522461,
-     "provoz_napric": 3.4128293991088867,
-     "mezni_vm": 9.473586082458496,
-     "mezni_napric": 3.403895139694214,
-     "posun_mm": 0.4308097162953552,
-     "natoceni_deg": 1.0035560950678861
+     "provoz_vm": 11.583968162536621,
+     "provoz_napric": 4.364645957946777,
+     "mezni_vm": 11.318052291870117,
+     "mezni_napric": 4.198378086090088,
+     "posun_mm": 0.38213790860937263,
+     "natoceni_deg": 1.016461472994394
     },
     "splneno": true,
     "kriteria": {
@@ -671,20 +993,42 @@
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 157605
+    "prvku": 164275
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 41.0585,
+    "hmotnost_g": 40.0302095,
+    "smer_tisku": "x",
+    "hodnoty": {
+     "provoz_vm": 9.091118812561035,
+     "provoz_napric": 3.2639102935791016,
+     "mezni_vm": 8.865991592407227,
+     "mezni_napric": 3.1590652465820312,
+     "posun_mm": 0.29286412339907225,
+     "natoceni_deg": 0.7417932543267959
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 147922
    }
   ],
   "overeni": {
    "krok": 1,
-   "prvku": 310840,
+   "prvku": 316297,
    "smer_tisku": "x",
    "hodnoty": {
-    "provoz_vm": 11.949970245361328,
-    "provoz_napric": 3.785173177719116,
-    "mezni_vm": 11.922995567321777,
-    "mezni_napric": 3.777130603790283,
-    "posun_mm": 0.5619037495241499,
-    "natoceni_deg": 1.2706789710422366
+    "provoz_vm": 11.006903648376465,
+    "provoz_napric": 4.137331008911133,
+    "mezni_vm": 10.77083683013916,
+    "mezni_napric": 3.9883251190185547,
+    "posun_mm": 0.42156343507730976,
+    "natoceni_deg": 1.0070334520538569
    },
    "splneno": true,
    "kriteria": {
@@ -692,7 +1036,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "voxely z STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -700,45 +1047,78 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "Kotník · boční náklon": {
-    "F": 56.26,
+    "F": 73.12406638876914,
     "Mb": 2.983,
-    "Mx": 2.021,
+    "Mx": 2.305755789446563,
     "stall": 2.941995
    }
   },
-  "ploch": 33270,
-  "r16": {
-   "smer_tisku": "x",
-   "hodnoty": {
-    "provoz_vm": 37.536651611328125,
-    "provoz_napric": 13.455921173095703,
-    "mezni_vm": 37.50187683105469,
-    "mezni_napric": 13.428451538085938,
-    "posun_mm": 3.1694529368044746,
-    "natoceni_deg": 7.967246546185466
-   },
-   "prvku": 137194
-  }
+  "ploch": 34346,
+  "stl": "ram-06-l-etapa7.stl"
  },
  "7": {
   "ram": "r12_L_ankle_roll_ram",
   "objem_r16_cm3": 63.82025,
   "hmotnost_r16_g": 69.0833645,
-  "objem_cm3": 90.38082504199919,
-  "hmotnost_g": 92.8586535,
+  "objem_cm3": 102.15080877954449,
+  "hmotnost_g": 99.25789775,
   "kroky": [
    {
     "krok": 0,
-    "objem_cm3": 92.343875,
-    "hmotnost_g": 93.12951275,
+    "objem_cm3": 91.639,
+    "hmotnost_g": 91.947619,
     "smer_tisku": "y",
     "hodnoty": {
-     "provoz_vm": 6.685944080352783,
-     "provoz_napric": 4.373956203460693,
-     "mezni_vm": 6.633542060852051,
-     "mezni_napric": 4.350375652313232,
-     "posun_mm": 0.6762265736120836,
-     "natoceni_deg": 1.1811727936672052
+     "provoz_vm": 8.469449996948242,
+     "provoz_napric": 5.812373161315918,
+     "mezni_vm": 8.128373146057129,
+     "mezni_napric": 5.655520915985107,
+     "posun_mm": 0.8257696890989006,
+     "natoceni_deg": 1.650580571766595
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 197598
+   },
+   {
+    "krok": 1,
+    "objem_cm3": 95.3325,
+    "hmotnost_g": 94.85023575000001,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 7.757229328155518,
+     "provoz_napric": 5.304982662200928,
+     "mezni_vm": 7.454316139221191,
+     "mezni_napric": 5.166653156280518,
+     "posun_mm": 0.656641203353104,
+     "natoceni_deg": 1.5257274247721584
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 180732
+   },
+   {
+    "krok": 2,
+    "objem_cm3": 98.409,
+    "hmotnost_g": 97.27539600000001,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 6.240586757659912,
+     "provoz_napric": 4.415127277374268,
+     "mezni_vm": 6.003171920776367,
+     "mezni_napric": 4.308377265930176,
+     "posun_mm": 0.5562592945600647,
+     "natoceni_deg": 1.125808089418238
     },
     "splneno": true,
     "kriteria": {
@@ -747,20 +1127,64 @@
      "mezni_vm": true,
      "mezni_napric": true
     },
-    "prvku": 177517
+    "prvku": 169357
+   },
+   {
+    "krok": 3,
+    "objem_cm3": 101.682125,
+    "hmotnost_g": 99.84625700000001,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 6.11798620223999,
+     "provoz_napric": 4.238970756530762,
+     "mezni_vm": 5.881834983825684,
+     "mezni_napric": 4.118378639221191,
+     "posun_mm": 0.49356876535727623,
+     "natoceni_deg": 1.0532234179016324
+    },
+    "splneno": false,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": false,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 151469
+   },
+   {
+    "krok": 4,
+    "objem_cm3": 105.068,
+    "hmotnost_g": 102.44534375,
+    "smer_tisku": "y",
+    "hodnoty": {
+     "provoz_vm": 4.76243257522583,
+     "provoz_napric": 3.281815528869629,
+     "mezni_vm": 4.588747978210449,
+     "mezni_napric": 3.170076847076416,
+     "posun_mm": 0.3030803675515995,
+     "natoceni_deg": 0.7069801355116704
+    },
+    "splneno": true,
+    "kriteria": {
+     "provoz_vm": true,
+     "provoz_napric": true,
+     "mezni_vm": true,
+     "mezni_napric": true
+    },
+    "prvku": 171049
    }
   ],
   "overeni": {
-   "krok": 0,
-   "prvku": 492812,
+   "krok": 4,
+   "prvku": 501824,
    "smer_tisku": "y",
    "hodnoty": {
-    "provoz_vm": 7.812132358551025,
-    "provoz_napric": 4.755586624145508,
-    "mezni_vm": 7.761991500854492,
-    "mezni_napric": 4.7360124588012695,
-    "posun_mm": 0.7983956603878543,
-    "natoceni_deg": 1.4741764247035671
+    "provoz_vm": 7.059874534606934,
+    "provoz_napric": 4.8496880531311035,
+    "mezni_vm": 6.754903793334961,
+    "mezni_napric": 4.701013088226318,
+    "posun_mm": 0.554427375640305,
+    "natoceni_deg": 1.2315135090567881
    },
    "splneno": true,
    "kriteria": {
@@ -768,7 +1192,10 @@
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -776,32 +1203,21 @@
   "kriterium": "pevnost",
   "zatizeni": {
    "chodidlo na podlaze": {
-    "F": 56.26,
+    "F": 73.12406638876914,
     "Mb": 2.983,
-    "Mx": 2.021,
+    "Mx": 2.305755789446563,
     "stall": 2.941995
    }
   },
-  "ploch": 34186,
-  "r16": {
-   "smer_tisku": "x",
-   "hodnoty": {
-    "provoz_vm": 10.56810188293457,
-    "provoz_napric": 8.406280517578125,
-    "mezni_vm": 10.521181106567383,
-    "mezni_napric": 8.355283737182617,
-    "posun_mm": 0.5787162720565006,
-    "natoceni_deg": 0.8895958571961817
-   },
-   "prvku": 19948
-  }
+  "ploch": 36930,
+  "stl": "ram-07-l-etapa7.stl"
  },
  "0": {
   "ram": "r9_r8_neck_yaw_ram",
   "objem_r16_cm3": 14.09,
   "hmotnost_r16_g": 16.7027225,
   "objem_cm3": 23.88116216002197,
-  "hmotnost_g": 25.624313750000002,
+  "hmotnost_g": 25.5077595,
   "kroky": [
    {
     "krok": 0,
@@ -878,39 +1294,42 @@
   ],
   "overeni": {
    "krok": 2,
-   "prvku": 263213,
+   "prvku": 259201,
    "smer_tisku": "x",
    "hodnoty": {
-    "provoz_vm": 2.196098804473877,
-    "provoz_napric": 0.8021265268325806,
-    "mezni_vm": 2.110738754272461,
-    "mezni_napric": 0.7828410267829895,
-    "posun_mm": 0.19351851262873412,
-    "natoceni_deg": 0.45574169062350367
+    "provoz_vm": 3.2863526344299316,
+    "provoz_napric": 1.319046974182129,
+    "mezni_vm": 3.0764477252960205,
+    "mezni_napric": 1.27058744430542,
+    "posun_mm": 0.25735000500119987,
+    "natoceni_deg": 1.0440169793263072
    },
-   "splneno": true,
+   "splneno": false,
    "kriteria": {
     "provoz_vm": true,
     "provoz_napric": true,
     "mezni_vm": true,
     "mezni_napric": true,
     "posun": true,
-    "natoceni": true
-   }
+    "natoceni": false
+   },
+   "sit": "voxely z STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
-  "splneno": true,
+  "splneno": false,
   "sit": "sjednoceno s přesnou sítí R16",
   "vodotesny": true,
   "kriterium": "pevnost a tuhost",
   "zatizeni": {
    "Předklon hlavy": {
-    "F": 5.88,
-    "Mb": 0.138,
+    "F": 7.097567401920963,
+    "Mb": 0.20281378325312416,
     "Mx": 0.246,
     "stall": 0.312
    }
   },
-  "ploch": 31722,
+  "ploch": 33822,
   "r16": {
    "smer_tisku": "z",
    "hodnoty": {
@@ -922,14 +1341,15 @@
     "natoceni_deg": 10.517554743896099
    },
    "prvku": 105302
-  }
+  },
+  "stl": "ram-00-etapa6.stl"
  },
  "1": {
   "ram": "r9_r8_neck_pitch_ram",
   "objem_r16_cm3": 40.43875,
   "hmotnost_r16_g": 50.7540895,
   "objem_cm3": 52.35640079790001,
-  "hmotnost_g": 65.8795355,
+  "hmotnost_g": 64.02352575,
   "kroky": [
    {
     "krok": 0,
@@ -982,13 +1402,13 @@
   ],
   "overeni": {
    "krok": 1,
-   "prvku": 421843,
+   "prvku": 452318,
    "smer_tisku": "x",
    "hodnoty": {
     "provoz_vm": 0.0,
     "provoz_napric": 0.0,
-    "mezni_vm": 10.857756614685059,
-    "mezni_napric": 4.690196514129639,
+    "mezni_vm": 10.448033332824707,
+    "mezni_napric": 4.930665493011475,
     "posun_mm": 0.0,
     "natoceni_deg": 0.0
    },
@@ -1000,7 +1420,10 @@
     "mezni_napric": true,
     "posun": true,
     "natoceni": true
-   }
+   },
+   "sit": "STL",
+   "jednotkove_stavy": "opravené 10. 12. 2026",
+   "zatizeni": "etapa 7 (obalka-etapa7.json, robot s novými rámy; složky nejméně jako v etapě 1)"
   },
   "splneno": true,
   "sit": "sjednoceno s přesnou sítí R16",
@@ -1014,7 +1437,7 @@
     "stall": 0.0
    }
   },
-  "ploch": 27570,
+  "ploch": 24438,
   "r16": {
    "smer_tisku": "x",
    "hodnoty": {
@@ -1026,6 +1449,7 @@
     "natoceni_deg": 0.0
    },
    "prvku": 173730
-  }
+  },
+  "stl": "ram-01-etapa6.stl"
  }
 }

@@ -164,6 +164,8 @@ def main():
         denied("../tajne.php", 404, "tisk-pevnost")
         if (pev / "platne.txt").is_file() and not (pev / "ram-08-l-etapa4.stl").exists():
             denied("ram-08-l-etapa4.stl", 404, "tisk-pevnost")   # starší rám na serveru zůstal (nasazení nemaže), index.php ho podle platne.txt nevydá
+        if (pev / "platne.txt").is_file() and not (pev / "ram-05-l-etapa5.stl").exists():
+            denied("ram-05-l-etapa5.stl", 404, "tisk-pevnost")   # bérec etapy 5 nahradil v etapě 7 dorostlý rám
     if get("index.php?data=kondo") != (base/"kondo-data.json").read_bytes():
         raise ValueError("Podklady Kondo na webu neodpovídají vydání.")
     catalog_path = base/"tisk/R16/catalog.json"

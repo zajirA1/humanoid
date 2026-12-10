@@ -64,9 +64,16 @@ Vlastní díly se do volného prostoru berou plně (`prostor.vlastni_plne`), ne 
 Rámy roste `kontrola/pevnost/ram_rust.py <článek>` (STL `web/app/tisk/pevnost/ram-LL-l|p-etapaN.stl`, krk a hlava `ram-00|01-etapaN.stl` bez
 zrcadla; výsledky `zdroj/pevnost/ukoly/ramy.json`), trup `trup_skrin.py navrh|mkp` + `trup_skrin_vystup.py`
 (uzavřená skříň: korpus + 2 desky). Dlouhé výpočty jsou navazovatelné (`--pokracuj`). Hmotnost celého přepracování nejvýš +20 % (pokyn majitele 8. 12. 2026).
-Celý robot (etapa 7): `kontrola/pevnost/hmotnosti.py` (LINKS + rozdíl tisku rámů → `zdroj/pevnost/ukoly/hmotnosti.json`), `retezec.py poddajnost|dynamika|pruhyb`
-(poddajnost rámů z MKP, úkoly v MuJoCo s novými hmotnostmi – přelez přizpůsobený přes `prizpusob.js` s dočasným modelem, průhyb dlaně a chodidla z poddajnosti
-× sil v kloubech; `zatizeni_ukolu.py --hmotnosti --zaznam`). Mez řetězce 3 mm v provozu (1,5× simulace).
+Celý robot (etapa 7): `kontrola/pevnost/hmotnosti.py` (LINKS + rozdíl tisku rámů → `zdroj/pevnost/ukoly/hmotnosti.json`), `obalka.py` (úkoly těžšího
+robota v MuJoCo vč. doladěného přelezu a břemene 1,5 kg → `obalka-etapa7.json`; `ram_rust.zatizeni_etapa7()` ji při importu promítne do zatížení rámů, každá
+složka nejméně jako v etapě 1), `overeni.py` (MKP všech rámů z tiskových STL, jemná síť → `overeni.json`, poddajnost D do `poddajnost.json`, `--ramy` i do `ramy.json`; když tetgen
+STL nesíťuje, nouzově voxely – ty v ostrých koutech napětí podceňují; tetgen bez dělení povrchu `-Y` dává slivery, nepoužívat), `retezec.py
+dynamika|pruhyb` (průhyb dlaně a chodidla z poddajnosti × sil v kloubech), `poddajne.py` (MuJoCo s pružnými rámy nohou, předkorekce průhybu −J⁺·průhyb).
+**Od 10. 12. 2026 `mkp.Uloha.prave_strany` klade jednotkovou sílu do bodu `stred` (osa dalšího kloubu) a moment čistý** – dřív síla působila v těžišti uzlů
+úchytu a moment nesl vedlejší sílu (zkreslené napětí i poddajnost); rámy etap 3–6 jsou v etapě 7 přepočítané a nevyhovující dorostlé (STL „etapa7“).
+Přelez těžšího robota: `prelez_tezsi.py ladeni|simulace|puvodni` + `prelez_ladeni.js` (posun pánve v uzlech, opory drží retarget, společně schod 205/210/215 mm;
+uzly, statika a simulace v `prelez-ladeni.json`, zvolené tempo 40 s). Mez řetězce v provozu (1,5× simulace): dlaň 3 mm, chodidlo 10 mm (nohy – rozhodnutí
+majitele 10. 12.: mez zvednout a průhyb předkorigovat v pohybu).
 
 ## Nová revize z úpravy kloubů
 

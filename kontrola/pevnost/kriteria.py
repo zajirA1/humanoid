@@ -20,6 +20,7 @@ MEZE = dict(
     mezni_vm=PETG['pevnost_vrstvy_MPa'] / REZERVA_MEZNI,       # 26,7 MPa
     mezni_z=PETG['pevnost_napric_MPa'] / REZERVA_MEZNI,        # 10 MPa
     posun_mm=0.5, natoceni_deg=0.5, retezec_mm=3.0,
+    retezec_nohy_mm=10.0,     # rozhodnutí majitele 10. 12. 2026: u nohou mez řetězce 10 mm, průhyb se předkoriguje v pohybu (poddajne.py)
     stena_mm=3.0, kolem_sroubu_mm=3.0, zaobleni_mm=2.0,
     narust_hmotnosti=0.20,    # rozhodnutí majitele 8. 12. 2026 (dříve 10 %)
 )

@@ -52,7 +52,7 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti článků s novými rámy v MuJoCo (robot 3,67 kg), dynamika všech úkolů: přelez se stávajícími servy nedoběhne (chybí ~10 % momentu serv, na mezi koleno a kotník; dvakrát pomaleji doběhne na mezi), chůze, otočení, sed a zvedání ano; průhyb řetězců z poddajnosti rámů a sil v úkolech: dlaň do 2 mm v provozu, chodidlo v chůzi až 9,5 mm (mez 3 mm) – čeká na rozhodnutí majitele; dál nové rámy do modelu simulátoru, oficiální kontrola mezer, nový pohyb Zvednutí bez nástavců, tiskový katalog a pořadí montáže",
+   "obsah": "hmotnosti a dynamika úkolů s novými rámy; oprava chyby výpočtu MKP z etap 0–6 (jednotková síla v ose kloubu, čistý moment) a zatížení těžšího robota – přepočet všech rámů: otočná kyčel, vidlice, bérec, kotník a chodidlo dorostly a jsou přesně oříznuté (STL „etapa7“), stehno a hlava vyhověly, paže a krk nevyhovují tuhosti dílu; robot 3,75 kg (+23,7 %, rozpočet 20 % překročen); přelez doladěný posunem pánve (rozhodnutí majitele 10. 12.) – všech 7 variant v 36–45 s, zvoleno 40 s; nohy: mez řetězce 10 mm (rozhodnutí majitele 10. 12.) splněna bez podílu trupu (ten zatím jen horním odhadem), předkorekce průhybu ověřená v MuJoCo s poddajnými rámy; dál paže a krk (tuhost dílu, řetězec k dlani), konečné ověření nohou a trupu s konečnou hmotností, nové rámy do modelu simulátoru, oficiální kontrola mezer, pohyb Zvednutí bez nástavců, tiskový katalog a pořadí montáže",
    "stav": "probíhá"
   },
   {
