@@ -63,17 +63,33 @@ Přesná kontrola sítí: `kontrola/pevnost/mezery_nove.py` (`--pohyb prelez|vse
 Vlastní díly se do volného prostoru berou plně (`prostor.vlastni_plne`), ne jen body povrchu – jinak rám doroste dovnitř serva (etapa 6).
 Rámy roste `kontrola/pevnost/ram_rust.py <článek>` (STL `web/app/tisk/pevnost/ram-LL-l|p-etapaN.stl`, krk a hlava `ram-00|01-etapaN.stl` bez
 zrcadla; výsledky `zdroj/pevnost/ukoly/ramy.json`), trup `trup_skrin.py navrh|mkp` + `trup_skrin_vystup.py`
-(uzavřená skříň: korpus + 2 desky). Dlouhé výpočty jsou navazovatelné (`--pokracuj`). Hmotnost celého přepracování nejvýš +20 % (pokyn majitele 8. 12. 2026).
+(uzavřená skříň: korpus + 2 desky). Dlouhé výpočty jsou navazovatelné (`--pokracuj`). Hmotnost: strop +20 % (8. 12.) nahradilo rozhodnutí majitele 10. 12. 2026 – rozhodne simulace všech úkolů
+se stávajícími servy, hmotnost se jen vykazuje (`kriteria.MEZE['hmotnost_strop'] = False`).
 Celý robot (etapa 7): `kontrola/pevnost/hmotnosti.py` (LINKS + rozdíl tisku rámů → `zdroj/pevnost/ukoly/hmotnosti.json`), `obalka.py` (úkoly těžšího
 robota v MuJoCo vč. doladěného přelezu a břemene 1,5 kg → `obalka-etapa7.json`; `ram_rust.zatizeni_etapa7()` ji při importu promítne do zatížení rámů, každá
 složka nejméně jako v etapě 1), `overeni.py` (MKP všech rámů z tiskových STL, jemná síť → `overeni.json`, poddajnost D do `poddajnost.json`, `--ramy` i do `ramy.json`; když tetgen
-STL nesíťuje, nouzově voxely – ty v ostrých koutech napětí podceňují; tetgen bez dělení povrchu `-Y` dává slivery, nepoužívat), `retezec.py
+STL nesíťuje, vyčistí ho manifold3d `simplify`, teprve pak nouzově voxely – ty v ostrých koutech napětí podceňují; tetgen `-Y` dává slivery, nepoužívat), `retezec.py
 dynamika|pruhyb` (průhyb dlaně a chodidla z poddajnosti × sil v kloubech), `poddajne.py` (MuJoCo s pružnými rámy nohou, předkorekce průhybu −J⁺·průhyb).
 **Od 10. 12. 2026 `mkp.Uloha.prave_strany` klade jednotkovou sílu do bodu `stred` (osa dalšího kloubu) a moment čistý** – dřív síla působila v těžišti uzlů
 úchytu a moment nesl vedlejší sílu (zkreslené napětí i poddajnost); rámy etap 3–6 jsou v etapě 7 přepočítané a nevyhovující dorostlé (STL „etapa7“).
 Přelez těžšího robota: `prelez_tezsi.py ladeni|simulace|puvodni` + `prelez_ladeni.js` (posun pánve v uzlech, opory drží retarget, společně schod 205/210/215 mm;
 uzly, statika a simulace v `prelez-ladeni.json`, zvolené tempo 40 s). Mez řetězce v provozu (1,5× simulace): dlaň 3 mm, chodidlo 10 mm (nohy – rozhodnutí
-majitele 10. 12.: mez zvednout a průhyb předkorigovat v pohybu).
+majitele 10. 12.: mez zvednout a průhyb předkorigovat v pohybu). Paže (rozhodnutí majitele 10. 12.): dorůst do pevnosti a do řetězce dlaně 3 mm,
+tuhost dílu jen vykazovat – `ram_rust.py --mez-posun/--mez-natoceni` dává meze dílu odvozené z řetězce, `--od-stl` začne z platného STL.
+Růst nedává nový materiál do 1,6 mm od bodů zatížení (úchyt dalšího článku; `--do-uchytu` = dřívější chování). Tuhost úchytu v MKP
+(posun, natočení, D) je od 10. 12. tuhý pohyb vážený objemem uzlů (`mkp.vyhodnot`) – se stejnými vahami ji určovaly husté shluky malých prvků.
+Trup v etapě 7: `trup_overeni.py` (hotová skříň z STL, opravená MKP, zatížení z obálky etapy 7 přes `trup_skrin_mkp.zat_etapa7()` → `trup-skrin.json`
+'overeni', dřívější v 'overeni_etapa6'; stavy nesou poddajnost D). `retezec.py pruhyb` z ní přičte podíl trupu: noha jen ve švihu (vůči vetknuté
+stojné kyčli), paže vůči oběma kyčlím. `obalka.py --slouc <předchozí json>` bere větší hodnotu z obou běhů (špičky dopadů v chůzi se liší o desítky %).
+Výpočet trupu potřebuje přes 4,5 GB paměti – nespouštět souběžně s jiným velkým výpočtem (kontrola mezer, MKP rámu), jinak ho zabije OOM;
+`trup_overeni.py --pokracuj` převezme hotové stavy z mezivýsledků v /tmp/trup.
+Zvednutí rukama bez nástavců (etapa 7, část 4): `zved_rukama.py pohyb|simulace|obalka|mezery` – pohyby `zdroj/pevnost/pohyby/zvedani-rukama-<40|80>[-tezke].json.gz`
+z klíčových poloh etapy 2 (kyčle vedou ohyb, aby těžiště prázdného robota zůstalo nad chodidly; s předmětem nad 250 g lineárně, jinak se přetíží kyčel),
+MuJoCo s konečnými hmotnostmi (`zved-rukama.json`; projde = bez pádu, náklon pod 5°, serva na mezi nejvýš 2 % času), úspěšné běhy do obálky
+(`obalka`), přesná kontrola mezer obou drah (`mezery` = `mezery_nove.py --pohyb <název>`, i výška dílů nad podlahou). Do simulátoru ho dá R17.
+Tiskový katalog nových rámů (část 5): `tisk_ramu.py` → projekty 3MF vedle STL ve `web/app/tisk/pevnost/` (OrcaSlicer / Anycubic Slicer Next, Kobra S1 Max,
+nastavení z `web/app/tisk/emil/miska.3mf` + 5 obvodů, 40 % gyroid, podpěry stromové) a `tisk-ramu.json` (orientace, podpěry, pořadí montáže).
+Směr vrstev = `smer_tisku` z MKP (díl ve sliceru neotáčet); `index.php?data=tisk-pevnost` vydává STL i 3MF podle `platne.txt`. Plátkování tu není (chybí slicer).
 
 ## Nová revize z úpravy kloubů
 

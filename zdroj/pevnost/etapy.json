@@ -1,5 +1,5 @@
 {
- "etapa_hotova": 6,
+ "etapa_hotova": 7,
  "etapy": [
   {
    "n": 0,
@@ -52,13 +52,13 @@
   {
    "n": 7,
    "nazev": "Celý robot",
-   "obsah": "hmotnosti a dynamika úkolů s novými rámy; oprava chyby výpočtu MKP z etap 0–6 (jednotková síla v ose kloubu, čistý moment) a zatížení těžšího robota – přepočet všech rámů: otočná kyčel, vidlice, bérec, kotník a chodidlo dorostly a jsou přesně oříznuté (STL „etapa7“), stehno a hlava vyhověly, paže a krk nevyhovují tuhosti dílu; robot 3,75 kg (+23,7 %, rozpočet 20 % překročen); přelez doladěný posunem pánve (rozhodnutí majitele 10. 12.) – všech 7 variant v 36–45 s, zvoleno 40 s; nohy: mez řetězce 10 mm (rozhodnutí majitele 10. 12.) splněna bez podílu trupu (ten zatím jen horním odhadem), předkorekce průhybu ověřená v MuJoCo s poddajnými rámy; dál paže a krk (tuhost dílu, řetězec k dlani), konečné ověření nohou a trupu s konečnou hmotností, nové rámy do modelu simulátoru, oficiální kontrola mezer, pohyb Zvednutí bez nástavců, tiskový katalog a pořadí montáže",
-   "stav": "probíhá"
+   "obsah": "hmotnosti a dynamika úkolů s novými rámy; oprava chyby výpočtu MKP z etap 0–6 (jednotková síla v ose kloubu, čistý moment) a zatížení těžšího robota – nohy dorostly do pevnosti (otočná kyčel, vidlice, bérec, kotník, chodidlo; STL „etapa7“), paže do pevnosti a řetězce dlaně 3 mm a krk do tuhosti (rozhodnutí majitele 10. 12.); výpočet zpřesněn (STL bez trhlin přes manifold3d, tuhost úchytu vážená objemem) a všechny rámy i trup ověřeny na konečnou obálku; robot 3,80 kg (+25 %, strop hmotnosti nahradila simulace úkolů se stávajícími servy – rozhodnutí majitele 10. 12.); přelez doladěný posunem pánve (rozhodnutí majitele 10. 12.) – s konečnou hmotností dokončí všech 7 variant ve 40 a 45 s, zvoleno 40 s; řetězce v provozu i s poddajností trupu: chodidlo 9,7 mm (mez 10 mm), dlaň 2,7 mm (mez 3 mm) – úchyty ramen na trupu ve stoji na obou nohou tuhost dílu nesplňují (0,79°), rozhoduje řetězec; zvednutí ze země rukama bez nástavců (MuJoCo, konečná hmotnost): oběma rukama 0,75 kg za madla 40 mm a 1 kg za madla 80 mm, jednou rukou 0,5 kg; tiskový katalog nových rámů (projekty 3MF pro Kobra S1 Max, směr vrstev z MKP; rámy potřebují podpěry – kritérium tisku bez podpěr nesplněno) a pořadí montáže",
+   "stav": "nasazeno"
   },
   {
    "n": 8,
    "nazev": "Vydání R17",
-   "obsah": "revize R17, dokumentace, zkušební vzorky a zatěžovací zkouška skutečného tisku",
+   "obsah": "revize R17: nové rámy, hmotnosti, doladěný přelez 40 s a zvednutí rukama do simulátoru, oficiální kontrola mezer a dynamiky, tiskový katalog R17; dokumentace, zkušební vzorky a zatěžovací zkouška skutečného tisku",
    "stav": "čeká"
   }
  ]

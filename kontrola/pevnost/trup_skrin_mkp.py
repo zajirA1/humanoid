@@ -26,6 +26,23 @@ ZAT = {   # nejhorší ze všech úkolů (zdroj/pevnost/ukoly), F N, Mb N·m, Mx
     'krk': dict(F=2.88, Mb=0.196, Mx=0.007, stall=3 * 0.104, Mb_mezni=3 * 0.104),
     'baterie': dict(F=0.45 * 9.81 * 2, Mb=0.0, Mx=0.0, stall=0.0),                              # baterie a řízení ~0,45 kg, dynamika 2 g
 }
+ZAT_ZDROJ = 'etapa 4 (úkoly R16)'
+def zat_etapa7():
+    """Zatížení trupu z obálky těžšího robota (obalka-etapa7.json) a hmotnosti švihové nohy z hmotnosti.json; každá složka nejméně jako v etapě 4.
+    Rameno = síla a ohyb v kloubu předozadního ramene (servo sedí v trupu), krk = kloub otáčení krku."""
+    global ZAT_ZDROJ
+    uk = ROOT / 'zdroj/pevnost/ukoly'; fo, fh = uk / 'obalka-etapa7.json', uk / 'hmotnosti.json'
+    if not (fo.exists() and fh.exists()): return
+    ob = json.loads(fo.read_text())['obalka']; LN = json.loads(fh.read_text())['LINKS_nove']
+    def mx(j, q): return max(ob[j + s_][q] for s_ in (' · L', ' · P') if j + s_ in ob)
+    for k_, j in (('rameno', 'Rameno · předozadní pohyb'), ('krk', 'Otáčení krku')):
+        src = {q: (mx(j, q) if j + ' · L' in ob else ob[j][q]) for q in ('F', 'Mb', 'Mx')}
+        for q, v in src.items(): ZAT[k_][q] = max(ZAT[k_][q], float(v))
+    m_noha = sum(LN[i][0] for i in range(2, 8)); kv = ZAT['kycel_svih']
+    kv['F'] = max(kv['F'], m_noha * 9.81 * 1.5); kv['Mb'] = max(kv['Mb'], m_noha * 9.81 * 0.12 * 1.5)
+    ZAT_ZDROJ = f'etapa 7 (obalka-etapa7.json, švihová noha {m_noha:.2f} kg; složky nejméně jako v etapě 4)'
+zat_etapa7()
+
 PAD_N = 563.0; PODIL_NOHY = 1.52 / 3.03   # špička dopadu přes chránič 15 mm (pád na bok) a podíl hmotnosti nohou
 FAK = dict(provoz=(1.5, 1.5), mezni=(1.5, 1.5)); FAK_PAD = dict(provoz=(0.0, 0.0), mezni=(1.0, 0.0))
 

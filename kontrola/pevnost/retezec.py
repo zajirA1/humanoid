@@ -8,8 +8,9 @@ python3 -I kontrola/pevnost/retezec.py pruhyb                 průhyb chodidel a
 Průhyb: každý rám je v MKP vetknutý u vlastního kloubu a zatížený v úchytu dalšího serva (chodidlo reakcí podlahy, předloktí
 silou na dlani, bérec i silou na návleku). Poddajnost D (6 jednotkových stavů → posun a natočení úchytu jako tuhého tělesa)
 se v každém okamžiku úkolu násobí silou v kloubu z MuJoCo (cfrc_int dalšího článku, cfrc_ext chodidla, dlaně a holeně)
-převedenou do souřadnic rámu; příspěvky rámů se sečtou s rameny k chodidlu a dlani (malé deformace). Trup se do řetězce
-nepočítá (úchyt na trupu = pevný bod); jeho podíl ve stoji na jedné noze je doplněn horním odhadem z obálky (trup-skrin.json).
+převedenou do souřadnic rámu; příspěvky rámů se sečtou s rameny k chodidlu a dlani (malé deformace). Trup: když trup-skrin.json
+obsahuje poddajnost D (ověření jemnou sítí od 10. 12. 2026), přičte se podíl skříně – u nohy jen ve švihu (kyčel méně zatížené nohy
+vůči vetknuté stojné kyčli, stav B), u paže úchyt ramene vůči oběma kyčlím (stav A); vedle toho zůstává horní odhad z obálky.
 Pravá strana: rámy jsou zrcadlem levých → D se zrcadlí (síla a posun jako vektory, moment a natočení jako pseudovektory).
 """
 import sys, json, argparse
@@ -18,6 +19,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontrola')); sys.path.insert(0, str(ROOT / 'kontrola/pevnost'))
 UK = ROOT / 'zdroj/pevnost/ukoly'; ZZ = Path('/tmp/retezec')
 UKOLY = ('prelez', 'chuze', 'otoceni', 'zvedani', 'sed')
+# zvednutí rukama bez nástavců s nejtěžším předmětem, který projde (záznamy dělá zved_rukama.py simulace --zaznam, úsek s předmětem)
+ZVED_RUKAMA = ('zvedani-rukama-40-tezke-750', 'zvedani-rukama-80-tezke-1000')
 NAZVY_UKOLU = {'prelez': 'přelez schodu 210 mm', 'chuze': 'chůze', 'otoceni': 'otočení', 'zvedani': 'zvedání (původní pohyb)', 'sed': 'sed'}
 RETEZY = {'noha L': (2, 3, 4, 5, 6, 7), 'noha P': (12, 13, 14, 15, 16, 17), 'ruka L': (8, 9, 10), 'ruka P': (18, 19, 20)}
 T6 = np.diag([-1.0, 1, 1, 1, -1, -1])   # zrcadlení v x: síla a posun (−x), moment a natočení jako pseudovektory
@@ -80,10 +83,36 @@ def poddajnost_clanku(Pd, L):
         D = Tr @ D @ T6; c = c * [-1, 1, 1]; radky = [[nm, k, (np.array(st) * [-1, 1, 1]).tolist()] for nm, k, st in radky]
     return D, c, radky
 
-def pruhyb_ukolu(z, Pd, konce, t_od=1.0):
-    """Průhyb konců řetězců (mm, svět) v každém vzorku záznamu. konce = {řetěz: (článek, bod v souřadnicích článku, mm)}."""
+def prispevek(D, cg, radky, R, p, w, sgn, C, kon):
+    """Posun konce řetězce (mm, svět) od poddajnosti jednoho dílu: D v souřadnicích dílu (R, p), síla w (MuJoCo [moment, síla] k bodu C) se znaménkem sgn."""
+    f = sgn * w[:, 3:]; tau_c = sgn * w[:, :3]; coef = []
+    for nm, k, st in radky:
+        sw = np.einsum('nij,j->ni', R, np.array(st)) + p
+        Ms = tau_c + np.cross(C * 1000 - sw, f) / 1000.0
+        FL = np.einsum('nji,nj->ni', R, f); ML = np.einsum('nji,nj->ni', R, Ms); coef.append((FL if k < 3 else ML)[:, k % 3])
+    d = np.stack(coef, 1) @ D; tw = np.einsum('nij,nj->ni', R, d[:, :3]); th = np.einsum('nij,nj->ni', R, d[:, 3:])
+    return tw + np.cross(th, kon - (np.einsum('nij,j->ni', R, cg) + p))
+
+def poddajnost_trupu():
+    """Poddajnost skříně trupu pro řetězce (trup-skrin.json, ověření jemnou sítí): kyčel P vůči vetknuté kyčli L (stav B) a úchyty ramen vůči oběma
+    kyčlím (stav A). Levá kyčel zrcadlením pravé. Vrací {řetěz: (D, těžiště, řádky)} v souřadnicích trupu, nebo {} když D chybí."""
+    T = json.loads((UK / 'trup-skrin.json').read_text()).get('overeni') or {}; st = (T.get('hodnoty') or {}).get('stavy') or {}
+    def g(stav, sk): return (st.get(stav) or {}).get('tuhost', {}).get(sk)
+    out = {}
+    for ret, stav, sk, zrc in (('noha P', 'B', 'kyčel P', False), ('noha L', 'B', 'kyčel P', True), ('ruka L', 'A', 'rameno L', False), ('ruka P', 'A', 'rameno P', False)):
+        t = g(stav, sk)
+        if not t or 'D' not in t: continue
+        D = np.array(t['D']); c = np.array(t['teziste']); radky = [list(x) for x in t['radky']]
+        if zrc:
+            Tr = np.diag([T6[k, k] for _, k, _ in radky]); D = Tr @ D @ T6; c = c * [-1, 1, 1]; radky = [[nm, k, (np.array(st_) * [-1, 1, 1]).tolist()] for nm, k, st_ in radky]
+        out[ret] = (D, c, radky)
+    return out
+
+def pruhyb_ukolu(z, Pd, konce, t_od=1.0, trup=None):
+    """Průhyb konců řetězců (mm, svět) v každém vzorku záznamu. konce = {řetěz: (článek, bod v souřadnicích článku, mm)}.
+    trup = poddajnost_trupu(): podíl skříně – u nohy jen ve švihu (méně zatížená kyčel; stojná kyčel vetknutá), u paže vůči oběma kyčlím."""
     t = z['t']; ok = np.where(t > t_od)[0]; F_int = z['int']; F_ext = z['ext']; C = z['c']; POS = z['pos'] * 1000; MAT = z['mat'].reshape(len(t), 23, 3, 3)
-    vys = {}
+    vys = {}; svih = {'noha L': np.linalg.norm(F_int[:, 2, 3:], axis=1) < np.linalg.norm(F_int[:, 12, 3:], axis=1)}; svih['noha P'] = ~svih['noha L']
     for nazev, retez in RETEZY.items():
         Lk, bod = konce[nazev]; Rk = MAT[:, Lk]; pk = POS[:, Lk]; kon = np.einsum('nij,j->ni', Rk, bod) + pk   # konec ve světě (mm)
         celkem = np.zeros((len(t), 3)); prisp = {}
@@ -105,12 +134,20 @@ def pruhyb_ukolu(z, Pd, konce, t_od=1.0):
             cw = np.einsum('nij,j->ni', R, cg) + p
             dl = tw + np.cross(th, kon - cw); celkem += dl; prisp[L] = dl
         mag = np.linalg.norm(celkem, axis=1); i_max = ok[np.argmax(mag[ok])]
+        s_trupem = None
+        if trup and nazev in trup:   # skříň trupu: síla končetiny na trup = −(trup → první článek)
+            D_, cg_, rad_ = trup[nazev]
+            dt = prispevek(D_, cg_, rad_, MAT[:, 22], POS[:, 22], F_int[:, retez[0]], -1.0, C, kon)
+            if nazev in svih: dt = dt * svih[nazev][:, None]
+            m2 = np.linalg.norm(celkem + dt, axis=1); j2 = ok[np.argmax(m2[ok])]
+            s_trupem = dict(max_mm=float(m2[j2]), cas_s=float(t[j2]), trup_mm=float(np.linalg.norm(dt[j2])), trup_max_mm=float(np.linalg.norm(dt[ok], axis=1).max()))
         import kriteria as K
         mez_sim = (K.MEZE['retezec_nohy_mm'] if nazev.startswith('noha') else K.MEZE['retezec_mm']) / K.FAKTOR_PROVOZ   # mez řetězce v provozu převedená na simulaci
         vys[nazev] = dict(max_mm=float(mag[i_max]), p95_mm=float(np.percentile(mag[ok], 95)), p50_mm=float(np.median(mag[ok])), cas_s=float(t[i_max]),
                           podil_nad_mezi=float((mag[ok] > mez_sim).mean()),
                           prispevky_mm={str(L): float(np.linalg.norm(v[i_max])) for L, v in prisp.items()},
                           prispevky_max_mm={str(L): float(np.linalg.norm(v[ok], axis=1).max()) for L, v in prisp.items()})
+        if s_trupem: vys[nazev]['s_trupem'] = s_trupem
     return vys
 
 def cmd_pruhyb():
@@ -120,10 +157,11 @@ def cmd_pruhyb():
     out = dict(popis='Průhyb chodidla a dlaně vůči úchytu končetiny na trupu (mm) z poddajnosti nových rámů a sil v kloubech v úkolech '
                      '(MuJoCo s hmotnostmi nových rámů); provoz = 1,5× simulace; trup jako pevný bod, jeho podíl zvlášť (horní odhad).',
                faktor_provoz=K.FAKTOR_PROVOZ, mez_mm=K.MEZE['retezec_mm'], mez_nohy_mm=K.MEZE['retezec_nohy_mm'], ukoly={})
-    for u in UKOLY:
+    TR = poddajnost_trupu(); out['trup_spocten'] = sorted(TR)
+    for u in UKOLY + ZVED_RUKAMA:
         f = ZZ / f'zz-{u}.npz'
         if not f.exists(): continue
-        out['ukoly'][u] = pruhyb_ukolu(np.load(f), Pd, konce)
+        out['ukoly'][u] = pruhyb_ukolu(np.load(f), Pd, konce, trup=TR)
         print(u, {k: f'{v["max_mm"]:.2f} mm (p95 {v["p95_mm"]:.2f}, nad mezí {100 * v["podil_nad_mezi"]:.0f} % času)' for k, v in out['ukoly'][u].items()}, flush=True)
     # trup ve stoji na jedné noze (stav B, obálka 1,5× simulace): úchyt švihové kyčle a ramen vůči stojné kyčli
     T = json.loads((UK / 'trup-skrin.json').read_text()); B = T['overeni']['hodnoty']['stavy']['B']['tuhost']; Pm = np.array(M['P'])
@@ -135,8 +173,12 @@ def cmd_pruhyb():
         mx = max((v[r]['max_mm'], u) for u, v in out['ukoly'].items())
         souhrn[r] = dict(sim_mm=mx[0], ukol=mx[1], provoz_mm=K.FAKTOR_PROVOZ * mx[0], s_trupem_horni_mm=K.FAKTOR_PROVOZ * mx[0] + out['trup_horni_odhad_mm'].get(r, 0.0),
                          mez_mm=K.MEZE['retezec_nohy_mm'] if r.startswith('noha') else K.MEZE['retezec_mm'])
+        st_ = [(v[r]['s_trupem']['max_mm'], u, v[r]['s_trupem']['trup_max_mm']) for u, v in out['ukoly'].items() if 's_trupem' in v[r]]
+        if st_:
+            m_ = max(st_); souhrn[r].update(s_trupem_sim_mm=m_[0], s_trupem_ukol=m_[1], s_trupem_provoz_mm=K.FAKTOR_PROVOZ * m_[0], trup_max_sim_mm=max(x[2] for x in st_))
     out['souhrn'] = souhrn; (UK / 'retezec.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    for r, v in souhrn.items(): print(f'{r}: {v["sim_mm"]:.2f} mm v úkolu {v["ukol"]}, provoz {v["provoz_mm"]:.2f} mm, s trupem nejvýš {v["s_trupem_horni_mm"]:.2f} mm')
+    for r, v in souhrn.items(): print(f'{r}: {v["sim_mm"]:.2f} mm v úkolu {v["ukol"]}, provoz {v["provoz_mm"]:.2f} mm, s trupem nejvýš {v["s_trupem_horni_mm"]:.2f} mm (horní odhad)'
+                                      + (f', s poddajností trupu {v["s_trupem_provoz_mm"]:.2f} mm ({v["s_trupem_ukol"]})' if 's_trupem_provoz_mm' in v else ''))
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('prikaz', choices=['poddajnost', 'dynamika', 'pruhyb']); a.add_argument('co', nargs='*'); x = a.parse_args()

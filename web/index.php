@@ -90,16 +90,16 @@ if (($_GET['data'] ?? '') === 'tisk-emil') {
 }
 
 if (($_GET['data'] ?? '') === 'tisk-pevnost') {
-    // zesílené nosné rámy z pevnostních etap (STL), jen po přihlášení
+    // zesílené nosné rámy z pevnostních etap (STL a projekty 3MF pro slicer), jen po přihlášení
     if (empty($_SESSION['ok'])) { http_response_code(403); exit; }
     $nazev = $_GET['file'] ?? '';
-    if (!is_string($nazev) || !preg_match('/^ram-[0-9]{2}(-[lp])?(-[a-z]+)?-etapa[0-9]+\.stl$/', $nazev)) { http_response_code(404); exit; }
+    if (!is_string($nazev) || !preg_match('/^ram-[0-9]{2}(-[lp])?(-[a-z]+)?-etapa[0-9]+\.(stl|3mf)$/', $nazev)) { http_response_code(404); exit; }
     $cesta = __DIR__ . '/app/tisk/pevnost/' . $nazev;
     if (!is_file($cesta)) { http_response_code(404); exit; }
     // jen platné rámy: nasazení nemaže, starší (opravené) STL na serveru zůstávají – seznam platných vzniká při sestavení stránky
     $platne = __DIR__ . '/app/tisk/pevnost/platne.txt';
     if (is_file($platne) && !in_array($nazev, file($platne, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), true)) { http_response_code(404); exit; }
-    header('Content-Type: model/stl');
+    header('Content-Type: ' . (str_ends_with($nazev, '.3mf') ? 'model/3mf' : 'model/stl'));
     header('Content-Disposition: attachment; filename="' . $nazev . '"');
     header('Content-Length: ' . filesize($cesta));
     header('Cache-Control: private, no-cache');

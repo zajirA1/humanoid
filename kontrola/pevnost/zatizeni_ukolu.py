@@ -17,7 +17,8 @@ def nacti(pohyb):
         T.DATA = {210: data}
         tempo = json.loads((ROOT / 'zdroj/revize/R16/tempo-schodu.json').read_text())
         return data, data['frames'], T.casova_osa(tempo['vybrany']['delka_s'], 'běžný'), data['dopredny_moment'], P.STEP
-    with gzip.open(ROOT / f'zdroj/pevnost/pohyby/{pohyb}.json.gz', 'rt') as f: d = json.load(f)
+    soubor = Path(pohyb) if str(pohyb).endswith('.json.gz') else ROOT / f'zdroj/pevnost/pohyby/{pohyb}.json.gz'   # název pohybu nebo cesta k souboru
+    with gzip.open(soubor, 'rt') as f: d = json.load(f)
     frames = [dict(q=q, rt=rt) for q, rt in zip(d['q'], d['rt'])]
     casy = np.arange(len(frames)) / d['hz']
     return data, frames, casy, dopredny(data, frames), 0.01
@@ -50,10 +51,11 @@ def dopredny(data, frames, tol=3.0):
     ff = np.array([x['ff'] or [0] * 22 for x in o['frames']]); ff[:, [11, 21]] = 0
     return gaussian_filter1d(ff, 1.5, axis=0, mode='nearest')
 
-def simuluj(pohyb, brem_g=0.0, ruce=(10, 20), krok_zaznamu=5, links_nove=None, zaznam=None, prizpusobit=True):
+def simuluj(pohyb, brem_g=0.0, ruce=(10, 20), krok_zaznamu=5, links_nove=None, zaznam=None, prizpusobit=True, bod_bremene=None):
     """links_nove: hmotnosti a těžiště článků místo modelu (etapa 7, hmotnosti.json LINKS_nove). S prizpusobit=True se s nimi spočítá
     i dopředný moment ze statiky a přelez se přizpůsobí jako u nové revize (prizpusob.js – rovnováha, momenty); jinak zůstanou z R16.
-    zaznam: cesta .npz – uloží časové řady sil cfrc_int/cfrc_ext, poloh článků a kotev kloubů pro výpočet průhybu řetězců."""
+    zaznam: cesta .npz – uloží časové řady sil cfrc_int/cfrc_ext, poloh článků a kotev kloubů pro výpočet průhybu řetězců.
+    bod_bremene: {článek: bod v souřadnicích článku} – kde visí břemeno (výchozí osa chapadla; zvednutí rukama: čelisti ruka.CELIST)."""
     global MODEL
     import tempfile
     puvodni = (MODEL, T.MODEL); td = None
@@ -69,7 +71,7 @@ def simuluj(pohyb, brem_g=0.0, ruce=(10, 20), krok_zaznamu=5, links_nove=None, z
     if brem_g:   # břemeno rozdělené do obou rukou, těžiště u dlaně (konec článku předloktí)
         for j in ruce:
             m0, c = links[j][0], np.array(links[j][1:4]); mb = brem_g / 1000 / len(ruce)
-            dl = np.array(data['P'][j + 1]) if j + 1 < 22 else c   # osa chapadla ~ dlaň
+            dl = np.array(bod_bremene[j], float) if bod_bremene else (np.array(data['P'][j + 1]) if j + 1 < 22 else c)   # osa chapadla ~ dlaň
             links[j] = [m0 + mb, *((m0 * c + mb * dl) / (m0 + mb))]
     geo, _ = P.nacti_geometrii(data['edits'], pouze_vrcholy=True)
     rec = dict(t=[], F=[], M=[], ax=[], tau=[]); st = {}; real = mujoco.mj_step; cnt = [0]

@@ -1,5 +1,5 @@
 {
- "popis": "Přesná kontrola sítí (FCL, u vlastních dílů i objem průniku na mřížce 0,25 mm) se všemi hotovými novými rámy po etapě 7 část 2 (nohy „etapa7“); kontrola/pevnost/mezery_nove.py",
+ "popis": "Přesná kontrola sítí (FCL, u vlastních dílů i objem průniku na mřížce 0,25 mm) se všemi hotovými novými rámy po etapě 7 část 3 (paže a krk „etapa7“); kontrola/pevnost/mezery_nove.py",
  "prelez": {
   "poloh": 1141,
   "nove_ramy": [
@@ -211,7 +211,7 @@
    }
   ],
   "jen_clanky": [],
-  "pozn": "všechny dvojice nesousedních článků a krytů, konečné rámy etapy 7 část 2"
+  "pozn": "všechny dvojice; dvojice s krkem, ramenem a bočním ramenem (0, 8, 9, 18, 19) znovu po dorůstání v části 3 (všechny pohyby)"
  },
  "vse": {
   "poloh": 13976,
@@ -475,6 +475,32 @@
     ]
    },
    {
+    "mm": 11.53687826074729,
+    "poloha": 13356,
+    "pohyb": "zved-rukama-40-30",
+    "a": [
+     9,
+     "body"
+    ],
+    "b": [
+     11,
+     "body"
+    ]
+   },
+   {
+    "mm": 11.53687826074729,
+    "poloha": 13356,
+    "pohyb": "zved-rukama-40-30",
+    "a": [
+     19,
+     "body"
+    ],
+    "b": [
+     21,
+     "body"
+    ]
+   },
+   {
     "mm": 11.573405756281375,
     "poloha": 374,
     "pohyb": "prelez",
@@ -515,69 +541,9 @@
    }
   ],
   "jen_clanky": [],
-  "pozn": "všechny dvojice nesousedních článků a krytů, konečné rámy etapy 7 část 2"
+  "pozn": "všechny dvojice; dvojice s krkem, ramenem a bočním ramenem (0, 8, 9, 18, 19) znovu po dorůstání v části 3 (všechny pohyby)"
  },
  "sousedni": [
-  {
-   "dite": 0,
-   "rodic": 22,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 3.0,
-   "nove_mm": 2.419934547910646,
-   "uhel": 18.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 0,
-   "rodic": 22,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 1.1000000000000227,
-   "nove_mm": 1.4489053738512514,
-   "uhel": 17.5,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 0,
-   "rodic": 22,
-   "druh": "rám × rám",
-   "r16_mm": 1.5813918449051332,
-   "nove_mm": 1.5813918751063565,
-   "uhel": -18.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 1,
-   "rodic": 0,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 3.0,
-   "nove_mm": 2.4172992066138774,
-   "uhel": 6.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 1,
-   "rodic": 0,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 2.641584945702796,
-   "nove_mm": 2.641574319215482,
-   "uhel": 2.5,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 1,
-   "rodic": 0,
-   "druh": "rám × rám",
-   "r16_mm": 3.252237584763586,
-   "nove_mm": 2.6061706066027495,
-   "uhel": -13.0,
-   "novy_ram": true,
-   "ok": true
-  },
   {
    "dite": 2,
    "rodic": 22,
@@ -755,96 +721,6 @@
    "r16_mm": 2.0575954235987215,
    "nove_mm": 1.9709835742703001,
    "uhel": -20.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 8,
-   "rodic": 22,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 0.292071450488986,
-   "nove_mm": 0.29207494471613427,
-   "uhel": -56.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 8,
-   "rodic": 22,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 3.092640305101782,
-   "nove_mm": 3.0926420706507716,
-   "uhel": 12.75,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 8,
-   "rodic": 22,
-   "druh": "rám × rám",
-   "r16_mm": 2.0410344820455184,
-   "nove_mm": 2.0410234310149087,
-   "uhel": -56.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 9,
-   "rodic": 8,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 0.2920714504889596,
-   "nove_mm": 0.29207070814043135,
-   "uhel": 34.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 9,
-   "rodic": 8,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 3.092584776683219,
-   "nove_mm": 3.092579026525755,
-   "uhel": 46.5,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 9,
-   "rodic": 8,
-   "druh": "rám × rám",
-   "r16_mm": 3.3424433092036647,
-   "nove_mm": 2.1638735980234514,
-   "uhel": -12.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 10,
-   "rodic": 9,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "uhel": -135.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 10,
-   "rodic": 9,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 3.092584776683298,
-   "nove_mm": 2.739236907543721,
-   "uhel": -32.5,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 10,
-   "rodic": 9,
-   "druh": "rám × rám",
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "uhel": -135.0,
    "novy_ram": true,
    "ok": true
   },
@@ -1059,6 +935,186 @@
    "ok": true
   },
   {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 2.456548280215067,
+   "nove_mm": 2.456548280215067,
+   "uhel": -30.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.641579600912086,
+   "nove_mm": 2.6415822575343317,
+   "uhel": -12.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 21,
+   "rodic": 20,
+   "druh": "rám × rám",
+   "r16_mm": 4.205938657281475,
+   "nove_mm": 2.3978316679641694,
+   "uhel": -7.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 3.0,
+   "nove_mm": 2.253920462352821,
+   "uhel": -18.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 1.1000000000000227,
+   "nove_mm": 1.4489053738512514,
+   "uhel": 17.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 0,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 1.5813918449051332,
+   "nove_mm": 1.5813918751063565,
+   "uhel": -18.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 3.0,
+   "nove_mm": 2.4172992066138774,
+   "uhel": 6.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 2.641584945702796,
+   "nove_mm": 2.641574319215482,
+   "uhel": 2.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 1,
+   "rodic": 0,
+   "druh": "rám × rám",
+   "r16_mm": 3.252237584763586,
+   "nove_mm": 2.5282093859641486,
+   "uhel": -2.25,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.292071450488986,
+   "nove_mm": 0.29207494471613427,
+   "uhel": -56.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092640305101782,
+   "nove_mm": 3.0926420706507716,
+   "uhel": 12.75,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 8,
+   "rodic": 22,
+   "druh": "rám × rám",
+   "r16_mm": 2.0410344820455184,
+   "nove_mm": 2.0410234310149087,
+   "uhel": -56.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.2920714504889596,
+   "nove_mm": 0.29207070814043135,
+   "uhel": 34.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092584776683219,
+   "nove_mm": 3.092579026525755,
+   "uhel": 46.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 9,
+   "rodic": 8,
+   "druh": "rám × rám",
+   "r16_mm": 3.3424433092036647,
+   "nove_mm": 2.1672858716954875,
+   "uhel": -12.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám dítěte × díly rodiče",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": -135.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám rodiče × díly dítěte",
+   "r16_mm": 3.092584776683298,
+   "nove_mm": 3.092577200864233,
+   "uhel": -133.5,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
+   "dite": 10,
+   "rodic": 9,
+   "druh": "rám × rám",
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "uhel": -135.0,
+   "novy_ram": true,
+   "ok": true
+  },
+  {
    "dite": 18,
    "rodic": 22,
    "druh": "rám dítěte × díly rodiče",
@@ -1113,7 +1169,7 @@
    "rodic": 18,
    "druh": "rám × rám",
    "r16_mm": 3.3424433092036647,
-   "nove_mm": 2.1638735980234514,
+   "nove_mm": 2.1672858716954875,
    "uhel": 12.0,
    "novy_ram": true,
    "ok": true
@@ -1133,8 +1189,8 @@
    "rodic": 19,
    "druh": "rám rodiče × díly dítěte",
    "r16_mm": 3.0925685563854386,
-   "nove_mm": 2.739243732777331,
-   "uhel": 129.0,
+   "nove_mm": 3.092560973426976,
+   "uhel": 103.25,
    "novy_ram": true,
    "ok": true
   },
@@ -1147,247 +1203,9 @@
    "uhel": 119.0,
    "novy_ram": true,
    "ok": true
-  },
-  {
-   "dite": 21,
-   "rodic": 20,
-   "druh": "rám dítěte × díly rodiče",
-   "r16_mm": 2.456548280215067,
-   "nove_mm": 2.456548280215067,
-   "uhel": -30.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 21,
-   "rodic": 20,
-   "druh": "rám rodiče × díly dítěte",
-   "r16_mm": 2.641579600912086,
-   "nove_mm": 2.6415822575343317,
-   "uhel": -12.0,
-   "novy_ram": true,
-   "ok": true
-  },
-  {
-   "dite": 21,
-   "rodic": 20,
-   "druh": "rám × rám",
-   "r16_mm": 4.205938657281475,
-   "nove_mm": 2.3978316679641694,
-   "uhel": -7.5,
-   "novy_ram": true,
-   "ok": true
   }
  ],
  "vlastni": [
-  {
-   "clanek": 0,
-   "dil": "XL3",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL9",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 1.053753986358551,
-   "nove_mm": 1.053754020806558,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL_screw_0",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL_screw_1",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL_screw_2",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL_screw_3",
-   "druh": "cad",
-   "vlastnik": 0,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL0",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.14999999999997726,
-   "nove_mm": 0.1500244140625,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "r8_XL_case_screw",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.0,
-   "nove_mm": 1.9073486257070726e-07,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL1",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL2",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 34.5625,
-   "prunik_novy_mm3": 34.5625,
-   "kde": [
-    -11.5,
-    17.9,
-    543.0
-   ],
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL4",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 1.646966909200038,
-   "nove_mm": 1.6469612924617927,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL5",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.4009999999999536,
-   "nove_mm": 0.4009877929687491,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL6",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 6.808999999999969,
-   "nove_mm": 3.6260808549568733,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL7",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.45200000000000173,
-   "nove_mm": 0.4520003814697269,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL8",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.14100000000000001,
-   "nove_mm": 0.1409996185302731,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL13",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 0.25,
-   "nove_mm": 0.25002441406252274,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 0,
-   "dil": "XL14",
-   "druh": "cad",
-   "vlastnik": 1,
-   "r16_mm": 3.0413812651491097,
-   "nove_mm": 2.825572509322286,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
   {
    "clanek": 1,
    "dil": "XL3",
@@ -2261,226 +2079,6 @@
    "ok": true
   },
   {
-   "clanek": 8,
-   "dil": "ST5",
-   "druh": "cad",
-   "vlastnik": 8,
-   "r16_mm": 1.6919092436883774,
-   "nove_mm": 1.6919150448444333,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "r8_horn_driver",
-   "druh": "cad",
-   "vlastnik": 8,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "r8_horn_idler",
-   "druh": "cad",
-   "vlastnik": 8,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "r8_horn_screws",
-   "druh": "cad",
-   "vlastnik": 8,
-   "r16_mm": 0.0,
-   "nove_mm": 3.0517578011313162e-06,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "ST0",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.2980000000000018,
-   "nove_mm": 0.2980036621093518,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "r8_ST_case_screw",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "ST1",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.125,
-   "nove_mm": 0.12499961853027486,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "ST2",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.22499999999999787,
-   "nove_mm": 0.2250007629394517,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 8,
-   "dil": "ST4",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 2.109999999999985,
-   "nove_mm": 2.1100036621093636,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "ST5",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 1.6919092436883651,
-   "nove_mm": 1.6919096382451506,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "r8_horn_driver",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "r8_horn_idler",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "r8_horn_screws",
-   "druh": "cad",
-   "vlastnik": 9,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "ST0",
-   "druh": "cad",
-   "vlastnik": 10,
-   "r16_mm": 0.29800000000000004,
-   "nove_mm": 0.2979998474121093,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "r8_ST_case_screw",
-   "druh": "cad",
-   "vlastnik": 10,
-   "r16_mm": 0.0,
-   "nove_mm": 0.0,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.65625,
-   "kde": [
-    148.6,
-    12.3,
-    369.1
-   ],
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "ST1",
-   "druh": "cad",
-   "vlastnik": 10,
-   "r16_mm": 0.125,
-   "nove_mm": 0.12499389648436932,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "ST2",
-   "druh": "cad",
-   "vlastnik": 10,
-   "r16_mm": 0.22499999999999432,
-   "nove_mm": 0.22499694824219318,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
-   "clanek": 9,
-   "dil": "ST4",
-   "druh": "cad",
-   "vlastnik": 10,
-   "r16_mm": 2.1099999999999994,
-   "nove_mm": 2.1099998474121087,
-   "prunik_r16_mm3": 0.0,
-   "prunik_novy_mm3": 0.0,
-   "kde": null,
-   "ok": true
-  },
-  {
    "clanek": 10,
    "dil": "ST5",
    "druh": "cad",
@@ -3118,6 +2716,438 @@
     8.8,
     409.5
    ],
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL3",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL9",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 1.053753986358551,
+   "nove_mm": 0.7712253097208558,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL_screw_0",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL_screw_1",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL_screw_2",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL_screw_3",
+   "druh": "cad",
+   "vlastnik": 0,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL0",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.14999999999997726,
+   "nove_mm": 0.1500244140625,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "r8_XL_case_screw",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.0,
+   "nove_mm": 1.9073486257070726e-07,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL1",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL2",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 34.5625,
+   "prunik_novy_mm3": 34.5625,
+   "kde": [
+    -11.5,
+    17.9,
+    543.0
+   ],
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL4",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 1.646966909200038,
+   "nove_mm": 1.6469612924617927,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL5",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.4009999999999536,
+   "nove_mm": 0.4009877929687491,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL6",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 6.808999999999969,
+   "nove_mm": 2.6289088322065846,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL7",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.45200000000000173,
+   "nove_mm": 0.4520003814697269,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL8",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.14100000000000001,
+   "nove_mm": 0.1409996185302731,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL13",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 0.25,
+   "nove_mm": 0.25002441406252274,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 0,
+   "dil": "XL14",
+   "druh": "cad",
+   "vlastnik": 1,
+   "r16_mm": 3.0413812651491097,
+   "nove_mm": 1.479857021771907,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "ST5",
+   "druh": "cad",
+   "vlastnik": 8,
+   "r16_mm": 1.6919092436883774,
+   "nove_mm": 1.6919150448444333,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "r8_horn_driver",
+   "druh": "cad",
+   "vlastnik": 8,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "r8_horn_idler",
+   "druh": "cad",
+   "vlastnik": 8,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "r8_horn_screws",
+   "druh": "cad",
+   "vlastnik": 8,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.046875,
+   "kde": [
+    130.3,
+    2.1,
+    485.6
+   ],
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "ST0",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.2980000000000018,
+   "nove_mm": 0.2980036621093518,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "r8_ST_case_screw",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "ST1",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.125,
+   "nove_mm": 0.12499961853027486,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "ST2",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.22499999999999787,
+   "nove_mm": 0.2250007629394517,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 8,
+   "dil": "ST4",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 2.109999999999985,
+   "nove_mm": 2.1100036621093636,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "ST5",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 1.6919092436883651,
+   "nove_mm": 1.6919096382451506,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "r8_horn_driver",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "r8_horn_idler",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "r8_horn_screws",
+   "druh": "cad",
+   "vlastnik": 9,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "ST0",
+   "druh": "cad",
+   "vlastnik": 10,
+   "r16_mm": 0.29800000000000004,
+   "nove_mm": 0.2979998474121093,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "r8_ST_case_screw",
+   "druh": "cad",
+   "vlastnik": 10,
+   "r16_mm": 0.0,
+   "nove_mm": 0.0,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0625,
+   "kde": [
+    175.8,
+    12.3,
+    369.0
+   ],
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "ST1",
+   "druh": "cad",
+   "vlastnik": 10,
+   "r16_mm": 0.125,
+   "nove_mm": 0.12499389648436932,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "ST2",
+   "druh": "cad",
+   "vlastnik": 10,
+   "r16_mm": 0.22499999999999432,
+   "nove_mm": 0.22499694824219318,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
+   "ok": true
+  },
+  {
+   "clanek": 9,
+   "dil": "ST4",
+   "druh": "cad",
+   "vlastnik": 10,
+   "r16_mm": 2.1099999999999994,
+   "nove_mm": 2.1099998474121087,
+   "prunik_r16_mm3": 0.0,
+   "prunik_novy_mm3": 0.0,
+   "kde": null,
    "ok": true
   }
  ]

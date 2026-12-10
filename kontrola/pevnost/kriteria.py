@@ -22,7 +22,8 @@ MEZE = dict(
     posun_mm=0.5, natoceni_deg=0.5, retezec_mm=3.0,
     retezec_nohy_mm=10.0,     # rozhodnutí majitele 10. 12. 2026: u nohou mez řetězce 10 mm, průhyb se předkoriguje v pohybu (poddajne.py)
     stena_mm=3.0, kolem_sroubu_mm=3.0, zaobleni_mm=2.0,
-    narust_hmotnosti=0.20,    # rozhodnutí majitele 8. 12. 2026 (dříve 10 %)
+    narust_hmotnosti=0.20,    # rozhodnutí majitele 8. 12. 2026 (dříve 10 %) – od 10. 12. už ne strop, jen srovnání:
+    hmotnost_strop=False,     # rozhodnutí majitele 10. 12. 2026: hmotnost rozhodne simulace všech úkolů se stávajícími servy
 )
 
 

@@ -1,0 +1,1475 @@
+{
+ "popis": "Etapa 7 (část 5) – tiskový katalog nových nosných rámů: orientace, podpěry, projekty 3MF a profil pro Anycubic Kobra S1 Max.",
+ "tiskarna": "Anycubic Kobra S1 Max (deska 350 × 350 × 350 mm), tryska 0,4 mm",
+ "material": "PETG (Anycubic PETG @Anycubic Kobra S1 Max 0.4 nozzle)",
+ "deska": "Textured PEI Plate",
+ "profil": {
+  "wall_loops": "5",
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "top_shell_layers": "6",
+  "bottom_shell_layers": "6",
+  "top_shell_thickness": "1.2",
+  "bottom_shell_thickness": "1.2",
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "support_threshold_angle": "45",
+  "support_on_build_plate_only": "0",
+  "brim_type": "auto_brim",
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "zaklad": "0.20mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+  "tiskarna_profil": "Anycubic Kobra S1 Max 0.4 nozzle",
+  "filament_profil": [
+   "Anycubic PETG @Anycubic Kobra S1 Max 0.4 nozzle"
+  ]
+ },
+ "sablona": "web/app/tisk/emil/miska.3mf (ověřený projekt OrcaSlicer pro Kobra S1 Max)",
+ "platkovano": false,
+ "dily": [
+  {
+   "id": "ram-00-etapa7",
+   "nazev": "Rám otáčení krku",
+   "clanek": 0,
+   "strana": null,
+   "etapa": 7,
+   "stl": "ram-00-etapa7.stl",
+   "projekt": "ram-00-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    181.389,
+    -360.476,
+    19.267
+   ],
+   "rozmery_mm": [
+    69.8,
+    53.4,
+    37.4
+   ],
+   "vejde_se": true,
+   "objem_cm3": 33.08,
+   "vodotesny": true,
+   "kontakt_mm2": 3.0,
+   "previsy_mm2": 2120.0,
+   "previsy_podil": 0.1771,
+   "nejvyssi_previs_mm": 33.7,
+   "druha_moznost": {
+    "kontakt_mm2": 2.0,
+    "previsy_mm2": 2160.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 33.3,
+   "sha256": {
+    "ram-00-etapa7.stl": "e4f82023ab71f0fd76dd20822e43907babc87dbb6b1d84458c02dafe5ffa0e6e",
+    "ram-00-etapa7.3mf": "f76c5c64866b116cd9e8f8993c59c5ff96c49a859982bea75de51406cda502ed"
+   }
+  },
+  {
+   "id": "ram-01-etapa6",
+   "nazev": "Rám předklonu hlavy",
+   "clanek": 1,
+   "strana": null,
+   "etapa": 6,
+   "stl": "ram-01-etapa6.stl",
+   "projekt": "ram-01-etapa6.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -396.887,
+    176.365,
+    43.773
+   ],
+   "rozmery_mm": [
+    78.8,
+    58.7,
+    88.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 52.36,
+   "vodotesny": true,
+   "kontakt_mm2": 145.0,
+   "previsy_mm2": 4545.0,
+   "previsy_podil": 0.1357,
+   "nejvyssi_previs_mm": 83.8,
+   "druha_moznost": {
+    "kontakt_mm2": 22.0,
+    "previsy_mm2": 4612.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 64.0,
+   "sha256": {
+    "ram-01-etapa6.stl": "7be07658b4f5fa0c52bf2f837efeb59c6665ef9b89fcd95fcb7ef3bfcbc0c83d",
+    "ram-01-etapa6.3mf": "816e818f4ae2f8f789404cae21fc8dc8c4cc5b4822d37dc780dab012e1d9897c"
+   }
+  },
+  {
+   "id": "ram-02-l-etapa7",
+   "nazev": "Rám otočné kyčle · levý",
+   "clanek": 2,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-02-l-etapa7.stl",
+   "projekt": "ram-02-l-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    526.006,
+    137.715,
+    44.709
+   ],
+   "rozmery_mm": [
+    88.4,
+    59.1,
+    87.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 60.55,
+   "vodotesny": true,
+   "kontakt_mm2": 1.0,
+   "previsy_mm2": 3500.0,
+   "previsy_podil": 0.1501,
+   "nejvyssi_previs_mm": 83.8,
+   "druha_moznost": {
+    "kontakt_mm2": 0.0,
+    "previsy_mm2": 3593.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 61.4,
+   "sha256": {
+    "ram-02-l-etapa7.stl": "95baa98440895f579c9afef379bc9e271dc2f590073e6e9a01d969e01e4d7c36",
+    "ram-02-l-etapa7.3mf": "09432f8685eeca1350d3ea78f53eab881df9d261d393b3ef0d5cf47ddb611269"
+   }
+  },
+  {
+   "id": "ram-03-l-etapa7",
+   "nazev": "Rám boční kyčle s vidlicí · levý",
+   "clanek": 3,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-03-l-etapa7.stl",
+   "projekt": "ram-03-l-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    470.431,
+    190.936,
+    -24.839
+   ],
+   "rozmery_mm": [
+    88.7,
+    69.4,
+    59.9
+   ],
+   "vejde_se": true,
+   "objem_cm3": 77.28,
+   "vodotesny": true,
+   "kontakt_mm2": 0.0,
+   "previsy_mm2": 2677.0,
+   "previsy_podil": 0.1226,
+   "nejvyssi_previs_mm": 51.1,
+   "druha_moznost": {
+    "kontakt_mm2": 3.0,
+    "previsy_mm2": 3197.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 70.6,
+   "sha256": {
+    "ram-03-l-etapa7.stl": "1b9b5cfc440c4c045a22f8773c6745ae522af73dee6d80ff84fdb538fb3f95d2",
+    "ram-03-l-etapa7.3mf": "f45f036675c153682d23ddfd2a8eedccbaa88d22b6e6d4089e0e195eb1c11393"
+   }
+  },
+  {
+   "id": "ram-04-l-etapa6",
+   "nazev": "Stehenní rám · levý",
+   "clanek": 4,
+   "strana": "L",
+   "etapa": 6,
+   "stl": "ram-04-l-etapa6.stl",
+   "projekt": "ram-04-l-etapa6.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -38.785,
+    112.275,
+    24.724
+   ],
+   "rozmery_mm": [
+    162.5,
+    79.7,
+    61.1
+   ],
+   "vejde_se": true,
+   "objem_cm3": 95.14,
+   "vodotesny": true,
+   "kontakt_mm2": 2.0,
+   "previsy_mm2": 4833.0,
+   "previsy_podil": 0.1735,
+   "nejvyssi_previs_mm": 58.7,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 5260.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 85.3,
+   "sha256": {
+    "ram-04-l-etapa6.stl": "39c23baf9aba3c8ebd537f2f57fdbe14911e2fd755ab2becf363a5a9719972fe",
+    "ram-04-l-etapa6.3mf": "7c3b9bd3b014525a097ee2f9f746d4c178743a78c61167fab58f2f7ae38c9d80"
+   }
+  },
+  {
+   "id": "ram-05-l-etapa7",
+   "nazev": "Bércový rám · levý",
+   "clanek": 5,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-05-l-etapa7.stl",
+   "projekt": "ram-05-l-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    284.531,
+    120.256,
+    16.9
+   ],
+   "rozmery_mm": [
+    96.5,
+    61.0,
+    40.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 44.56,
+   "vodotesny": true,
+   "kontakt_mm2": 53.0,
+   "previsy_mm2": 2670.0,
+   "previsy_podil": 0.1639,
+   "nejvyssi_previs_mm": 32.4,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 3008.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 44.2,
+   "sha256": {
+    "ram-05-l-etapa7.stl": "c787f572e21f37ca62c80626cd2bff778c91366c98b60e662d2db84137b580c7",
+    "ram-05-l-etapa7.3mf": "307f51b5cbc93a0891d29613d831909bbc1d237fd992b1574836f15d501d7500"
+   }
+  },
+  {
+   "id": "ram-06-l-etapa7",
+   "nazev": "Rám kotníku · levý",
+   "clanek": 6,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-06-l-etapa7.stl",
+   "projekt": "ram-06-l-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    125.463,
+    172.972,
+    101.06
+   ],
+   "rozmery_mm": [
+    76.5,
+    48.5,
+    75.2
+   ],
+   "vejde_se": true,
+   "objem_cm3": 40.85,
+   "vodotesny": true,
+   "kontakt_mm2": 291.0,
+   "previsy_mm2": 2247.0,
+   "previsy_podil": 0.1545,
+   "nejvyssi_previs_mm": 70.0,
+   "druha_moznost": {
+    "kontakt_mm2": 2.0,
+    "previsy_mm2": 2501.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 39.9,
+   "sha256": {
+    "ram-06-l-etapa7.stl": "e871ffd61ea7140db4aee66ca50ee34a16879c5ae382dbdc51231aae2e5bcbd3",
+    "ram-06-l-etapa7.3mf": "f0d8a44719b4ddb7818de45778aa2630f6b0230d8e130762d2df5e006034533e"
+   }
+  },
+  {
+   "id": "ram-07-l-etapa7",
+   "nazev": "Chodidlo · levý",
+   "clanek": 7,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-07-l-etapa7.stl",
+   "projekt": "ram-07-l-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    117.868,
+    152.946,
+    50.0
+   ],
+   "rozmery_mm": [
+    83.0,
+    44.1,
+    120.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 102.15,
+   "vodotesny": true,
+   "kontakt_mm2": 11.0,
+   "previsy_mm2": 2564.0,
+   "previsy_podil": 0.0748,
+   "nejvyssi_previs_mm": 111.4,
+   "druha_moznost": {
+    "kontakt_mm2": 7.0,
+    "previsy_mm2": 2467.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 99.3,
+   "sha256": {
+    "ram-07-l-etapa7.stl": "b6e7e289fd43ac716b4e8789af57523caf41fcfbbd59ee859338ebc62860ea97",
+    "ram-07-l-etapa7.3mf": "2e52772f712a7f27b4728cfc0262184fd4f7b94f57fad759035e7cad351708a0"
+   }
+  },
+  {
+   "id": "ram-08-l-etapa7",
+   "nazev": "Rám předozadního ramene · levý",
+   "clanek": 8,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-08-l-etapa7.stl",
+   "projekt": "ram-08-l-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    48.049,
+    -279.843,
+    29.282
+   ],
+   "rozmery_mm": [
+    107.4,
+    86.6,
+    70.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 87.44,
+   "vodotesny": true,
+   "kontakt_mm2": 47.0,
+   "previsy_mm2": 2982.0,
+   "previsy_podil": 0.1277,
+   "nejvyssi_previs_mm": 60.7,
+   "druha_moznost": {
+    "kontakt_mm2": 7.0,
+    "previsy_mm2": 3431.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 77.2,
+   "sha256": {
+    "ram-08-l-etapa7.stl": "013ec95c63ff9d7211e1fe1e6383f2b30e1daa9a3ec2fe99debe3ecdc17b1b96",
+    "ram-08-l-etapa7.3mf": "f0f02c6bb81a6eabd9ccad60213ca77d75a22a9cb7815b75b3fef7648495da4d"
+   }
+  },
+  {
+   "id": "ram-09-l-etapa7",
+   "nazev": "Rám bočního ramene · levý",
+   "clanek": 9,
+   "strana": "L",
+   "etapa": 7,
+   "stl": "ram-09-l-etapa7.stl",
+   "projekt": "ram-09-l-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -207.17,
+    175.602,
+    184.77
+   ],
+   "rozmery_mm": [
+    109.3,
+    63.0,
+    55.7
+   ],
+   "vejde_se": true,
+   "objem_cm3": 61.17,
+   "vodotesny": true,
+   "kontakt_mm2": 92.0,
+   "previsy_mm2": 3020.0,
+   "previsy_podil": 0.1585,
+   "nejvyssi_previs_mm": 48.2,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 2961.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 57.1,
+   "sha256": {
+    "ram-09-l-etapa7.stl": "77d0be472c0bf3371ccbc776b66d619de336f01a0f69808ca1161bfcd0e7271c",
+    "ram-09-l-etapa7.3mf": "481a5f250623f4b6567314260432d8dffb687cce02a5b73aa3dd33c30887d78e"
+   }
+  },
+  {
+   "id": "ram-10-l-etapa6",
+   "nazev": "Rám předloktí · levý",
+   "clanek": 10,
+   "strana": "L",
+   "etapa": 6,
+   "stl": "ram-10-l-etapa6.stl",
+   "projekt": "ram-10-l-etapa6.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -104.65,
+    177.564,
+    190.668
+   ],
+   "rozmery_mm": [
+    146.3,
+    38.6,
+    65.2
+   ],
+   "vejde_se": true,
+   "objem_cm3": 77.63,
+   "vodotesny": true,
+   "kontakt_mm2": 1.0,
+   "previsy_mm2": 3822.0,
+   "previsy_podil": 0.1798,
+   "nejvyssi_previs_mm": 61.3,
+   "druha_moznost": {
+    "kontakt_mm2": 0.0,
+    "previsy_mm2": 3996.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 69.4,
+   "sha256": {
+    "ram-10-l-etapa6.stl": "3fffaa104bd9be213485585c88a69bbe1240c53f48bf3124fb50f53e51ef30e3",
+    "ram-10-l-etapa6.3mf": "bee46156a214cee9992257449b47d04ec08c10da7ab744456e22651197993306"
+   }
+  },
+  {
+   "id": "ram-12-p-etapa7",
+   "nazev": "Rám otočné kyčle · pravý",
+   "clanek": 12,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-12-p-etapa7.stl",
+   "projekt": "ram-12-p-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    526.006,
+    212.285,
+    44.709
+   ],
+   "rozmery_mm": [
+    88.4,
+    59.1,
+    87.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 60.55,
+   "vodotesny": true,
+   "kontakt_mm2": 1.0,
+   "previsy_mm2": 3500.0,
+   "previsy_podil": 0.1501,
+   "nejvyssi_previs_mm": 83.8,
+   "druha_moznost": {
+    "kontakt_mm2": 0.0,
+    "previsy_mm2": 3593.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 61.4,
+   "sha256": {
+    "ram-12-p-etapa7.stl": "ca9f2066d18c92c6d46c1b9642372d9b4d308c9888ca05fff1f85146f619bd4b",
+    "ram-12-p-etapa7.3mf": "c01c99a7333aa0706780cb2aa756e55bf497177315caefd8c889bc3d4d477cb1"
+   }
+  },
+  {
+   "id": "ram-13-p-etapa7",
+   "nazev": "Rám boční kyčle s vidlicí · pravý",
+   "clanek": 13,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-13-p-etapa7.stl",
+   "projekt": "ram-13-p-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -120.431,
+    190.936,
+    -24.839
+   ],
+   "rozmery_mm": [
+    88.7,
+    69.4,
+    59.9
+   ],
+   "vejde_se": true,
+   "objem_cm3": 77.28,
+   "vodotesny": true,
+   "kontakt_mm2": 0.0,
+   "previsy_mm2": 2677.0,
+   "previsy_podil": 0.1226,
+   "nejvyssi_previs_mm": 51.1,
+   "druha_moznost": {
+    "kontakt_mm2": 3.0,
+    "previsy_mm2": 3197.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 70.6,
+   "sha256": {
+    "ram-13-p-etapa7.stl": "82c644a0517564a76419e4869486da8b1ce4753351d4590e6733039314803ec7",
+    "ram-13-p-etapa7.3mf": "9fcccb96ff8c1a1b3a5e8552fe1c35a108efddbfc9bf5ced885483626b2c0e29"
+   }
+  },
+  {
+   "id": "ram-14-p-etapa6",
+   "nazev": "Stehenní rám · pravý",
+   "clanek": 14,
+   "strana": "P",
+   "etapa": 6,
+   "stl": "ram-14-p-etapa6.stl",
+   "projekt": "ram-14-p-etapa6.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    -38.785,
+    237.725,
+    24.724
+   ],
+   "rozmery_mm": [
+    162.5,
+    79.7,
+    61.1
+   ],
+   "vejde_se": true,
+   "objem_cm3": 95.14,
+   "vodotesny": true,
+   "kontakt_mm2": 2.0,
+   "previsy_mm2": 4833.0,
+   "previsy_podil": 0.1735,
+   "nejvyssi_previs_mm": 58.7,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 5260.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 85.3,
+   "sha256": {
+    "ram-14-p-etapa6.stl": "cb1a34c5b7e55101e6031415e9c6405beec0a7642ff74c04e490660353f08d88",
+    "ram-14-p-etapa6.3mf": "6478a03b4ade6bda0275191650845f84e11d1ceba80ab07aafd89bc5336cc36d"
+   }
+  },
+  {
+   "id": "ram-15-p-etapa7",
+   "nazev": "Bércový rám · pravý",
+   "clanek": 15,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-15-p-etapa7.stl",
+   "projekt": "ram-15-p-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    284.531,
+    229.744,
+    16.9
+   ],
+   "rozmery_mm": [
+    96.5,
+    61.0,
+    40.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 44.56,
+   "vodotesny": true,
+   "kontakt_mm2": 53.0,
+   "previsy_mm2": 2670.0,
+   "previsy_podil": 0.1639,
+   "nejvyssi_previs_mm": 32.4,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 3008.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 44.2,
+   "sha256": {
+    "ram-15-p-etapa7.stl": "8ac8ae2de6d1d86ca0b825b61d78c71b1a38139d365903da55f77fb5815fc97f",
+    "ram-15-p-etapa7.3mf": "ae4e7439252af72641820230d5093ec34c18eb0eeac664dee31dd689e955f8a8"
+   }
+  },
+  {
+   "id": "ram-16-p-etapa7",
+   "nazev": "Rám kotníku · pravý",
+   "clanek": 16,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-16-p-etapa7.stl",
+   "projekt": "ram-16-p-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    224.537,
+    172.972,
+    101.06
+   ],
+   "rozmery_mm": [
+    76.5,
+    48.5,
+    75.2
+   ],
+   "vejde_se": true,
+   "objem_cm3": 40.85,
+   "vodotesny": true,
+   "kontakt_mm2": 291.0,
+   "previsy_mm2": 2247.0,
+   "previsy_podil": 0.1545,
+   "nejvyssi_previs_mm": 70.0,
+   "druha_moznost": {
+    "kontakt_mm2": 2.0,
+    "previsy_mm2": 2501.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 39.9,
+   "sha256": {
+    "ram-16-p-etapa7.stl": "efc8ff2023b98825a5dc941ab901254df1af0edab6b7a1eb96c99774b6261e88",
+    "ram-16-p-etapa7.3mf": "cb8207883393a704b0046e4b9a93730cb147f07eb2f7613f06910e5f88909948"
+   }
+  },
+  {
+   "id": "ram-17-p-etapa7",
+   "nazev": "Chodidlo · pravý",
+   "clanek": 17,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-17-p-etapa7.stl",
+   "projekt": "ram-17-p-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    232.132,
+    152.946,
+    50.0
+   ],
+   "rozmery_mm": [
+    83.0,
+    44.1,
+    120.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 102.15,
+   "vodotesny": true,
+   "kontakt_mm2": 11.0,
+   "previsy_mm2": 2564.0,
+   "previsy_podil": 0.0748,
+   "nejvyssi_previs_mm": 111.4,
+   "druha_moznost": {
+    "kontakt_mm2": 7.0,
+    "previsy_mm2": 2467.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 99.3,
+   "sha256": {
+    "ram-17-p-etapa7.stl": "9bf3dc8ab72cad27f6491549fc7fe1bfacb80445cad6f086ec54e106174f6b98",
+    "ram-17-p-etapa7.3mf": "9bbbe06f5db7873b85708146dafd7512d443c2b1d2649ac01bd57ae0346ff35c"
+   }
+  },
+  {
+   "id": "ram-18-p-etapa7",
+   "nazev": "Rám předozadního ramene · pravý",
+   "clanek": 18,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-18-p-etapa7.stl",
+   "projekt": "ram-18-p-etapa7.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    301.951,
+    -279.843,
+    29.282
+   ],
+   "rozmery_mm": [
+    107.4,
+    86.6,
+    70.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 87.44,
+   "vodotesny": true,
+   "kontakt_mm2": 47.0,
+   "previsy_mm2": 2982.0,
+   "previsy_podil": 0.1277,
+   "nejvyssi_previs_mm": 60.7,
+   "druha_moznost": {
+    "kontakt_mm2": 7.0,
+    "previsy_mm2": 3431.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 77.2,
+   "sha256": {
+    "ram-18-p-etapa7.stl": "af2a58cdf233968a3a2a9a222a0991a7c2c30195abaa8b4f46d01077bfc4cc13",
+    "ram-18-p-etapa7.3mf": "e65713da071af0d7e053af60606b7422a777c19bbc0bc2fb00eea5995ca792e1"
+   }
+  },
+  {
+   "id": "ram-19-p-etapa7",
+   "nazev": "Rám bočního ramene · pravý",
+   "clanek": 19,
+   "strana": "P",
+   "etapa": 7,
+   "stl": "ram-19-p-etapa7.stl",
+   "projekt": "ram-19-p-etapa7.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    557.17,
+    175.602,
+    184.77
+   ],
+   "rozmery_mm": [
+    109.3,
+    63.0,
+    55.7
+   ],
+   "vejde_se": true,
+   "objem_cm3": 61.17,
+   "vodotesny": true,
+   "kontakt_mm2": 92.0,
+   "previsy_mm2": 3020.0,
+   "previsy_podil": 0.1585,
+   "nejvyssi_previs_mm": 48.2,
+   "druha_moznost": {
+    "kontakt_mm2": 1.0,
+    "previsy_mm2": 2961.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 57.1,
+   "sha256": {
+    "ram-19-p-etapa7.stl": "557f5d8efe4834886430c45bf891f082d187e41cc0cc9675cb49f6d6d5765905",
+    "ram-19-p-etapa7.3mf": "9fd6511adfd0bb2119d3768b1bd72142e200349cfe211f3b2aa903d56b9b51e2"
+   }
+  },
+  {
+   "id": "ram-20-p-etapa6",
+   "nazev": "Rám předloktí · pravý",
+   "clanek": 20,
+   "strana": "P",
+   "etapa": 6,
+   "stl": "ram-20-p-etapa6.stl",
+   "projekt": "ram-20-p-etapa6.3mf",
+   "osa_tisku": "x",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "posun_mm": [
+    454.65,
+    177.564,
+    190.668
+   ],
+   "rozmery_mm": [
+    146.3,
+    38.6,
+    65.2
+   ],
+   "vejde_se": true,
+   "objem_cm3": 77.63,
+   "vodotesny": true,
+   "kontakt_mm2": 1.0,
+   "previsy_mm2": 3822.0,
+   "previsy_podil": 0.1798,
+   "nejvyssi_previs_mm": 61.3,
+   "druha_moznost": {
+    "kontakt_mm2": 0.0,
+    "previsy_mm2": 3996.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 69.4,
+   "sha256": {
+    "ram-20-p-etapa6.stl": "ce83c9726db5f31e627125e922d49fb7805a4139100d7a3b31914da5f48a42f2",
+    "ram-20-p-etapa6.3mf": "9b9ff8d764158cf2fc6bac6f5cd506ef6f6e89f0d8749557e517c69538ee85ac"
+   }
+  },
+  {
+   "id": "ram-22-korpus-etapa6",
+   "nazev": "Korpus skříně trupu",
+   "clanek": 22,
+   "strana": null,
+   "etapa": 6,
+   "stl": "ram-22-korpus-etapa6.stl",
+   "projekt": "ram-22-korpus-etapa6.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    587.6,
+    175.0,
+    54.0
+   ],
+   "rozmery_mm": [
+    205.2,
+    198.0,
+    120.0
+   ],
+   "vejde_se": true,
+   "objem_cm3": 342.64,
+   "vodotesny": true,
+   "kontakt_mm2": 1035.0,
+   "previsy_mm2": 29103.0,
+   "previsy_podil": 0.1498,
+   "nejvyssi_previs_mm": 117.4,
+   "druha_moznost": {
+    "kontakt_mm2": 2.0,
+    "previsy_mm2": 29985.0
+   },
+   "podpery": true,
+   "hmotnost_odhad_g": 419.1,
+   "sha256": {
+    "ram-22-korpus-etapa6.stl": "37d2c9ac232f618d68b0e6b28c42b906b7994105b32f9827de828f7aef2f748b",
+    "ram-22-korpus-etapa6.3mf": "2a9481a214734012ed208b9c2379d4add80e73adc8bfc07cf06bffb37ae7dcfe"
+   }
+  },
+  {
+   "id": "ram-22-predni-etapa6",
+   "nazev": "Přední deska trupu",
+   "clanek": 22,
+   "strana": null,
+   "etapa": 6,
+   "stl": "ram-22-predni-etapa6.stl",
+   "projekt": "ram-22-predni-etapa6.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": 1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    175.0,
+    616.75,
+    47.0
+   ],
+   "rozmery_mm": [
+    136.0,
+    75.5,
+    6.5
+   ],
+   "vejde_se": true,
+   "objem_cm3": 21.19,
+   "vodotesny": true,
+   "kontakt_mm2": 7753.0,
+   "previsy_mm2": 0.0,
+   "previsy_podil": 0.0,
+   "nejvyssi_previs_mm": 6.5,
+   "druha_moznost": {
+    "kontakt_mm2": 453.0,
+    "previsy_mm2": 7296.0
+   },
+   "podpery": false,
+   "hmotnost_odhad_g": 27.0,
+   "sha256": {
+    "ram-22-predni-etapa6.stl": "5e698a4cc7379dd489b65ea69714852560676c8bf2faac791708dcc840d91e4a",
+    "ram-22-predni-etapa6.3mf": "a58267d0bb600546dbb872e93b8c4660e65fca30b28649dc70bc61105b93afbf"
+   }
+  },
+  {
+   "id": "ram-22-zadni-etapa6",
+   "nazev": "Zadní deska trupu",
+   "clanek": 22,
+   "strana": null,
+   "etapa": 6,
+   "stl": "ram-22-zadni-etapa6.stl",
+   "projekt": "ram-22-zadni-etapa6.3mf",
+   "osa_tisku": "y",
+   "smysl_osy": -1,
+   "natoceni": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "posun_mm": [
+    175.0,
+    -266.75,
+    56.0
+   ],
+   "rozmery_mm": [
+    136.0,
+    75.5,
+    6.5
+   ],
+   "vejde_se": true,
+   "objem_cm3": 21.73,
+   "vodotesny": true,
+   "kontakt_mm2": 7881.0,
+   "previsy_mm2": 0.0,
+   "previsy_podil": 0.0,
+   "nejvyssi_previs_mm": 0.0,
+   "druha_moznost": {
+    "kontakt_mm2": 507.0,
+    "previsy_mm2": 7375.0
+   },
+   "podpery": false,
+   "hmotnost_odhad_g": 27.7,
+   "sha256": {
+    "ram-22-zadni-etapa6.stl": "0ab2b6f6bd51200b9d540631726ab7be84fb887bfd843714faf71f56f7a7d856",
+    "ram-22-zadni-etapa6.3mf": "dff8b16d602bccdfae113aacc5efa02c5f4f8fb056051ed5acc502ac45712e88"
+   }
+  }
+ ],
+ "celkem_g": 1780.0,
+ "montaz": [
+  {
+   "podsestava": "Trup",
+   "krok": "Do nálitků korpusu zalisovat 10 matic M3 pro přední a zadní desku.",
+   "dily": [
+    "ram-22-korpus-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Trup",
+   "krok": "Do korpusu vložit a přišroubovat serva: kloub 0 – otáčení krku (XL330-M288-T), kloub 2 – kyčel · otočení (STS3215-C018), kloub 8 – rameno · předozadní pohyb (STS3215-C018), kloub 12 – kyčel · otočení (STS3215-C018), kloub 18 – rameno · předozadní pohyb (STS3215-C018). Dosedací plochy po tisku očistit od podpěr a servo zkusit vložit nasucho.",
+   "dily": [
+    "ram-22-korpus-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Trup",
+   "krok": "Baterie na pružné podložce (R16) s páskem, řídicí deska, kabely všech serv vyvést okny skříně.",
+   "dily": []
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Rám otočné kyčle na páku serva kloubu 2 (kyčel · otočení, servo v nulové poloze modelu); do rámu vložit kloub 3 – kyčel · boční náklon (STS3250-C001, dvojice).",
+   "dily": [
+    "ram-02-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Rám boční kyčle s vidlicí na páku serva kloubu 3 (kyčel · boční náklon, servo v nulové poloze modelu); do rámu vložit kloub 4 – kyčel · předozadní pohyb (STS3250-C001).",
+   "dily": [
+    "ram-03-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Stehenní rám na páku serva kloubu 4 (kyčel · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 5 – koleno (STS3250-C001). Vnější stehenní kryt (R16) přichytit jako u R16.",
+   "dily": [
+    "ram-04-l-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Bércový rám na páku serva kloubu 5 (koleno, servo v nulové poloze modelu); do rámu vložit kloub 6 – kotník · předozadní pohyb (STS3250-C001). Pružný návlek holeně (TPU, R16).",
+   "dily": [
+    "ram-05-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Rám kotníku na páku serva kloubu 6 (kotník · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 7 – kotník · boční náklon (STS3215-C018).",
+   "dily": [
+    "ram-06-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá noha",
+   "krok": "Chodidlo na páku serva kloubu 7 (kotník · boční náklon, servo v nulové poloze modelu).",
+   "dily": [
+    "ram-07-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Rám otočné kyčle na páku serva kloubu 12 (kyčel · otočení, servo v nulové poloze modelu); do rámu vložit kloub 13 – kyčel · boční náklon (STS3250-C001, dvojice).",
+   "dily": [
+    "ram-12-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Rám boční kyčle s vidlicí na páku serva kloubu 13 (kyčel · boční náklon, servo v nulové poloze modelu); do rámu vložit kloub 14 – kyčel · předozadní pohyb (STS3250-C001).",
+   "dily": [
+    "ram-13-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Stehenní rám na páku serva kloubu 14 (kyčel · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 15 – koleno (STS3250-C001). Vnější stehenní kryt (R16) přichytit jako u R16.",
+   "dily": [
+    "ram-14-p-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Bércový rám na páku serva kloubu 15 (koleno, servo v nulové poloze modelu); do rámu vložit kloub 16 – kotník · předozadní pohyb (STS3250-C001). Pružný návlek holeně (TPU, R16).",
+   "dily": [
+    "ram-15-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Rám kotníku na páku serva kloubu 16 (kotník · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 17 – kotník · boční náklon (STS3215-C018).",
+   "dily": [
+    "ram-16-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá noha",
+   "krok": "Chodidlo na páku serva kloubu 17 (kotník · boční náklon, servo v nulové poloze modelu).",
+   "dily": [
+    "ram-17-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá paže",
+   "krok": "Rám předozadního ramene na páku serva kloubu 8 (rameno · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 9 – rameno · boční zdvih (STS3215-C018).",
+   "dily": [
+    "ram-08-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá paže",
+   "krok": "Rám bočního ramene na páku serva kloubu 9 (rameno · boční zdvih, servo v nulové poloze modelu); do rámu vložit kloub 10 – loket (STS3215-C018).",
+   "dily": [
+    "ram-09-l-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Levá paže",
+   "krok": "Rám předloktí na páku serva kloubu 10 (loket, servo v nulové poloze modelu); do rámu vložit kloub 11 – chapadlo (XL330-M288-T). Pohyblivý prst (R16) na páku kloubu 11, kulová opora dlaně (TPU, R16).",
+   "dily": [
+    "ram-10-l-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Pravá paže",
+   "krok": "Rám předozadního ramene na páku serva kloubu 18 (rameno · předozadní pohyb, servo v nulové poloze modelu); do rámu vložit kloub 19 – rameno · boční zdvih (STS3215-C018).",
+   "dily": [
+    "ram-18-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá paže",
+   "krok": "Rám bočního ramene na páku serva kloubu 19 (rameno · boční zdvih, servo v nulové poloze modelu); do rámu vložit kloub 20 – loket (STS3215-C018).",
+   "dily": [
+    "ram-19-p-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Pravá paže",
+   "krok": "Rám předloktí na páku serva kloubu 20 (loket, servo v nulové poloze modelu); do rámu vložit kloub 21 – chapadlo (XL330-M288-T). Pohyblivý prst (R16) na páku kloubu 21, kulová opora dlaně (TPU, R16).",
+   "dily": [
+    "ram-20-p-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Krk a hlava",
+   "krok": "Rám otáčení krku na páku serva kloubu 0 (otáčení krku, servo v nulové poloze modelu); do rámu vložit kloub 1 – předklon hlavy (XL330-M288-T).",
+   "dily": [
+    "ram-00-etapa7"
+   ]
+  },
+  {
+   "podsestava": "Krk a hlava",
+   "krok": "Rám předklonu hlavy na páku serva kloubu 1 (předklon hlavy); čelní kryt, tmavý štítek a světelné linky (R16).",
+   "dily": [
+    "ram-01-etapa6"
+   ]
+  },
+  {
+   "podsestava": "Uzavření trupu",
+   "krok": "Zapojit a vyzkoušet všechna serva (pohyb bez zatížení), pak přední a zadní desku přišroubovat 10 šrouby M3 do matic. Desky zavírají skříň na krut – bez nich trup nemá ověřenou tuhost a robot se nesmí zatěžovat.",
+   "dily": [
+    "ram-22-predni-etapa6",
+    "ram-22-zadni-etapa6"
+   ]
+  }
+ ],
+ "zrusene_r16": [
+  "úchopové nástavce (10 dílů n-*: nosník, čelisti objímky, prst nástavce, pružné plošky) – etapa 2",
+  "kryty trupu (hrudní štít, zádový servisní kryt, 4 lamely, 2 žebra) – nahradily je nosné desky skříně (etapa 4)"
+ ],
+ "beze_zmeny_r16": [
+  "pohyblivé prsty (ram-11-l, ram-21-p)",
+  "kryty hlavy (čelní kryt, tmavý štítek, světelné linky) a vnější stehenní kryty",
+  "pružné díly TPU (podložka baterie, návleky holení, kulové opory dlaní)"
+ ]
+}

@@ -155,9 +155,9 @@ def main():
     denied("neznamy.stl", 404, "tisk-emil")
     pev = base / "tisk/pevnost"
     if pev.is_dir():
-        for cesta in sorted(pev.glob("*.stl")):
+        for cesta in sorted(pev.glob("*.stl")) + sorted(pev.glob("*.3mf")):   # STL rámů a projekty 3MF pro slicer
             with client.open(url + endpoint(cesta.name, "tisk-pevnost"), timeout=45) as odpoved:
-                if (odpoved.headers.get_content_type() != "model/stl" or odpoved.headers.get_filename() != cesta.name
+                if (odpoved.headers.get_content_type() != "model/" + cesta.suffix[1:] or odpoved.headers.get_filename() != cesta.name
                         or odpoved.read() != cesta.read_bytes()):
                     raise ValueError(f"Stažený zesílený rám {cesta.name} neodpovídá vydání.")
         denied("ram-99-l-etapa3.stl", 404, "tisk-pevnost")
@@ -166,6 +166,8 @@ def main():
             denied("ram-08-l-etapa4.stl", 404, "tisk-pevnost")   # starší rám na serveru zůstal (nasazení nemaže), index.php ho podle platne.txt nevydá
         if (pev / "platne.txt").is_file() and not (pev / "ram-05-l-etapa5.stl").exists():
             denied("ram-05-l-etapa5.stl", 404, "tisk-pevnost")   # bérec etapy 5 nahradil v etapě 7 dorostlý rám
+        if (pev / "platne.txt").is_file() and not (pev / "ram-09-l-etapa6.stl").exists():
+            denied("ram-09-l-etapa6.stl", 404, "tisk-pevnost")   # boční rameno etapy 6 nahradil v etapě 7 (část 3) dorostlý rám
     if get("index.php?data=kondo") != (base/"kondo-data.json").read_bytes():
         raise ValueError("Podklady Kondo na webu neodpovídají vydání.")
     catalog_path = base/"tisk/R16/catalog.json"

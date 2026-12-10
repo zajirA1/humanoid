@@ -31,7 +31,8 @@ def prelez_doladeny(LN):
     return td, puvodni, nacti, tempo
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('ukoly', nargs='*'); a.add_argument('--hmotnosti', default=str(UK / 'hmotnosti.json')); x = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('ukoly', nargs='*'); a.add_argument('--hmotnosti', default=str(UK / 'hmotnosti.json'))
+    a.add_argument('--slouc', help='předchozí obalka-etapa7.json: obálka = větší z obou běhů po složkách (špičky dopadů v chůzi se mezi běhy liší o desítky procent)'); x = a.parse_args()
     import zatizeni_ukolu as ZU
     LN = json.loads(Path(x.hmotnosti).read_text())['LINKS_nove']
     out = json.loads(VYSTUP.read_text()) if VYSTUP.exists() else {}
@@ -57,6 +58,15 @@ def main():
             if v['F'] > o['F']: o['F'], o['Fk'] = v['F'], u
             if v['Mb'] > o['Mb']: o['Mb'], o['Mbk'] = v['Mb'], u
             o['Mx'] = max(o['Mx'], v['Mx']); o['tau'] = max(o['tau'], v['tau'])
+    if x.slouc:   # obálka nesmí klesnout jen kvůli šumu simulace dopadů – bere se větší hodnota z předchozího běhu (zapíše se, odkud je)
+        pr = json.loads(Path(x.slouc).read_text()).get('obalka', {}); n_ = 0
+        for j, o in ob.items():
+            q = pr.get(j)
+            if not q: continue
+            for v_, kk in (('F', 'Fk'), ('Mb', 'Mbk')):
+                if q[v_] > o[v_]: o[v_], o[kk] = q[v_], (q[kk] + ' (předchozí běh)'); n_ += 1
+            o['Mx'] = max(o['Mx'], q['Mx']); o['tau'] = max(o['tau'], q['tau'])
+        out['slouceno'] = f'větší z tohoto a předchozího běhu (pomer_hmotnosti předchozího {json.loads(Path(x.slouc).read_text()).get("pomer_hmotnosti", 0):.3f}); z předchozího {n_} složek'
     H = json.loads((UK / 'hmotnosti.json').read_text()); k = H['hmotnost_nova_kg'] / H['hmotnost_r16_kg']
     out['obalka'] = ob; out['pomer_hmotnosti'] = k
     out['vstavani_odhad'] = 'vstání po pádu: síly z etapy 1b × poměr hmotností (nejvíc rameno 7 N × {:.2f}) – pod obálkou chůze a přelezu'.format(k)

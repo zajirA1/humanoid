@@ -209,13 +209,18 @@ def vyhodnot(U, sady, tuhost=(), n_komb=250, pole=False):
             if pole: out['_' + stav] = best
         if pole: out['_pole'] = (U.cen, np.maximum(out.pop('_provoz') / M['provoz_vm'], out.pop('_mezni') / M['mezni_vm']), far)
         tuh = {}
+        if tuhost and not hasattr(U, '_w_uzlu'):   # objem materiálu příslušející uzlu (čtvrtina objemu sousedních čtyřstěnů)
+            ve = U.vol if U.rad == 1 else U.vol.reshape(-1, 4).sum(1); U._w_uzlu = np.zeros(len(U.X)); np.add.at(U._w_uzlu, U.mesh.t.T.ravel(), np.repeat(ve / 4, 4))
         for G in sada:
             if G['nazev'] not in tuhost: continue
-            l = uz[G['nazev']]; r_ = U.X[l] - U.X[l].mean(0); A_ = _skew(r_); rng = np.random.default_rng(2)
+            # tuhý pohyb úchytu = pohyb materiálu úchytu: posun a natočení vážené objemem uzlů (od 10. 12. 2026). Se stejnými vahami uzlů
+            # určovaly natočení husté shluky malých prvků u ostrých hran a tenkých stěn (boční rameno: 4,0° místo 1,0° na téže síti).
+            l = uz[G['nazev']]; wl = U._w_uzlu[l]; c_ = (wl[:, None] * U.X[l]).sum(0) / wl.sum(); r_ = U.X[l] - c_
+            sw = np.sqrt(np.repeat(wl / wl.mean(), 3)); A_ = _skew(r_) * sw[:, None]; rng = np.random.default_rng(2)
             D = []   # posun a natočení skupiny G od každého jednotkového stavu sady
             for H_ in sada:
                 for _, uu in jedn[H_['nazev']]:
-                    ul = uu[l]; tr = ul.mean(0); D.append(np.r_[tr, np.linalg.lstsq(A_, (ul - tr).reshape(-1), rcond=None)[0]])
+                    ul = uu[l]; tr = (wl[:, None] * ul).sum(0) / wl.sum(); D.append(np.r_[tr, np.linalg.lstsq(A_, (ul - tr).reshape(-1) * sw, rcond=None)[0]])
             D = np.array(D); mt = mr = 0.0
             for _ in range(n_komb):
                 coef = np.array([c for H_ in sada for c in _nahodne(rng, H_, 'provoz')]); d = coef @ D
@@ -223,7 +228,7 @@ def vyhodnot(U, sady, tuhost=(), n_komb=250, pole=False):
             tuh[G['nazev']] = dict(posun_mm=mt, natoceni_deg=mr, hodnotit_natoceni=not G.get('bez_natoceni', False),
                                    # poddajnost pro řetězec (etapa 7): řádek = jednotkový stav (1 N, 1 N·m kolem středu skupiny, pořadí skupin sady),
                                    # sloupce = posun (mm) a natočení (rad) skupiny G jako tuhého tělesa kolem jejího těžiště
-                                   D=D.tolist(), teziste=U.X[l].mean(0).tolist(),
+                                   D=D.tolist(), teziste=c_.tolist(),
                                    radky=[[H_['nazev'], k, np.asarray(H_['stred'], float).tolist()] for H_ in sada for k in range(len(jedn[H_['nazev']]))])
         out['tuhost'] = tuh; out['prvku'] = int(U.nel); out['neznamych'] = int(len(U.volne)); out['rad'] = U.rad; vysl[jmeno] = out
     return vysl

@@ -11,10 +11,14 @@ natočení od momentu – fyzikálně nemožné). Zatížení (obálky sil a mom
 to, jak se jednotkové stavy kladou do sítě.
 
 Síť: hotové STL z web/app/tisk/pevnost (to, co se tiskne), čtyřstěny tetgen s maxvol 1 mm³ jako jemné ověření (presne=True –
-raději chyba než hrubší síť). Když tetgen STL nesíťuje (split_subface/split_segment u úzkých trojúhelníků po sjednocení s R16), nouzově
-voxely 0,5 mm s vyhlazeným povrchem – v ostrých koutech R16 dávají nižší napětí než STL. (Zkoušeno 10. 12.: povrch přesně zjemněný
-a tetgen bez dělení povrchu (-Y) síť sestaví, ale asi 19 % čtyřstěnů jsou ploché „slivery“ – CG nedokonverguje a lineární prvky
-jsou přetuhé: u kotníku vyšla poloviční poddajnost a o 30 % nižší napětí. Nepoužívat.) Vetknutí, skupiny zatížení a tuhosti jsou z ram_rust.konfigurace (stejné jako při růstu rámů).
+raději chyba než hrubší síť). STL se vždy nejdřív vyčistí přes manifold3d (simplify s tolerancí 0,005 mm, výš jen když tetgen
+nesíťuje; objem beze změny): sjednocení s R16 nechává desítky tisíc téměř shodných vrcholů (blíž než 0,01 mm), které se v síti chovají
+jako trhliny a volné shluky – boční rameno 10. 12. 2026: tuhé natočení úchytu 42–87°, na vyčištěné síti 1,0°. Síť musí projít kontrolou
+kvality (nejvýš 1 000 prvků v uzlu, nejvýš 3 % plochých čtyřstěnů – pymeshfix umí díru zalepit vějířem). Když nejde ani to (stehno:
+samoprůniky už v tělese R16), nouzově voxely 0,5 mm s vyhlazeným povrchem. Zkoušeno a zamítnuto: tetgen bez dělení povrchu (-Y)
+na zjemněném povrchu – asi 19 % plochých čtyřstěnů, CG nedokonverguje, prvky přetuhé (kotník: poloviční poddajnost, −30 % napětí).
+Tuhost úchytu (posun, natočení, poddajnost D) = tuhý pohyb materiálu úchytu vážený objemem uzlů (mkp.vyhodnot, od 10. 12. 2026).
+Vetknutí, skupiny zatížení a tuhosti jsou z ram_rust.konfigurace (stejné jako při růstu rámů).
 """
 import sys, os, json, time, argparse
 from pathlib import Path
@@ -31,11 +35,49 @@ def stl_clanku(L):
     if not kand: raise SystemExit(f'STL článku {L} nenalezeno')
     return max(kand)[1]
 
+def kvalita_site(nodes, elems):
+    """Nejvyšší počet prvků v uzlu a podíl plochých čtyřstěnů (normovaný poměr vepsané koule k nejdelší hraně < 0,05).
+    pymeshfix (záloha tetgenu v mkp.sit_tet) umí díru zalepit vějířem s uzlem v tisících prvků – taková síť zkreslí MKP a AMG na ní
+    vyčerpá paměť (krk a stehno 10. 12. 2026)."""
+    X = np.asarray(nodes, float); T = np.asarray(elems)[:, :4]; val = np.bincount(T.ravel(), minlength=len(X)); P = X[T]
+    a, b, c, d = P[:, 0], P[:, 1], P[:, 2], P[:, 3]; vol = np.abs(np.einsum('ij,ij->i', np.cross(b - a, c - a), d - a)) / 6
+    pl = lambda p_, q, r: 0.5 * np.linalg.norm(np.cross(q - p_, r - p_), axis=1)
+    S = pl(a, b, c) + pl(a, b, d) + pl(a, c, d) + pl(b, c, d)
+    hr = np.max(np.stack([np.linalg.norm(x - y, axis=1) for x, y in ((a, b), (a, c), (a, d), (b, c), (b, d), (c, d))]), 0)
+    q = 2 * np.sqrt(6) * (3 * vol / S) / hr
+    return int(val.max()), float((q < 0.05).mean())
+
+def sit_v_poradku(nodes, elems):
+    if nodes is None: return False
+    vmax, plochych = kvalita_site(nodes, elems); return vmax <= 1000 and plochych <= 0.03
+
+def sit_stl_manifold(m, maxvol, tolerance=(0.005, 0.02, 0.05)):
+    """Síť z STL, které tetgen přímo nesíťuje: STL → manifold3d (hlavní těleso, odhodí nulové obrácené skořepinky) → simplify s malou tolerancí
+    (odstraní téměř zdegenerované trojúhelníky po sjednocení s R16, tvar se změní nejvýš o toleranci) → výstup v double → běžný tetgen s kvalitou."""
+    import trimesh, manifold3d as M3, mkp as MK
+    man = M3.Manifold(M3.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
+    if man.status() != M3.Error.NoError: return None, None, None
+    hl = max(man.decompose(), key=lambda d: abs(d.volume()))
+    for tol in tolerance:
+        ms = hl.simplify(tol); o = ms.to_mesh64()
+        t = trimesh.Trimesh(np.asarray(o.vert_properties, float)[:, :3], np.asarray(o.tri_verts, np.int64), process=False)
+        if abs(ms.volume() - m.volume) > 1e-3 * abs(m.volume): continue   # tvar se nesmí znatelně změnit
+        nodes, elems = MK.sit_tet(t, maxvol=maxvol, presne=True)   # může zkusit i pymeshfix – ten místy umí ubrat materiál, proto kontrola objemu sítě
+        if not sit_v_poradku(nodes, elems): continue
+        P = np.asarray(nodes, float)[np.asarray(elems)[:, :4]]
+        objem = np.abs(np.einsum('ij,ij->i', np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), P[:, 3] - P[:, 0])).sum() / 6
+        if abs(objem - m.volume) <= 1e-3 * abs(m.volume): return nodes, elems, tol
+    return None, None, None
+
 def over(L, maxvol=1.0, log=print, voxely=False):
     import trimesh, mkp as MK, ram_rust as RR, paze as PZ, kriteria as K
     data, items = PZ.nacti(); fix, sady, tuhost, _ = RR.konfigurace(L, data, items)
     f = stl_clanku(L); m = trimesh.load(f); t0 = time.time(); zdroj_site = 'STL'
-    nodes, elems = (None, None) if voxely else MK.sit_tet(m, maxvol=maxvol, presne=True)
+    nodes = elems = None
+    if not voxely:   # STL vždy přes manifold3d: simplify s tolerancí 0,005 mm sloučí téměř shodné vrcholy, které po sjednocení s R16 zůstávají
+        # (desítky tisíc uzlů blíž než 0,01 mm – v síti jako trhliny a volné shluky; boční rameno 10. 12.: tuhé natočení úchytu 42–87°)
+        nodes, elems, tol = sit_stl_manifold(m, maxvol)
+        if nodes is not None: zdroj_site = f'STL (vyčištěné, tolerance {tol:g} mm)'.replace('.', ',')
     if nodes is None:   # tetgen někdy jemnou síť přímo z STL nesestaví: STL → voxely 0,5 mm → vyhlazený povrch (jako při růstu rámů)
         import prostor as PR
         lo = np.floor(m.bounds[0]) - 2 * RR.H + PR.POSUN; shape = np.ceil((m.bounds[1] - lo) / RR.H).astype(int) + 3
@@ -44,13 +86,14 @@ def over(L, maxvol=1.0, log=print, voxely=False):
             mm = RR.sit_z_voxelu(vox, lo, plochy=40000, **var); nodes, elems = MK.sit_tet(mm, maxvol=maxvol, presne=True)
             if nodes is not None: zdroj_site = 'voxely z STL'; break
     if nodes is None: return dict(chyba='síť se nepodařilo vytvořit', stl=f.name)
+    vmax, plochych = kvalita_site(nodes, elems)
     U = MK.Uloha(nodes, elems, fix, log=log); r = MK.vyhodnot(U, sady, tuhost=tuhost)
     if 'chyba' in r: return dict(chyba=r['chyba'], stl=f.name)
     smer, spl, hod = MK.kriteria(list(r.values()))
     (sada, v), = r.items(); tuh = v['tuhost']
-    hodnotit_tuhost = bool(tuh) and L not in range(2, 8)   # u nohou rozhoduje řetězec (rozhodnutí majitele 9. 12.)
+    hodnotit_tuhost = bool(tuh) and L not in range(2, 11)   # u nohou (9. 12.) a paží (10. 12.) rozhoduje řetězec k chodidlu a dlani – rozhodnutí majitele
     if not hodnotit_tuhost: spl = {k: x for k, x in spl.items() if k not in ('posun', 'natoceni')}
-    out = dict(stl=f.name, sit=zdroj_site, prvku=int(U.nel), cas_s=round(time.time() - t0), smer_tisku=smer, hodnoty=hod, kriteria=spl, splneno=bool(all(spl.values())),
+    out = dict(stl=f.name, sit=zdroj_site, prvku=int(U.nel), kvalita_site=dict(uzel_prvku_max=vmax, plochych_proc=round(100 * plochych, 2)), cas_s=round(time.time() - t0), smer_tisku=smer, hodnoty=hod, kriteria=spl, splneno=bool(all(spl.values())),
                tuhost_hodnoti_se=hodnotit_tuhost,
                tuhost={k: dict(posun_mm=t['posun_mm'], natoceni_deg=t['natoceni_deg'], D=t['D'], teziste=t['teziste'], radky=t['radky']) for k, t in tuh.items()})
     if U.iteracni and U.iterace:   # iterační řešič (velké sítě): kolik iterací CG a zda všechna jednotková řešení dokonvergovala
@@ -87,6 +130,11 @@ def main():
         r = over(L, x.maxvol, voxely=x.voxely)
         dr = ramy.get(str(L), {}).get('overeni') or {}
         r['drive'] = dict(prvku=dr.get('prvku'), hodnoty=dr.get('hodnoty'))
+        dh = dr.get('hodnoty') or {}
+        if 'hodnoty' in r and dh.get('posun_mm'):   # poddajnost se mezi sítěmi nesmí lišit řádově – jinak je úchyt v síti STL zkreslený (boční rameno 10. 12.)
+            pom = [r['hodnoty'][k] / dh[k] for k in ('posun_mm', 'natoceni_deg') if dh.get(k)]
+            if pom and (max(pom) > 2 or min(pom) < 0.5):
+                r['varovani'] = f'poddajnost se liší od předchozího ověření {", ".join(f"{x:.1f}×" for x in pom)} – zkontrolovat úchyt v síti'; print(L, 'POZOR:', r['varovani'], flush=True)
         out['clanky'][str(L)] = r; VYSTUP.write_text(json.dumps(out, ensure_ascii=False, indent=1))
         if 'chyba' in r: print(L, 'CHYBA', r['chyba'], flush=True); continue
         h, d = r['hodnoty'], (dr.get('hodnoty') or {})

@@ -6499,15 +6499,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.010046511627906977,
-    "odchylka_max_mm": 28.530297590380876,
-    "odchylka_pri_dokonceni_mm": 11.061644819555667,
-    "naklon_max_deg": 5.202949813641471,
+    "na_mezi": 0.011116279069767442,
+    "odchylka_max_mm": 29.80211543025917,
+    "odchylka_pri_dokonceni_mm": 10.777285473948927,
+    "naklon_max_deg": 5.147490837102472,
     "rychlost_povelu_pomer": 0.43344970242964986,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.300351035972934,
-     19.571672269522793
+     17.90418835339145,
+     19.404516421194085
     ]
    },
    "schod 205 mm": {
@@ -6516,15 +6516,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.030511627906976743,
-    "odchylka_max_mm": 31.056299447559283,
-    "odchylka_pri_dokonceni_mm": 11.519403162405439,
-    "naklon_max_deg": 6.973689307602777,
+    "na_mezi": 0.03409302325581395,
+    "odchylka_max_mm": 32.226882521778634,
+    "odchylka_pri_dokonceni_mm": 12.025834346866668,
+    "naklon_max_deg": 7.007299186651947,
     "rychlost_povelu_pomer": 0.7220445468289788,
     "rychlost_povelu_kloub": "Loket · P",
     "chodidla_na_schodu_N": [
-     17.3135204670292,
-     19.558518206051186
+     17.512533734518126,
+     19.796172601016437
     ]
    },
    "schod 215 mm": {
@@ -6532,16 +6532,16 @@
     "uspech": true,
     "pad_s": null,
     "moment_max": 1.0,
-    "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.05051162790697675,
-    "odchylka_max_mm": 38.40671495670488,
-    "odchylka_pri_dokonceni_mm": 13.899401640892393,
-    "naklon_max_deg": 5.209827453296911,
+    "moment_kloub": "Loket · P",
+    "na_mezi": 0.0537906976744186,
+    "odchylka_max_mm": 41.75514765665363,
+    "odchylka_pri_dokonceni_mm": 15.242884485570519,
+    "naklon_max_deg": 5.229005361761551,
     "rychlost_povelu_pomer": 0.8259753769049364,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.269498870763325,
-     19.602495173037447
+     17.6754907898738,
+     19.633183094221106
     ]
    },
    "tření 0,35": {
@@ -6550,15 +6550,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.01197674418604651,
-    "odchylka_max_mm": 28.370019862766643,
-    "odchylka_pri_dokonceni_mm": 12.084287653528628,
-    "naklon_max_deg": 5.5266570930655785,
+    "na_mezi": 0.014093023255813953,
+    "odchylka_max_mm": 30.022952698754803,
+    "odchylka_pri_dokonceni_mm": 11.108912120620793,
+    "naklon_max_deg": 5.393630344570053,
     "rychlost_povelu_pomer": 0.43344970242964986,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.321828644673626,
-     19.550196228661502
+     17.928925951970157,
+     19.379765924317887
     ]
    },
    "hmotnost +10 %": {
@@ -6567,15 +6567,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.021395348837209303,
-    "odchylka_max_mm": 29.279624039226565,
-    "odchylka_pri_dokonceni_mm": 11.180792616143174,
-    "naklon_max_deg": 5.0588146130860405,
+    "na_mezi": 0.024255813953488373,
+    "odchylka_max_mm": 30.65467160448818,
+    "odchylka_pri_dokonceni_mm": 11.198503979921512,
+    "naklon_max_deg": 5.045015581875473,
     "rychlost_povelu_pomer": 0.43344970242964986,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     19.26014106302109,
-     21.29982575762527
+     19.776052458128152,
+     21.264233348382728
     ]
    },
    "serva 85 %": {
@@ -6584,15 +6584,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.05013953488372093,
-    "odchylka_max_mm": 28.858457719000025,
-    "odchylka_pri_dokonceni_mm": 11.408997962663053,
-    "naklon_max_deg": 4.980935975421866,
+    "na_mezi": 0.058651162790697674,
+    "odchylka_max_mm": 29.982921707529762,
+    "odchylka_pri_dokonceni_mm": 10.917147150285192,
+    "naklon_max_deg": 4.958409680476605,
     "rychlost_povelu_pomer": 0.43344970242964986,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.30105096567108,
-     19.57097467735433
+     17.903245081190427,
+     19.405467475671735
     ]
    },
    "o 5 mm blíž": {
@@ -6601,15 +6601,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.01013953488372093,
-    "odchylka_max_mm": 32.0660602893349,
-    "odchylka_pri_dokonceni_mm": 15.962862926903473,
-    "naklon_max_deg": 5.225753566556507,
+    "na_mezi": 0.011139534883720931,
+    "odchylka_max_mm": 33.283361738639385,
+    "odchylka_pri_dokonceni_mm": 15.604616702164826,
+    "naklon_max_deg": 5.148876810431707,
     "rychlost_povelu_pomer": 0.43344970242964986,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.300179584615496,
-     19.571844610275438
+     17.90461455285569,
+     19.4040895345029
     ]
    }
   },
@@ -6620,49 +6620,49 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.02188888888888889,
-    "odchylka_max_mm": 28.438749002714072,
-    "odchylka_pri_dokonceni_mm": 11.225803214894547,
-    "naklon_max_deg": 7.305106952891976,
+    "na_mezi": 0.024638888888888887,
+    "odchylka_max_mm": 30.794942842298074,
+    "odchylka_pri_dokonceni_mm": 10.700640744677735,
+    "naklon_max_deg": 7.31772825812825,
     "rychlost_povelu_pomer": 0.5253935787026068,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.303049560571015,
-     19.571106294642547
+     17.912821687332706,
+     19.396939498708534
     ]
    },
    "schod 205 mm": {
-    "dokoncil": true,
+    "dokoncil": false,
     "uspech": true,
-    "pad_s": null,
+    "pad_s": 27.779,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.07497222222222222,
-    "odchylka_max_mm": 45.2547763486885,
-    "odchylka_pri_dokonceni_mm": 16.356722588459498,
-    "naklon_max_deg": 9.45735055194223,
+    "na_mezi": 0.11475,
+    "odchylka_max_mm": 63.99917135380095,
+    "odchylka_pri_dokonceni_mm": 25.152379934133982,
+    "naklon_max_deg": 9.50205338522001,
     "rychlost_povelu_pomer": 0.875205511307709,
     "rychlost_povelu_kloub": "Loket · P",
     "chodidla_na_schodu_N": [
-     17.282335647245603,
-     19.592246949288125
+     17.53230704846272,
+     19.777741935260917
     ]
    },
    "schod 215 mm": {
     "dokoncil": false,
-    "uspech": true,
-    "pad_s": null,
+    "uspech": false,
+    "pad_s": 27.799,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.09630555555555556,
-    "odchylka_max_mm": 51.1614943825197,
-    "odchylka_pri_dokonceni_mm": 19.83051415377349,
-    "naklon_max_deg": 5.606730222408207,
+    "na_mezi": 0.09844444444444445,
+    "odchylka_max_mm": 62.994313308833064,
+    "odchylka_pri_dokonceni_mm": 25.957947447007598,
+    "naklon_max_deg": 7.007546892377533,
     "rychlost_povelu_pomer": 1.0011822750362784,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.324911647987605,
-     19.549264438684286
+     17.48821453181876,
+     19.821560611343433
     ]
    },
    "tření 0,35": {
@@ -6671,15 +6671,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.02836111111111111,
-    "odchylka_max_mm": 29.01042846858807,
-    "odchylka_pri_dokonceni_mm": 10.543362161633624,
-    "naklon_max_deg": 7.588622685877328,
+    "na_mezi": 0.030833333333333334,
+    "odchylka_max_mm": 31.305563333714293,
+    "odchylka_pri_dokonceni_mm": 10.33840791944303,
+    "naklon_max_deg": 7.487010512374715,
     "rychlost_povelu_pomer": 0.5253935787026068,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.240374887832928,
-     19.633844022896405
+     17.858860665133108,
+     19.450874879563013
     ]
    },
    "hmotnost +10 %": {
@@ -6688,15 +6688,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.04538888888888889,
-    "odchylka_max_mm": 29.97892126257242,
-    "odchylka_pri_dokonceni_mm": 11.945726912588844,
-    "naklon_max_deg": 7.357202423472002,
+    "na_mezi": 0.05538888888888889,
+    "odchylka_max_mm": 32.15526005460586,
+    "odchylka_pri_dokonceni_mm": 12.067748083409004,
+    "naklon_max_deg": 7.167610347941232,
     "rychlost_povelu_pomer": 0.5253935787026068,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     19.156749811788615,
-     21.401821145100733
+     19.79507228041748,
+     21.24357216643052
     ]
    },
    "serva 85 %": {
@@ -6704,16 +6704,16 @@
     "uspech": true,
     "pad_s": null,
     "moment_max": 1.0,
-    "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.10180555555555555,
-    "odchylka_max_mm": 28.574677098344313,
-    "odchylka_pri_dokonceni_mm": 11.284037072549,
-    "naklon_max_deg": 7.267411670268865,
+    "moment_kloub": "Loket · P",
+    "na_mezi": 0.1302222222222222,
+    "odchylka_max_mm": 30.98496387833863,
+    "odchylka_pri_dokonceni_mm": 10.621662088261719,
+    "naklon_max_deg": 7.292006802562852,
     "rychlost_povelu_pomer": 0.5253935787026068,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.391396562668064,
-     19.48277405418153
+     17.906196614256274,
+     19.403415495878562
     ]
    },
    "o 5 mm blíž": {
@@ -6722,15 +6722,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.0225,
-    "odchylka_max_mm": 31.949552907851828,
-    "odchylka_pri_dokonceni_mm": 16.007246560913515,
-    "naklon_max_deg": 7.0845536662152115,
+    "na_mezi": 0.025138888888888888,
+    "odchylka_max_mm": 34.32844806062257,
+    "odchylka_pri_dokonceni_mm": 15.699255047033569,
+    "naklon_max_deg": 7.141233670947913,
     "rychlost_povelu_pomer": 0.5253935787026068,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.303519339889696,
-     19.57062598844007
+     17.913197607819797,
+     19.396560516533846
     ]
    }
   },
@@ -6741,15 +6741,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.01635897435897436,
-    "odchylka_max_mm": 28.979500991972806,
-    "odchylka_pri_dokonceni_mm": 11.016119941226858,
-    "naklon_max_deg": 5.964340807147471,
+    "na_mezi": 0.017435897435897435,
+    "odchylka_max_mm": 31.30682636863764,
+    "odchylka_pri_dokonceni_mm": 10.411499578324264,
+    "naklon_max_deg": 5.86833646584704,
     "rychlost_povelu_pomer": 0.4816107804773887,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.294516301341567,
-     19.5804250787591
+     17.909106990345872,
+     19.402580992698574
     ]
    },
    "schod 205 mm": {
@@ -6758,32 +6758,32 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.050256410256410255,
-    "odchylka_max_mm": 33.311691278566855,
-    "odchylka_pri_dokonceni_mm": 11.986531703502868,
-    "naklon_max_deg": 7.956496504841298,
+    "na_mezi": 0.06571794871794871,
+    "odchylka_max_mm": 34.902483128645514,
+    "odchylka_pri_dokonceni_mm": 12.940571789340307,
+    "naklon_max_deg": 8.055904546256903,
     "rychlost_povelu_pomer": 0.8022717186986869,
     "rychlost_povelu_kloub": "Loket · P",
     "chodidla_na_schodu_N": [
-     17.307021672696287,
-     19.56779977820451
+     17.491805764296064,
+     19.81997704202972
     ]
    },
    "schod 215 mm": {
-    "dokoncil": true,
-    "uspech": true,
-    "pad_s": null,
+    "dokoncil": false,
+    "uspech": false,
+    "pad_s": 30.299,
     "moment_max": 1.0,
-    "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.09282051282051282,
-    "odchylka_max_mm": 49.70537028988756,
-    "odchylka_pri_dokonceni_mm": 18.782290484321173,
-    "naklon_max_deg": 5.370744819203669,
+    "moment_kloub": "Loket · P",
+    "na_mezi": 0.09494871794871795,
+    "odchylka_max_mm": 69.09276821440702,
+    "odchylka_pri_dokonceni_mm": 31.952743397813762,
+    "naklon_max_deg": 7.723446967014109,
     "rychlost_povelu_pomer": 0.9177504187832827,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.30396176849885,
-     19.571356383923366
+     17.52952699430508,
+     19.782623734646815
     ]
    },
    "tření 0,35": {
@@ -6792,15 +6792,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.022307692307692306,
-    "odchylka_max_mm": 29.129764048805804,
-    "odchylka_pri_dokonceni_mm": 10.536516287306094,
-    "naklon_max_deg": 6.430406295818503,
+    "na_mezi": 0.023769230769230768,
+    "odchylka_max_mm": 31.367207060247537,
+    "odchylka_pri_dokonceni_mm": 9.916403828219952,
+    "naklon_max_deg": 6.286792453737102,
     "rychlost_povelu_pomer": 0.4816107804773887,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.269536945777332,
-     19.605261105130253
+     17.876787551273324,
+     19.434632019082766
     ]
    },
    "hmotnost +10 %": {
@@ -6809,15 +6809,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.03282051282051282,
-    "odchylka_max_mm": 30.03476748279612,
-    "odchylka_pri_dokonceni_mm": 11.329900037454472,
-    "naklon_max_deg": 5.728991543868014,
+    "na_mezi": 0.03538461538461538,
+    "odchylka_max_mm": 32.20603690503167,
+    "odchylka_pri_dokonceni_mm": 10.880684233129372,
+    "naklon_max_deg": 5.791550800700496,
     "rychlost_povelu_pomer": 0.4816107804773887,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     19.252888544693008,
-     21.30739337432676
+     19.781882517075037,
+     21.258696801627288
     ]
    },
    "serva 85 %": {
@@ -6826,15 +6826,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.07256410256410256,
-    "odchylka_max_mm": 29.3877067981099,
-    "odchylka_pri_dokonceni_mm": 11.5191811915685,
-    "naklon_max_deg": 5.765983827111455,
+    "na_mezi": 0.087,
+    "odchylka_max_mm": 31.346424897665575,
+    "odchylka_pri_dokonceni_mm": 10.746178917602888,
+    "naklon_max_deg": 5.691610325459015,
     "rychlost_povelu_pomer": 0.4816107804773887,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.292614982334097,
-     19.582322823440975
+     17.90346159768459,
+     19.408172166170665
     ]
    },
    "o 5 mm blíž": {
@@ -6843,15 +6843,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.01633333333333333,
-    "odchylka_max_mm": 32.74565964917272,
-    "odchylka_pri_dokonceni_mm": 16.141668305744595,
-    "naklon_max_deg": 5.98666141549511,
+    "na_mezi": 0.01728205128205128,
+    "odchylka_max_mm": 34.93681509490337,
+    "odchylka_pri_dokonceni_mm": 15.513044033941826,
+    "naklon_max_deg": 5.889272672327678,
     "rychlost_povelu_pomer": 0.4816107804773887,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.29134582552716,
-     19.58360784453205
+     17.90998800269214,
+     19.401700478975453
     ]
    }
   },
@@ -6862,15 +6862,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.0069375,
-    "odchylka_max_mm": 24.11142550596222,
-    "odchylka_pri_dokonceni_mm": 10.619324946619818,
-    "naklon_max_deg": 5.0681698681658265,
+    "na_mezi": 0.007375,
+    "odchylka_max_mm": 25.18413078892228,
+    "odchylka_pri_dokonceni_mm": 10.960667594179126,
+    "naklon_max_deg": 5.085981920773108,
     "rychlost_povelu_pomer": 0.38528862438191147,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.29494867067721,
-     19.578106211139968
+     17.903379370093063,
+     19.406102022193302
     ]
    },
    "schod 205 mm": {
@@ -6879,15 +6879,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.020395833333333332,
-    "odchylka_max_mm": 31.719246595319266,
-    "odchylka_pri_dokonceni_mm": 12.658719843209072,
-    "naklon_max_deg": 6.829743423394931,
+    "na_mezi": 0.023104166666666665,
+    "odchylka_max_mm": 32.29146986806467,
+    "odchylka_pri_dokonceni_mm": 13.002010936627421,
+    "naklon_max_deg": 6.831326406908565,
     "rychlost_povelu_pomer": 0.6418173749589495,
     "rychlost_povelu_kloub": "Loket · P",
     "chodidla_na_schodu_N": [
-     17.302538961809898,
-     19.570492320677882
+     17.5156739260966,
+     19.793789738045675
     ]
    },
    "schod 215 mm": {
@@ -6895,16 +6895,16 @@
     "uspech": true,
     "pad_s": null,
     "moment_max": 1.0,
-    "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.027208333333333334,
-    "odchylka_max_mm": 30.23245455827233,
-    "odchylka_pri_dokonceni_mm": 12.255572054854296,
-    "naklon_max_deg": 5.408343798000795,
+    "moment_kloub": "Loket · P",
+    "na_mezi": 0.028645833333333332,
+    "odchylka_max_mm": 31.437600885264175,
+    "odchylka_pri_dokonceni_mm": 12.710531116139864,
+    "naklon_max_deg": 5.4334390504649726,
     "rychlost_povelu_pomer": 0.7342003350266101,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.492179448201956,
-     19.38087483893178
+     17.730900071496876,
+     19.57859418161639
     ]
    },
    "tření 0,35": {
@@ -6913,15 +6913,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.007208333333333333,
-    "odchylka_max_mm": 24.178528671502875,
-    "odchylka_pri_dokonceni_mm": 12.401463863399064,
-    "naklon_max_deg": 5.212489969172561,
+    "na_mezi": 0.008,
+    "odchylka_max_mm": 25.577009378941824,
+    "odchylka_pri_dokonceni_mm": 11.48855103677423,
+    "naklon_max_deg": 5.14239493317045,
     "rychlost_povelu_pomer": 0.38528862438191147,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.351589483112637,
-     19.521458794811597
+     17.92967993791391,
+     19.37980367959826
     ]
    },
    "hmotnost +10 %": {
@@ -6930,15 +6930,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.014604166666666666,
-    "odchylka_max_mm": 24.702359377220493,
-    "odchylka_pri_dokonceni_mm": 10.901906725735257,
-    "naklon_max_deg": 4.943275423673987,
+    "na_mezi": 0.018229166666666668,
+    "odchylka_max_mm": 26.000299615101802,
+    "odchylka_pri_dokonceni_mm": 11.59228440236069,
+    "naklon_max_deg": 4.951870966380923,
     "rychlost_povelu_pomer": 0.38528862438191147,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     19.1632509347585,
-     21.397559403745213
+     19.78253321590224,
+     21.258449033408173
     ]
    },
    "serva 85 %": {
@@ -6947,15 +6947,15 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.04570833333333333,
-    "odchylka_max_mm": 24.303096333976928,
-    "odchylka_pri_dokonceni_mm": 10.657203259303042,
-    "naklon_max_deg": 4.816108612136624,
+    "na_mezi": 0.0524375,
+    "odchylka_max_mm": 25.506850774028432,
+    "odchylka_pri_dokonceni_mm": 11.250995095340617,
+    "naklon_max_deg": 4.732423878114287,
     "rychlost_povelu_pomer": 0.38528862438191147,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.296575698979066,
-     19.576479983034112
+     17.902901433422823,
+     19.40658151468879
     ]
    },
    "o 5 mm blíž": {
@@ -6964,17 +6964,18 @@
     "pad_s": null,
     "moment_max": 1.0,
     "moment_kloub": "Kotník · předozadní pohyb · P",
-    "na_mezi": 0.0069375,
-    "odchylka_max_mm": 27.768796265460626,
-    "odchylka_pri_dokonceni_mm": 15.40881018778206,
-    "naklon_max_deg": 4.995332044617353,
+    "na_mezi": 0.0074375,
+    "odchylka_max_mm": 28.856508305120574,
+    "odchylka_pri_dokonceni_mm": 15.873368370294735,
+    "naklon_max_deg": 4.99020455466926,
     "rychlost_povelu_pomer": 0.38528862438191147,
     "rychlost_povelu_kloub": "Koleno · P",
     "chodidla_na_schodu_N": [
-     17.295210261662994,
-     19.577844580763546
+     17.902270800939753,
+     19.40721032862467
     ]
    }
   }
- }
+ },
+ "simulace_hmotnost_kg": 3.8039
 }

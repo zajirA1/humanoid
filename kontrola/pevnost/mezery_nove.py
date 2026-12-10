@@ -1,6 +1,7 @@
 """Mezery mezi články s novými rámy – stejná metoda jako automatická kontrola (kontrola/prepocet.py: FCL, vzdálenosti sítí).
 
-python3 -I kontrola/pevnost/mezery_nove.py [--pohyb prelez|vse] [--bez-novych] [--krok 1] [--vynech 22] [--vystup soubor.json]
+python3 -I kontrola/pevnost/mezery_nove.py [--pohyb prelez|vse|<název>] [--bez-novych] [--krok 1] [--vynech 22] [--vystup soubor.json]
+    <název> = pohyb ze zdroj/pevnost/pohyby (např. zvedani-rukama-40): jeho polohy a navíc nejnižší díl mimo chodidla nad podlahou
 python3 -I kontrola/pevnost/mezery_nove.py --sousedni [--vystup soubor.json]
 python3 -I kontrola/pevnost/mezery_nove.py --vlastni [--vystup soubor.json]
 
@@ -184,8 +185,21 @@ def main():
         if x.vystup: Path(x.vystup).write_text(json.dumps(out, ensure_ascii=False, indent=1))
         return
     nove = [] if x.bez_novych else PR.nove_ramy(items, vynech=tuple(int(v) for v in x.vynech.split(',') if v))
-    G = skupiny(items)
+    G = skupiny(items); podlaha = None
+    soubor = ROOT / f'zdroj/pevnost/pohyby/{x.pohyb}.json.gz'
     if x.pohyb == 'prelez': W = svety_prelezu(data, x.krok); nazvy = None
+    elif x.pohyb != 'vse' and soubor.exists():   # jeden pohyb (q, rt) – mezery a nejnižší díl nad podlahou (bez chodidel), nové rámy včetně
+        d_ = json.load(gzip.open(soubor, 'rt')); Q = np.array(d_['q'], float)[::x.krok]; RT = d_['rt'][::x.krok]
+        W = svety_poloh(data, Q); nazvy = [x.pohyb] * len(W); Pm, Em = np.array(data['P']), np.array(data['E']); podlaha = (1e9, None, -1)
+        for i, (q, rt) in enumerate(zip(Q, RT)):
+            w = P.fk(list(q), rt, Pm, Em)
+            for (l, k), g in G.items():
+                if l in (7, 17): continue
+                R, t = w[l]
+                if float((g['corners'] @ R.T + t)[:, 2].min()) > podlaha[0]: continue
+                z = float((g['V'] @ R.T + t)[:, 2].min())
+                if z < podlaha[0]: podlaha = (z, [l, k], i)
+        print(f'nejnižší díl mimo chodidla {podlaha[0]:.1f} mm nad podlahou: {podlaha[1]} v poloze {podlaha[2]}', flush=True)
     else:   # všechny čisté pohyby stránky, přelez a klíčové polohy (přechody mezi nimi po 2°); zrcadlové polohy dávají stejné mezery
         S = PR.ciste(PR.sekvence(data)); nazvy = []; Q = []
         for n, q in S:
@@ -199,6 +213,8 @@ def main():
     print('nesousední články a kryty: poloh', len(W), 'nové rámy', nove, 'minimum', round(r[0][0], 2) if r else None, flush=True)
     for d, i, a_, b_ in r[:14]:
         if d < 11.5: print('  ', round(d, 2), 'mm', a_, b_, 'poloha', i, jm(i), flush=True)
-    if x.vystup: Path(x.vystup).write_text(json.dumps(dict(poloh=len(W), nove_ramy=nove, minimum_mm=r[0][0] if r else None, dvojice=out, jen_clanky=vyber), ensure_ascii=False, indent=1))
+    vys = dict(poloh=len(W), nove_ramy=nove, minimum_mm=r[0][0] if r else None, dvojice=out, jen_clanky=vyber)
+    if podlaha: vys['podlaha'] = dict(mm=podlaha[0], dil=podlaha[1], poloha=podlaha[2], krok=x.krok)
+    if x.vystup: Path(x.vystup).write_text(json.dumps(vys, ensure_ascii=False, indent=1))
 
 if __name__ == '__main__': main()

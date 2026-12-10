@@ -206,10 +206,16 @@ def main():
     a.add_argument('--jen-r16', action='store_true', help='jen MKP rámu R16 pro srovnání (zapíše ramy.json[L].r16)')
     a.add_argument('--rezerva', type=float, default=0.9, help='kroky na hrubé síti musí splnit meze × rezerva (jemná síť pak 1,0); menší = s větší rezervou')
     a.add_argument('--jen-pevnost', action='store_true', help='dorůstat jen do splnění pevnosti (tuhost se jen vykáže; nohy – rozhodnutí majitele 9. 12.)')
+    a.add_argument('--mez-posun', type=float, help='mez posunu osy dalšího kloubu na díl (mm) jen pro tento růst – paže: tuhost tak, aby dlaň splnila řetězec 3 mm (rozhodnutí majitele 10. 12.)')
+    a.add_argument('--mez-natoceni', type=float, help='mez natočení na díl (°) jen pro tento růst')
+    a.add_argument('--od-stl', action='store_true', help='začne z platného STL rámu (voxely) oříznutého do dnešního volného prostoru – když uložený výsledek chybí')
+    a.add_argument('--do-uchytu', action='store_true', help='dovolit nový materiál i do 1,6 mm od bodů zatížení (úchytů dalšího článku) – chování do 10. 12. 2026')
     a.add_argument('--odstup-blizke', type=float, default=PR.ODSTUP_BLIZKE, help='odstup nového materiálu od sousedních článků při návrhu (mm); větší, když přesná kontrola najde méně než 2 mm')
     a.add_argument('--odstup-daleke', type=float, default=PR.ODSTUP_DALEKE, help='odstup od nesousedních článků a krytů při návrhu (mm); u dlouhých řetězců (noha × paže) dává kvantování úhlů chybu několika mm')
     x = a.parse_args(); L = x.clanek; prac = Path(x.pracovni); prac.mkdir(parents=True, exist_ok=True)
     import trimesh
+    if x.mez_posun: K.MEZE['posun_mm'] = x.mez_posun          # kriteria.MEZE je společný slovník – platí i pro mkp.kriteria v tomto běhu
+    if x.mez_natoceni: K.MEZE['natoceni_deg'] = x.mez_natoceni
     data, items = PZ.nacti()
     ram = [it for it in items if it['frame'] and it['link'] == L][0]; telesa = PR.hlavni_telesa(ram['v'], ram['f'], min_objem=0.5)
     drobne = [t for t in PR.hlavni_telesa(ram['v'], ram['f'], min_objem=1e-4) if abs(t.volume) <= 0.5]
@@ -256,6 +262,14 @@ def main():
     volno = PR.volno2(vl, bl, da, H, lo, odstup_blizke=x.odstup_blizke, odstup_daleke=x.odstup_daleke) & ~pristup(items, L, lo, shape)
     if zakaz is not None:
         g = np.stack(np.meshgrid(*[lo[i] + H * np.arange(shape[i]) for i in range(3)], indexing='ij'), -1); volno &= ~zakaz(g)
+    if not x.do_uchytu:   # úchyty dalšího článku (body zatížení) bez nového materiálu: MKP bere jako úchyt uzly do 'vzd' od nich, nový materiál by úchyt
+        from scipy.spatial import cKDTree   # rozšířil mimo skutečný styk a zkreslil poddajnost (boční rameno 10. 12. 2026: záporná poddajnost, natočení 42°)
+        for sada_ in sady.values():
+            for G in sada_:
+                idx = np.argwhere(volno & ~r16); mez_ = G.get('vzd', 1.3) + 0.3
+                if not len(idx): continue
+                d_, _ = cKDTree(np.asarray(G['body'], float)).query(lo + H * idx, distance_upper_bound=mez_ + 1)
+                volno[tuple(idx[d_ < mez_].T)] = False; print(f'  u úchytu {G["nazev"]} zakázáno {int((d_ < mez_).sum()) * H ** 3 / 1000:.2f} cm³', flush=True)
     fz = prac / f'zakaz-{L}.npz'   # oblasti odebrané přesným ořezem (orez_presny.py) – znovu do nich nerůst
     if fz.exists():
         zk = np.load(fz)['zakaz']
@@ -265,7 +279,12 @@ def main():
     print(f'  u podlahy či schodu zakázáno {len(kand[u_zeme]) * H ** 3 / 1000:.1f} cm³', flush=True)
     print(f'  R16 {cm3(r16):.1f} cm³, volný prostor do 6 mm od rámu {cm3(volno & (ndimage.distance_transform_edt(~r16) * H <= 6)):.1f} cm³', flush=True)
     new = r16.copy(); rows = []; rez = x.rezerva; rez_p = x.rezerva; k = 0; overeni = None; prubeh = prac / f'prubeh-{L}.npz'
-    if x.od_vysledku and (prac / f'ram-{L}.npz').exists():   # vyjít z dřívějšího výsledku oříznutého do dnešního volného prostoru (zpřísněná pravidla, nové sousední rámy)
+    if x.od_stl:   # platné STL rámu → voxely (stejná mřížka) jako dřívější výsledek
+        stl = sorted(PR.TISK.glob(f'ram-{L:02d}-l-etapa*.stl' if L not in STRED else f'ram-{L:02d}-etapa*.stl'), key=lambda p_: int(p_.stem.split('etapa')[1]))[-1]
+        ms_ = trimesh.load(stl); stare = PR.voxelizuj(ms_.vertices, ms_.faces, lo - PR.POSUN, shape, H) > 0
+        new = r16 | (stare & volno); lab, n = ndimage.label(new); new = lab == lab[tuple(np.argwhere(r16)[0])]
+        print(f'  ze {stl.name}: {cm3(stare):.1f} cm³, zůstává {cm3(new):.1f} cm³ (oříznuto {cm3(stare & ~new):.2f} cm³)', flush=True)
+    elif x.od_vysledku and (prac / f'ram-{L}.npz').exists():   # vyjít z dřívějšího výsledku oříznutého do dnešního volného prostoru (zpřísněná pravidla, nové sousední rámy)
         z = np.load(prac / f'ram-{L}.npz'); assert np.allclose(z['lo'], lo) and z['new'].shape == r16.shape
         stare = z['new']; new = r16 | (stare & volno); lab, n = ndimage.label(new); new = lab == lab[tuple(np.argwhere(r16)[0])]
         print(f'  z dřívějšího výsledku {cm3(stare):.1f} cm³ zůstává {cm3(new):.1f} cm³ (oříznuto {cm3(stare & ~new):.2f} cm³)', flush=True)
@@ -306,7 +325,7 @@ def main():
     vysledna, jak = sjednot(telesa + drobne, new, r16, lo)
     hotovo = bool(overeni and overeni['splneno'])
     out = dict(ram=ram['key'], objem_r16_cm3=cm3(r16), hmotnost_r16_g=hmotnost_tisku(r16), objem_cm3=float(vysledna.volume / 1000), hmotnost_g=hmotnost_tisku(new),
-               kroky=rows, overeni=overeni, splneno=hotovo, sit=jak, vodotesny=bool(vysledna.is_watertight), kriterium='pevnost' if x.jen_pevnost else 'pevnost a tuhost',
+               kroky=rows, overeni=overeni, splneno=hotovo, sit=jak, vodotesny=bool(vysledna.is_watertight), kriterium='pevnost' if x.jen_pevnost else ('pevnost a tuhost' + (f' (posun ≤ {K.MEZE["posun_mm"]:g} mm, natočení ≤ {K.MEZE["natoceni_deg"]:g}° – řetězec dlaně)' if x.mez_posun or x.mez_natoceni else '')),
                zatizeni={n: {kk: (vv if not isinstance(vv, np.ndarray) else vv.tolist()) for kk, vv in g['Z'].items()} for sada in sady.values() for g in sada for n in [g['nazev']]})
     print(L, 'výsledek:', jak, f'{out["objem_cm3"]:.1f} cm³ (R16 {out["objem_r16_cm3"]:.1f}), tisk {out["hmotnost_g"]:.0f} g (R16 {out["hmotnost_r16_g"]:.0f} g)', 'SPLNĚNO' if hotovo else 'NESPLNĚNO', flush=True)
     vysledna.export(prac / f'ram-{L:02d}.stl')
@@ -314,6 +333,7 @@ def main():
     if not x.bez_zapisu:
         zapis_stl(vysledna, L, x.etapa)
         f = Path(x.vystup); R = json.loads(f.read_text()) if f.exists() else {}
+        if 'r16' in R.get(str(L), {}): out['r16'] = R[str(L)]['r16']   # srovnání s R16 (--jen-r16) růst nepřepisuje
         R[str(L)] = out; f.write_text(json.dumps(R, ensure_ascii=False, indent=1))
 
 if __name__ == '__main__': main()
