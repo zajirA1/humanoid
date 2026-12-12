@@ -21,7 +21,7 @@ function vytvorPanelProudu() {
   function dynamicProfile(key) {
     if (decoded.has(key)) return decoded.get(key);
     const node = $('proudy-data-' + key);
-    if (!node) return null;
+    if (!node || (node.dataset.revize || 'R16') !== r14Rev) return null;
     const bytes = inflate(bin(node.textContent.trim()), Number(node.dataset.length));
     const record = JSON.parse(new TextDecoder().decode(bytes));
     decoded.set(key, record);
@@ -39,10 +39,10 @@ function vytvorPanelProudu() {
   function prepare() {
     const motion = info(), schedule = currentSchedule(), share = Number(split.value);
     const climb = mode === 'climb', walking = mode === 'walk', stairs = mode === 'stairs';
-    const unavailable = !r9IsActive() || r14Rev !== 'R16' || r14View || r14Has();
+    const unavailable = !r9IsActive() || !['R16', 'R17'].includes(r14Rev) || r14View || r14Has();
     const scene = {motion, schedule, share, values: [], peaks: Array(24).fill(null)};
-    if (unavailable || (stairs && !r9Loads.legacy['s' + height]?.statics)) {
-      scene.note = 'Pro tuto geometrii nebo archivní sestavu nejsou ověřené momenty pro osazení R16.';
+    if (unavailable || (stairs && r14Rev === 'R17') || (stairs && !r9Loads.legacy['s' + height]?.statics)) {
+      scene.note = 'Pro tuto sestavu a pohyb chybí odpovídající časový průběh momentů.';
       return scene;
     }
     const gate = climb ? r11StairGateStatus() : null;
@@ -110,8 +110,9 @@ function vytvorPanelProudu() {
         : climb ? 'Změněná výška schodu · kvazistatický odhad z přepočtených momentů jednotlivých poloh.'
         : 'Kvazistatický odhad z tíhy a opěrných reakcí v každé poloze. Převod na proud zohledňuje rychlost kloubů. U této úlohy chybí synchronní dynamické momenty.';
     }
+    if (mode === 'pickup' && r14Rev === 'R17') scene.note += ' Při nesení je zahrnut i odhad sevření třením při μ = 0,5 a rameni 45 mm. Překročení pracovní meze znamená riziko prokluzu.';
     if (gate?.fault || (walking && r11WearBlocked())) scene.note += ' Rozsah je omezen blokací pohybu.';
-    if (mode === 'pickup' && r11PickupGateStatus().blocked) scene.note += ' Zdvih je zablokovaný. Výpočet zachycuje pokus o úchop bez převzetí váhy předmětu.';
+    if (mode === 'pickup' && r14Rev !== 'R17' && r11PickupGateStatus().blocked) scene.note += ' Zdvih je zablokovaný. Výpočet zachycuje pokus o úchop bez převzetí váhy předmětu.';
     return scene;
   }
 
@@ -224,7 +225,7 @@ function vytvorPanelProudu() {
     if (document.documentElement.dataset.ready !== 'true') return;
     const controls=['r8Assembly','r10Ballast','r10Direction','r10TurnAngle','r10Object','r10Hands','r10Surface','r10Mass','r11GripError','r11StairGap','r11LegWear'];
     const key=[mode,gaitKey,height,tempoMenu.value,r14Ver,r14Dh,r14View?.rev,split.value,
-      $('r11GripSignal').checked,$('r11StairFault').checked,...controls.map(id=>$(id).value)].join('|');
+      $('r11GripSignal').checked,$('r11StairFault').checked,$('r17ZvVyska')?.value,$('r17ZvRuce')?.value,...controls.map(id=>$(id).value)].join('|');
     if (active?.key!==key) {
       clearTimeout(timer);
       active=prepare(); active.key=key;

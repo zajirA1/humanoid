@@ -1,13 +1,15 @@
 # Humanoid – simulátor robota Emil H22
 
-Soukromý prohlížeč a simulátor humanoida Emil H22. Vše se počítá v prohlížeči, server jen po přihlášení
+Soukromý prohlížeč a simulátor humanoida Emil H22. Přehrávání a interaktivní odhady běží v prohlížeči. Výsledky fyzikálních rozborů jsou předpočítané. Server po přihlášení
 vydá jeden soubor. Běží na Hetzner Webhostingu (bez SSH), cílová adresa `robot.caribhaus.com`.
 
-Číslování: **aplikace** a **revize robota** zvlášť. Aktuálně aplikace 0.10.0 · robot H22 R16 (R15 + ramena předozadně posunutá o 26,5 mm dovnitř k trupu). 0.8: **rám se sám přizpůsobí posunu serva** (`kontrola/ram.py`, v prohlížeči `r14RamDeform`, i v kontrole a exportu 3MF) – u R16 tím zmizel průnik serva do rámu trupu. 0.7: rozpis mezer po dílech a kontrola posunutých serv vůči vlastnímu rámu (`kontrola/rozpis.py`, jen varování), směr posunu ven/dovnitř v panelu, export 3MF s posunutými servy a visícími díly, seznam přepočtů i z GitHubu; 0.6 = R16; 0.5 (audit: výška schodu v modelu, historie revizí, zpět/vpřed a uložení úprav, oznámení, úchyty v 3MF, lehčí stránka – data Konda až při otevření, mobil); dříve 0.4 (stránka převedená na R15, číslo verze v záhlaví), 0.3 (přepočet úpravy v GitHubu), 0.2 · robot H22 R15 (přelez schodu 21 cm s vyrovnanějšími oporami a přizpůsobením výšce; vychází z R13) + R14 (úprava kloubů v modelu).
+Číslování: **aplikace** a **revize robota** zvlášť. Aktuálně aplikace **0.24.0 · H22 R17** a model ETA V3.1. [Audit serv, výtisků a zkušební úpravy R18](zdroj/audit/README.md) zahrnují výsledky, omezení a postup sestavení. Geometrie R17 a návrhy R18 čekají na ověření prototypem.
+
+Historie aplikace 0.10.0 · robot H22 R16 (R15 + ramena předozadně posunutá o 26,5 mm dovnitř k trupu). 0.8: **rám se sám přizpůsobí posunu serva** (`kontrola/ram.py`, v prohlížeči `r14RamDeform`, i v kontrole a exportu 3MF) – u R16 tím zmizel průnik serva do rámu trupu. 0.7: rozpis mezer po dílech a kontrola posunutých serv vůči vlastnímu rámu (`kontrola/rozpis.py`, jen varování), směr posunu ven/dovnitř v panelu, export 3MF s posunutými servy a visícími díly, seznam přepočtů i z GitHubu; 0.6 = R16; 0.5 (audit: výška schodu v modelu, historie revizí, zpět/vpřed a uložení úprav, oznámení, úchyty v 3MF, lehčí stránka – data Konda až při otevření, mobil); dříve 0.4 (stránka převedená na R15, číslo verze v záhlaví), 0.3 (přepočet úpravy v GitHubu), 0.2 · robot H22 R15 (přelez schodu 21 cm s vyrovnanějšími oporami a přizpůsobením výšce; vychází z R13) + R14 (úprava kloubů v modelu).
 
 | Složka | Co v ní je |
 |---|---|
-| `web/` | přesně to, co je na serveru: přihlášení (`index.php`), simulátor (`app/emil-h22.html`), zákazy |
+| `web/` | soubory pro nasazení: přihlášení (`index.php`), simulátor (`app/emil-h22.html`), zákazy |
 | `zdroj/uprava-kloubu/` | zdroj úpravy kloubů (R14): výpočetní jádro, ovládání, data a skript, který je vloží do stránky |
 | `zdroj/r15/` | převod stránky na R15: hotový pohyb, statika, dynamika, oddíl R15 a texty |
 | `zdroj/revize/` | nástroj Nová revize (`nova_revize.py`) a podklady revizí vzniklých z úprav kloubů (`R16/`, …) |

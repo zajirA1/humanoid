@@ -58,7 +58,7 @@ if(gl){
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
 }
 let width,height,dpr;
-function fit(){width=stage.clientWidth;height=stage.clientHeight;aspect=width/height;dpr=Math.min(window.devicePixelRatio||1,2);
+function fit(){if(!stage.clientWidth || !stage.clientHeight)return;width=stage.clientWidth;height=stage.clientHeight;aspect=width/height;dpr=Math.min(window.devicePixelRatio||1,2);
  for(const c of [canvas,ground]){c.width=Math.round(width*dpr);c.height=Math.round(height*dpr);}
  g.setTransform(dpr,0,0,dpr,0,0);if(gl)gl.viewport(0,0,canvas.width,canvas.height);render();}
 function project(p){const v=sub(p,eye),z=dot(v,basis[2]),k=height*Math.min(1,aspect/.90)/(2*Math.tan(16*rg)*z);return [width/2+dot(v,basis[0])*k,height/2-dot(v,basis[1])*k,z];}
@@ -67,11 +67,11 @@ function fill(pts,col){g.beginPath();pts.map(project).forEach(([x,y],i)=>i?g.lin
 let own=[],seq='demo',editing=false,manual=null,currentTime=0,playing=false,scale=1,showPath=false,selected=-1,lastStamp=0,lastUI=0;
 const active=()=>presets[seq]?.frames||own;
 function drawFloor(fs){g.clearRect(0,0,width,height);
- for(let i=-6;i<=6;i++){stroke([[i*.075,0,-.45],[i*.075,0,.45]],'#d3ddd2');stroke([[-.45,0,i*.075],[.45,0,i*.075]],'#d3ddd2');}
- fill(Array.from({length:65},(_,i)=>[.18*Math.cos(i*Math.PI/32),.001,.177*Math.sin(i*Math.PI/32)]),'rgba(54,72,64,.10)');
+ for(let i=-6;i<=6;i++){stroke([[i*.075,0,-.45],[i*.075,0,.45]],'rgba(125,170,192,.18)');stroke([[-.45,0,i*.075],[.45,0,i*.075]],'rgba(125,170,192,.18)');}
+ fill(Array.from({length:65},(_,i)=>[.18*Math.cos(i*Math.PI/32),.001,.177*Math.sin(i*Math.PI/32)]),'rgba(0,0,0,.32)');
  function circle(p,rad,col){stroke(Array.from({length:49},(_,i)=>[p[0]+rad*Math.cos(i*Math.PI/24),p[1],p[2]+rad*Math.sin(i*Math.PI/24)]),col,1.5);}
- circle([start[0]/1000,.001,start[2]/1000],.025,'#ba8e55');
- if(showPath&&fs.length>1){g.setLineDash([4,4]);const end=fs.at(-1).t_s;stroke(Array.from({length:160},(_,i)=>mul(arm(sample(fs,end*i/159)).tip,.001)),'#287b6a',1.8);g.setLineDash([]);}
+ circle([start[0]/1000,.001,start[2]/1000],.025,'#ffd390');
+ if(showPath&&fs.length>1){g.setLineDash([4,4]);const end=fs.at(-1).t_s;stroke(Array.from({length:160},(_,i)=>mul(arm(sample(fs,end*i/159)).tip,.001)),'#55e1c4',1.8);g.setLineDash([]);}
 }
 function drawMeshes(w){
  if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(ul.vp,false,vp);

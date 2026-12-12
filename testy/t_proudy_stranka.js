@@ -17,7 +17,7 @@ async function proverStranku() {
     const chyby = [];
     page.on('pageerror', e => chyby.push(String(e)));
     await page.goto(pathToFileURL(path.resolve(soubor)).href, {timeout: 90000});
-    await page.waitForSelector('html[data-ready="true"]');
+    await page.waitForSelector('html.h-ready[data-ready="true"]');
     const slider = page.locator('#slider');
 
     async function rezim(hodnota) {
@@ -66,6 +66,10 @@ async function proverStranku() {
       const prostredni = Math.floor(konec * .43);
       await snimek(prostredni);
       const v = await proudy();
+      if (rez === 'stairs') {
+        assert.deepEqual([v.ft,v.xl,v.w],[null,null,null], 'Staré průběhy proudu se nesmějí vydávat za údaje pro R17');
+        continue;
+      }
       overSoucet(v);
       const souhrn = page.locator('#proudy-spicka[data-value]');
       await souhrn.waitFor({state: 'attached', timeout: 90000});
@@ -75,6 +79,7 @@ async function proverStranku() {
 
     await rezim('climb');
     const tempo = page.locator('#h22Tempo');
+    await tempo.evaluate(el=>el.closest('details').open=true);
     await tempo.selectOption('vybrany');
     await snimek(250);
     const rychlost1 = await proudy();
@@ -82,18 +87,13 @@ async function proverStranku() {
     await page.locator('#speed').selectOption('10');
     await snimek(250);
     assert.deepEqual(await proudy(), rychlost1, 'Rychlost prohlížení mění výsledky téhož povelu');
-    await tempo.selectOption('rychly_210');
+    await tempo.selectOption('reference');
     await snimek(250);
-    const rychlyPohyb = await proudy();
-    overSoucet(rychlyPohyb);
-    assert.notEqual(rychlyPohyb.ft, rychlost1.ft, 'Dvě různá fyzická tempa mají totožný výsledek');
+    const pomalejsi = await proudy();
+    overSoucet(pomalejsi);
+    assert.notEqual(pomalejsi.ft, rychlost1.ft, 'Dvě různá fyzická tempa mají totožný výsledek');
     await snimek(1140);
-    overSoucet(await proudy()); // 18,50 s je platný koncový vzorek dokončeného přelezu.
-    await tempo.selectOption('cil_10_s');
-    await snimek(1140);
-    const konecPadu = await proudy();
-    assert.deepEqual([konecPadu.ft, konecPadu.xl, konecPadu.w], [null, null, null],
-      'Nulová výplň za koncem fyzikálního záznamu musí zůstat bez údaje o proudu');
+    overSoucet(await proudy()); // 190 s, poslední synchronní vzorek.
     await tempo.selectOption('vybrany');
     await snimek(250);
     overSoucet(await proudy());
@@ -118,6 +118,7 @@ async function proverStranku() {
     await vysledek.waitFor({state: 'attached', timeout: 90000});
     assert.ok(Math.abs(Number(await vysledek.getAttribute('data-value')) - spicka) < .000001);
     assert.ok(Math.abs(Number(await vysledek.getAttribute('data-time')) - cas) < .000001);
+    await page.locator('#h-primary-tab-1').click();
     const kanal = page.locator('#proudy-kanal');
     assert.equal(await kanal.locator('option').count(), 32); // 2 napětí + 6 větví + 24 jednotlivých serv
     const cary = new Set();
@@ -129,11 +130,16 @@ async function proverStranku() {
       cary.add(await page.locator('#proudy-graf .proudy-krivka').getAttribute('d'));
     }
     assert.equal(cary.size, 3, 'Přepínání grafu musí změnit kresbu');
-    assert.ok(await page.locator('#proudy-serv').evaluate(el => {
-      const lista = document.getElementById('slider').closest('.playbar');
-      const vedle = lista.nextElementSibling;
-      return vedle === el || (vedle.id === 'h22TempoControls' && vedle.nextElementSibling === el);
-    }));
+    assert.ok(await page.locator('#serva #proudy-serv').isVisible());
+    await page.locator('#h-profile').selectOption('schody-150');
+    assert.match(await page.locator('#serva .h-audit').innerText(),/123[,.]38/);
+    await page.locator('#h-profile').selectOption('prelez-40');
+    assert.equal(await page.locator('#serva .h-row').count(),22);
+    await page.locator('#serva .h-shortcuts button').first().click();
+    assert.equal(await page.locator('#h-loadcase').inputValue(),'prelez-40');
+    await page.locator('#pevnost-dilu .h-find').fill('stehenní');
+    assert.equal(await page.locator('#pevnost-dilu .h-audit > div:last-child .h-row').count(),2);
+    await page.locator('#h-primary-tab-1').click();
     await page.setViewportSize({width: 390, height: 844});
     await page.locator('#proudy-detail summary').click();
     await page.locator('#proudy-podil').selectOption('0.5');
@@ -149,6 +155,54 @@ async function proverStranku() {
     assert.ok(sirka.panel <= sirka.okno + 1, JSON.stringify(sirka));
     assert.equal(await page.locator('#proudy-graf').count(), 1);
     assert.equal(await page.locator('#proudy-spicka').count(), 1);
+    for (const width of [360, 768, 1210]) {
+      await page.setViewportSize({width,height:840});
+      for(let i=0;i<5;i++){
+        await page.locator('#h-primary-tab-'+i).click();
+        const sizes=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
+        assert.ok(sizes[1]<=sizes[0]+1, 'Přetečení záložky '+i+' při šířce '+width+' · '+sizes.join('/'));
+        assert.equal(await page.locator('.h-page:visible').count(),1);
+      }
+    }
+    await page.locator('#h-primary-tab-3').click();
+    await page.locator('#tisk .h-find').fill('steh');
+    assert.ok(await page.locator('#tisk tbody tr:visible').count()>0);
+    const lokalni=await page.locator('#tisk a[href*="tisk/pevnost"]').evaluateAll(links=>links.map(a=>a.href));
+    assert.ok(lokalni.length>=58,lokalni.length);
+    for(const url of lokalni) assert.ok(require('node:fs').existsSync(new URL(url)),url);
+    await page.locator('#h-primary-tab-0').click();
+    await rezim('pickup');
+    const change=async(key,value)=>page.locator('#'+key).evaluate((el,val)=>{
+      el.value=val;
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    },value);
+    await change('r17ZvVyska','40');
+    await change('r10Mass','250');
+    await change('r17ZvRuce','right');
+    assert.match(await page.locator('#r10Result').textContent(),/106[,.]1 %/);
+    await page.locator('#simulace').getByText('Výpočet pro tento úkon',{exact:true}).click();
+    assert.equal(await page.locator('#h-profile').inputValue(),'zvedani-40-250-prava');
+    assert.match(await page.locator('#serva .h-audit').innerText(),/přetížení/);
+    await page.locator('#h-primary-tab-0').click();
+    await change('r17ZvRuce','both');
+    await change('r10Mass','225');
+    assert.match(await page.locator('#r10Result').textContent(),/chybí přesná/);
+    await page.locator('#simulace').getByText('Výpočet pro tento úkon',{exact:true}).click();
+    assert.match(await page.locator('#serva .h-audit').innerText(),/nemá vlastní výpočet/);
+    await page.locator('#h-primary-tab-0').click();
+    await rezim('climb');
+    await snimek(0);
+    await page.locator('#speed').selectOption('1');
+    await page.locator('#play').click();
+    await page.waitForFunction(()=>Number(document.getElementById('slider').value)>0,null,{timeout:5000});
+    await page.locator('#h-primary-tab-2').click();
+    assert.equal(await page.locator('#play').textContent(),'Přehrát');
+    await page.locator('#h-primary-tab-0').click();
+    await page.locator('#r16PartCatalog').click();
+    assert.ok(await page.locator('#r16PartDialog').isVisible());
+    await page.keyboard.press('Escape');
+    console.log('Záložky, tiskové soubory, úchop, přehrávání a katalog dílů v pořádku.');
     assert.deepEqual(chyby, []);
   } finally {
     await browser.close();

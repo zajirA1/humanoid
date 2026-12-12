@@ -68,14 +68,29 @@ function r17ZvKresli(cmd,a){   // krabice s madlem pro každou ruku: tělo pod �
   cmd.push(form('box',at(c[0],c[1],c[2],10,30,8),hcol));
   cmd.push(form('box',at(c[0],c[1]-12,b[2]+top+post/2,8,6,post),hcol),form('box',at(c[0],c[1]+12,b[2]+top+post/2,8,6,post),hcol));
   if(Math.abs(c[0]-cx)>wx/2)cmd.push(form('box',at((c[0]+cx+s*wx/2)/2,c[1]-15,b[2]+top-3,Math.abs(c[0]-cx)-wx/2+8,20,6),col))}}
-function r17ZvVerdikt(o){const L=r17Zved.vysledky.filter(r=>r[0]===o.v&&r[1]===o.r).sort((x,y)=>x[2]-y[2]),m=r17Zved.meze;
- const r=L.find(r=>r[2]>=o.g-1e-9);if(!r)return {text:'nad '+fmt(L.length?L[L.length-1][2]:0,0)+' g simulace nezkoušela',zle:true};
- const ok=r[3]&&r[4]<=m.na_mezi&&r[5]<m.naklon_deg,kde=(r[2]>o.g+1e-9?'ověřeno pro '+fmt(r[2],0)+' g · ':'');
- return {text:kde+(ok?'zvládne':r[3]?'dokončí, ale serva jsou na mezi '+fmt(100*r[4],1)+' % času (mez 2 %)':'pád v '+fmt(r[6]??0,1)+' s')+(r[7]?' · '+r[7]:''),zle:!ok}}
+function r17ZvVerdikt(o) {
+  const zaznam = r17Zved.vysledky.find(r => r[0] === o.v && r[1] === o.r && r[2] === o.g);
+  if (+$('r10Ballast').value || r14Has() || r14View) {
+    return {text:'Změněná sestava nebo zátěž na zádech. Chybí dynamická zkouška.', zle:true};
+  }
+  if (!zaznam) return {text:'Pro tuto hmotnost a úchop chybí přesná dynamická zkouška.', zle:true};
+  const [, , , dokoncil, podil, naklon, pad, usek] = zaznam;
+  const meze = r17Zved.meze;
+  if (!dokoncil) return {text:'Pád v čase ' + fmt(pad, 1) + ' s', zle:true};
+  const vady = [];
+  if (podil > meze.na_mezi) vady.push('serva na mezi ' + fmt(100 * podil, 1) + ' % času');
+  if (naklon >= meze.naklon_deg) vady.push('náklon ' + fmt(naklon, 1) + '°');
+  const stav = vady.length ? 'Mimo meze · ' + vady.join(', ') : 'V mezích simulace';
+  return {text:stav + ' · ' + usek + '. Úchop vyžaduje samostatnou zkoušku.', zle:vady.length > 0};
+}
 function r17ZvPanel(out,a){const o=r17ZvVolba(),v=r17ZvVerdikt(o);
  r10Metric(out,'Úchop','Čelisti bez nástavců, '+(o.r==='both'?'každá ruka za své madlo':'pravá ruka za madlo')+' ve výšce '+fmt(a.payload.vyska,0)+' mm');
- r10Metric(out,'Simulace MuJoCo (etapa 7)',v.text,v.zle);
- r10Metric(out,'Pohyb',(o.g>r17Zved.lehke_do_g?'pro předmět nad '+r17Zved.lehke_do_g+' g (lineární ohyb, kyčle se nepřetíží)':'pro lehký předmět (kyčle vedou ohyb, těžiště nad chodidly)'))}
+ const pocet = o.r === 'both' ? 2 : 1;
+ const moment = o.g / 1000 * 9.80665 * .045 / (2 * .5 * pocet);
+ const zatizeni = moment / .104;
+ r10Metric(out,'Sevření třením',fmt(moment,3)+' N·m na čelist · '+fmt(100*zatizeni,1)+' % pracovní meze XL330 při μ = 0,5 a rameni 45 mm. '+(zatizeni>1?'Překročeno. Sniž hmotnost nebo použij tvarové zachycení.':'Statický odhad bez rezervy na zrychlení.'),zatizeni>1);
+ r10Metric(out,'Dynamika těla · etapa 7',v.text,v.zle);
+ r10Metric(out,'Pohyb',(o.g>r17Zved.lehke_do_g?'pro předmět nad '+r17Zved.lehke_do_g+' g (lineární ohyb)':'pro lehký předmět (kyčle vedou ohyb, těžiště nad chodidly)'))}
 function r17ZvUI(){const on=mode==='pickup'&&r9IsActive(),m=$('r10Mass');
  for(const id of ['r10Object','r10Hands','r11GripError','r11GripSignal']){const l=$(id)?.closest('label');if(l&&l.hidden!==on)l.hidden=on}
  const s=$('r10SurfaceLabel');if(s&&s.hidden!==on)s.hidden=on;

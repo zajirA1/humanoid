@@ -9,7 +9,7 @@ def sestav():
     sablona = (src / "rozhrani.html").read_text(encoding="utf-8")
     styl = (src / "styl.css").read_text(encoding="utf-8")
     scenar = "\n".join((src / soubor).read_text(encoding="utf-8")
-                        for soubor in ("pohyb.js", "vykresleni.js", "stereo.js", "ovladani.js"))
+                        for soubor in ("pohyb.js", "vykresleni.js", "stereo.js", "ovladani.js", "zatizeni.js", "zalozky.js"))
     glb = base64.b64encode((src / "Emil-V3.1.glb").read_bytes()).decode("ascii")
     html = sablona.replace("/* VLOZ_STYL */", styl)
     html += f'<script type="application/octet-stream" id="model">{glb}</script>\n'

@@ -12,7 +12,13 @@ PETG = dict(
 REZERVA_PROVOZ = 3.0
 REZERVA_MEZNI = 1.5
 FAKTOR_PROVOZ = 1.5               # na špičky ze simulace
-FAKTOR_BLOKOVANI = 3.0            # blokovací / jmenovitý moment serv STS (30/10 kg·cm, 50/16 kg·cm)
+FAKTOR_BLOKOVANI = 3.0            # historický odhad R16 pro hodnot(), pouze STS3215
+# Pro zatížení úchytu rozhoduje fyzický moment, nikoli limit regulátoru
+# ani jmenovitá zatížitelnost dvojice při nerovnoměrném dělení momentu.
+STALL_3215 = 30 * 0.0980665       # 12 V, N·m
+STALL_3250 = 50 * 0.0980665       # C002, 12 V, N·m
+STALL_XL330 = 0.52                # M288, 5 V, N·m
+STALL_DVOJICE = 2 * STALL_3250    # souběžné zablokování, bez omezení proudu
 
 MEZE = dict(
     provoz_vm=PETG['pevnost_vrstvy_MPa'] / REZERVA_PROVOZ,     # 13,3 MPa

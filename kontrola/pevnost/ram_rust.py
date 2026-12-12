@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontr
 import prepocet as P, kriteria as K
 import paze as PZ, prostor as PR, mkp as MK
 H = 0.5
-STALL15 = 3 * 0.980665; STALL50 = 3 * 1.569064
+STALL15 = K.STALL_3215
+STALL50 = K.STALL_3250
 FAK = dict(provoz=(1.5, 1.5), mezni=(1.5, 1.5))
 
 def body(items, L, klic, owner=None, strana=1):
@@ -80,16 +81,16 @@ def vlastni_body(items, L, owner):
 # nejhorší ze všech úkolů (zdroj/pevnost/ukoly/obalka.json, horší strana): F N, Mb N·m, Mx N·m; stall = blokovací moment serva v ose kloubu
 # Mb_mezni = největší blokovací moment serv dál v řetězci, jejichž osa není s osou zatěžujícího kloubu rovnoběžná (jde úchytem jako ohyb)
 NOHY = {
-    2: dict(nazev='Kyčel · boční náklon', Z=dict(F=40.12, Mb=1.472, Mx=1.933, stall=3 * 2.24152, Mb_mezni=STALL50)),   # předozadní kyčel, koleno
+    2: dict(nazev='Kyčel · boční náklon', Z=dict(F=40.12, Mb=1.472, Mx=1.933, stall=K.STALL_DVOJICE, Mb_mezni=STALL50)),   # předozadní kyčel, koleno
     3: dict(nazev='Kyčel · předozadní pohyb', Z=dict(F=43.76, Mb=1.786, Mx=1.600, stall=STALL50, Mb_mezni=STALL15)),   # boční kotník
     4: dict(nazev='Koleno', Z=dict(F=48.56, Mb=1.830, Mx=1.569, stall=STALL50, Mb_mezni=STALL15)),
     5: dict(nazev='Kotník · předozadní pohyb', Z=dict(F=53.01, Mb=2.203, Mx=1.604, stall=STALL50, Mb_mezni=STALL15)),
     6: dict(nazev='Kotník · boční náklon', Z=dict(F=56.26, Mb=2.983, Mx=2.021, stall=STALL15)),
     7: dict(nazev='chodidlo na podlaze', Z=dict(F=56.26, Mb=2.983, Mx=2.021, stall=STALL15)),
 }
-MB_MEZNI = {8: STALL15, 9: 3 * 0.104 * 5 / 3}   # rám 8: blokovací moment lokte; rám 9: servo prstu XL330 (0,52 N·m při 5 V)
+MB_MEZNI = {8: STALL15, 9: K.STALL_XL330}
 KRK = {
-    0: dict(nazev='Předklon hlavy', Z=dict(F=1.96 * 3, Mb=0.046 * 3, Mx=0.082 * 3, stall=3 * 0.104)),   # hlava 0,1 kg; úkoly ×3 (ráz při chůzi a vstávání)
+    0: dict(nazev='Předklon hlavy', Z=dict(F=1.96 * 3, Mb=0.046 * 3, Mx=0.082 * 3, stall=K.STALL_XL330)),   # hlava 0,1 kg; úkoly ×3 (ráz při chůzi a vstávání)
     1: dict(nazev='temeno hlavy (pád)', Z=dict(F=30.0, Mb=0.0, Mx=0.0, stall=0.0)),
 }
 

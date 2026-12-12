@@ -82,7 +82,7 @@ function markPoint(ctx,p) {
 }
 let previewStamp=0;
 function simulatedStereo(q,payload,force=false) {
-    if(!$('stereoPanel').open || $('stereoMode').value!=='model') return;
+    if($('stereoPanel').hidden || $('stereoMode').value!=='model') return;
     const now=performance.now();
     if(!force && playing && now-previewStamp<180) return;
     previewStamp=now;
@@ -161,14 +161,17 @@ for(const side of stereoViews) {
 function changeStereo() {
     const real=$('stereoMode').value==='real';
     $('realPane').hidden=!real;$('simPane').hidden=real;
-    if(real) realResult();
+    if(real) {
+        stop();
+        realResult();
+    }
     else if(width) render();
 }
-$('stereoMode').onchange=changeStereo;$('stereoPanel').ontoggle=changeStereo;
+$('stereoMode').onchange=changeStereo;
 $('stereoTarget').onchange=()=>render();$('stereoRange').oninput=()=>render();
 $('realFocal').oninput=$('realBaseline').oninput=realResult;
 $('stereoParam').textContent='Rozteč optických středů '+numberCs(stereoRig.baseline_mm)+' mm · sklon '+numberCs(stereoRig.pitch_down_deg)+'° dolů · virtuální ohnisko '+exampleFocal+' px při 1280 × 720.';
-$('openStereo').addEventListener('click',()=>{$('stereoPanel').open=true;});
+
 let showLaser=false;
 $('laser').onclick=()=>{
     showLaser=!showLaser;$('laser').setAttribute('aria-pressed',String(showLaser));ui();render();

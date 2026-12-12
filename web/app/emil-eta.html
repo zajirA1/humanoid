@@ -1,120 +1,203 @@
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Emil ETA · talíř a stereokamery V3.1</title>
-<style>
-:root{--ink:#192d31;--sub:#53666a;--paper:#f5f6f0;--edge:#cbd4cd;--red:#b6372d;--green:#176251}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe UI",Arial,sans-serif}
-header,main{max-width:1500px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 32px 17px;gap:20px}
-header h1{font-size:clamp(24px,3vw,39px);letter-spacing:-.04em;margin:0}
-header h1 span{color:#6c7d77;font-weight:400}
-header small{display:block;color:var(--sub)}
-button,select,.file{font:inherit;color:var(--ink);padding:8px 12px;border:1px solid #b9c5bd;border-radius:6px;background:#fff;cursor:pointer}
-button:hover,.file:hover,select:hover{background:#edf2ec}
-button:focus-visible,select:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #288370;outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
-.primary{background:var(--green);color:white;border-color:var(--green)}
-.primary:hover{background:#104a3b}
-.sub{color:var(--sub)}
-main{padding:0 32px 24px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 343px;gap:14px}
-.scene,.panel,.transport{background:#fff;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
-.stage{position:relative;height:clamp(430px,58vh,690px);background:radial-gradient(ellipse at 52% 39%,#fcfcf6,#e6ebe3 92%);touch-action:none}
-.stage canvas{position:absolute;width:100%;height:100%;display:block}
-.stagehead{position:absolute;left:17px;top:16px;font-weight:650;font-size:15px;pointer-events:none}
-.stagehead small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:2px}
-.views{position:absolute;right:12px;top:12px;display:flex;gap:3px}
-.views button{font-size:12px;background:#fafbf7ed;padding:5px 8px}
-.views button[aria-pressed=true]{background:#dce8e0;border-color:#729687}
-.legend{position:absolute;bottom:8px;left:12px;font-size:11px;color:#486158;pointer-events:none;background:#f5f7efcc;border-radius:4px;padding:4px 7px}
-.strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--edge);font-size:13px}
-.coords{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
-.panel{padding:17px 20px;display:flex;flex-direction:column;gap:10px}
-.panel h2,.transport h2{font-size:17px;margin:0}
-.tabs{display:flex;border-bottom:1px solid var(--edge);gap:6px}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:6px 3px;margin-right:12px}
-.tabs button[aria-selected=true]{border-color:var(--green);font-weight:650;color:var(--green)}
-.slider .line{display:flex;justify-content:space-between;align-items:center;font-size:14px}
-.slider output{font:600 14px Consolas,monospace}
-.slider input{margin:7px 0;width:100%}
-input[type=range]{accent-color:var(--green);cursor:pointer}
-.panel p{margin:0;font-size:13px}
-.status{margin-top:auto;background:#edf4ef;border-radius:6px;padding:10px 12px;color:#285747;font-size:13px}
-.status.warn{background:#fff1dc;color:#83501a}
-.teach{background:#f4f6f2;padding:10px;border-radius:7px}
-.teach label{font-size:12px}
-.teach input[type=number]{width:58px}
-.teach input,.teach select{padding:5px;min-width:0}
-.smallrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.smallrow button,.smallrow .file{font-size:12px;padding:6px 8px}
-.name{width:100%;border:1px solid var(--edge);border-radius:4px}
-.transport{margin-top:14px;padding:15px 18px}
-.transport .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.controls{display:flex;align-items:center;gap:6px}
-.time{font-family:Consolas,monospace;min-width:100px;text-align:right}
-.timeline{width:100%;margin:12px 0}
-.steps{display:flex;gap:5px;overflow:auto;padding-bottom:3px}
-.steps button{white-space:nowrap;font-size:12px;padding:4px 9px}
-.steps .current{border-color:var(--green);background:#e3eee7}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button,.actions .file{font-size:12px}
-.file input{position:absolute;opacity:0;width:1px;height:1px}
-.foot{font-size:12px;color:var(--sub);margin:12px 0}
-#notice{min-height:1.3em;font-size:13px;color:#884e1c}
-#seq{max-width:150px}
-#teachBox[hidden]{display:none}
-button,select,label,input{touch-action:manipulation}
- @media(max-width:920px){.grid{grid-template-columns:1fr 285px}
-header,main{padding-left:14px;padding-right:14px}
-.panel{padding:13px}
-.views{top:auto;bottom:8px}
-.legend{display:none}
+<style>:root {
+    color-scheme: dark;
+    --paper: #0d141e;
+    --surface: #151f2c;
+    --control: #1d2b3c;
+    --ink: #edf4fa;
+    --sub: #a9bdcf;
+    --edge: #304158;
+    --green: #55e1c4;
+    --soft: #143937;
+    --warm: #ffce8b;
+    --radius: 14px;
 }
-@media(max-width:700px){header{align-items:flex-start}
-.grid{grid-template-columns:1fr}
-.stage{height:420px}
-.panel{gap:8px}
-.actions{max-width:160px;justify-content:flex-end}
-.controls{flex-wrap:wrap}
-.panel .sliders{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.strip{padding:8px}
-.transport{padding:12px}
-.stagehead{font-size:13px}
-.foot{margin-bottom:12px}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.48 "Segoe UI", Arial, sans-serif }
+header, main { width: min(100% - 3.5rem, 1380px); margin-inline: auto }
+header, .bar, .strip, .slider .line, .controls, .actions, .smallrow,
+.stereo-controls, .filter, .auditpanel { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+header, .bar, .strip, .slider .line { justify-content: space-between }
+header { padding: 1.4rem 0 1.15rem }
+h1, h2, h3 { margin: 0; line-height: 1.22; letter-spacing: -.025em }
+h1 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 650 }
+h1 span { color: var(--green); font-weight: 400 }
+h2 { font-size: 1.3rem }
+h3 { font-size: 1.05rem }
+header small { display: block; color: var(--sub); margin-top: .33rem; font-size: .92rem }
+main { padding-bottom: 3rem }
+a { color: var(--green); text-underline-offset: .22em }
+button, select, .file, input:not([type=range],[type=file]) {
+    appearance: none;
+    font: inherit;
+    border-radius: 8px;
+    background: var(--control);
+    color: var(--ink);
+    border: 1px solid var(--edge);
+    padding: .5rem .85rem;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.35;
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}
+button, select, .file, summary, input[type=range] { cursor: pointer }
+select { appearance: auto; padding-right: .4rem }
+button, select, label, input { touch-action: manipulation }
+input[type=range] { accent-color: var(--green); margin-inline: 0 }
+input[type=range]:disabled { accent-color: #8398aa; cursor: default }
+input::placeholder { color: #a6b8c8 }
+button:hover:not(:disabled), .file:hover, select:hover { background-color: #2b3c50; border-color: #578095 }
+:focus-visible, .file:focus-within { outline: 2px solid var(--green); outline-offset: 3px }
+button:disabled { opacity: .48; cursor: default }
+.primary { background: var(--green); color: #0b2b25; border-color: var(--green); font-weight: 650 }
+.primary:hover:not(:disabled) { background: #88f2dc; border-color: #88f2dc }
+.file { position: relative; overflow: hidden }
+.file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer }
+.actions, .smallrow, .views, .filter, .tabs, .panel p, .slider, .strip,
+.stagehead small, .status, .auditpanel output, .scan-status, .steps, .slicer { font-size: .9rem }
+.navigace { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--edge); margin-bottom: 1.1rem }
+.navigace button, .tabs button { background: transparent; padding: .65rem .12rem; border: 0; border-radius: 0; color: var(--sub); font-weight: 600 }
+.navigace button { border-bottom: 3px solid transparent }
+.navigace button[aria-selected=true] { border-color: var(--green); color: var(--green) }
+.navigace button:hover:not(:disabled) { color: var(--ink); background: transparent }
+#notice:not(:empty) { font-size: .95rem; color: var(--warm); margin: .65rem 0 }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(315px, 26vw, 365px); gap: 1rem }
+.scene, .panel, .transport, .info, .print {
+    min-width: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius)
 }
-
-body{font-size:16px}
-:root{--green:#205378;--edge:#cdd6da;--sub:#465b66;--ink:#24343e}
-.primary:hover{background:#153d59}
-.stage{background:radial-gradient(ellipse at 50% 35%,#fcfdfc,#e5ecec 92%)}
-.file,.tisklink{display:inline-flex;align-items:center}
-.tisklink{padding:6px 10px;color:var(--green);font-weight:650;text-underline-offset:3px}
-.views button,.actions button,.actions .file,.tabs button,.steps button,.stagehead small,.panel p,.foot{font-size:14px}
-.stagehead small{color:#485b66}
-.print,.info{background:#fff;border:1px solid var(--edge);border-radius:12px;margin-top:14px;padding:16px 20px}
-.info summary{cursor:pointer;font-weight:650}
-.info dl,.katalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.info dt{font-weight:600}.info dd{margin:6px 0}.info a,.katalog a{color:#205378;text-underline-offset:3px}
-.print h2{margin:0}.print>p,.info p{color:var(--sub);max-width:94ch}
-.katalog article{border-top:2px solid #94acbb;padding:14px 0 4px}
-.katalog h3{margin:0 0 5px}.katalog b{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px}
-.katalog p{margin:.6em 0 1em}.katalog a{display:inline-block;font-weight:650;margin:0 1em .4em 0}
-#seq{max-width:185px}.controls{flex-wrap:wrap}.time{white-space:nowrap}
-@media(max-width:700px){.info dl,.katalog{grid-template-columns:1fr}.actions{max-width:45%}.stage{height:clamp(320px,55vh,440px)}.panel .sliders{gap:7px 14px}.views{left:8px;right:auto}.strip,.controls{font-size:14px}}
-.auditpanel{margin:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.auditpanel output,.katalog .slicer{color:#465b66;font-size:14px}.print{scroll-margin-top:12px}
-#stereoPanel{scroll-margin-top:12px}.stereo-controls{margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.stereo-controls label{font-weight:600}.stereo-controls input[type=number]{font:inherit;max-width:12em;padding:6px}
-.camera-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.camera-pair figure{margin:0;min-width:0}.camera-pair figcaption{margin:4px 0 7px}.camera-pair canvas{width:100%;height:auto;display:block;background:#e8eff0;border-radius:6px}
-.camera-pair input{max-width:100%}#realPane canvas{cursor:crosshair}.measure,.scan-status{display:block;font-variant-numeric:tabular-nums;margin-top:10px;font-weight:600;color:#175e67}.scan-status{font-size:14px}.print .mount{margin:12px 0 16px;padding-left:18px}.print .mount li{margin:5px 0}
-#simPane[hidden],#realPane[hidden],.scan-status[hidden]{display:none}.camera-pair+.measure{min-height:1.5em}
-@media(max-width:600px){.camera-pair{grid-template-columns:1fr}.views{flex-wrap:wrap}.views button{padding:5px}.actions .tisklink{font-size:14px}}
+.scene { display: flex; flex-direction: column; overflow: hidden }
+.stage {
+    flex: 1 0 auto; position: relative; height: clamp(410px, 53vh, 680px);
+    background: radial-gradient(ellipse at 50% 43%, #31465b, #192738 69%, #131e2b); touch-action: none
+}
+.stage canvas { position: absolute; width: 100%; height: 100%; display: block }
+.stagehead { position: absolute; left: 1rem; top: .85rem; font-weight: 650; max-width: 45%; pointer-events: none; text-shadow: 0 1px 5px #05111e; overflow-wrap: anywhere }
+.stagehead small { display: block; font-weight: 400; color: #c1d3e2; margin-top: .15rem }
+.views { position: absolute; right: .85rem; top: .85rem; display: flex; gap: .24rem; flex-wrap: wrap }
+.views button { padding: .35rem .55rem; background: #111d2ce8 }
+.views button[aria-pressed=true], .steps .current, .tabs button[aria-pressed=true] {
+    background: var(--soft); color: var(--green); border-color: #328578
+}
+.legend { position: absolute; bottom: .7rem; left: .85rem; font-size: .8rem; color: var(--sub); pointer-events: none }
+.strip { padding: .8rem 1rem; border-top: 1px solid var(--edge) }
+.coords, .slider output, .time, .measure, #loadRows button { font-variant-numeric: tabular-nums }
+.coords { color: var(--sub) }
+.panel { padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .8rem }
+.panel h2 { font-size: 1.05rem }
+.tabs { display: grid; gap: .28rem; grid-template-columns: 1fr 1fr; background: #0c1521; padding: .27rem; border-radius: 10px }
+.tabs button { border-radius: 7px; padding: .46rem 0 }
+.slider output { color: var(--green); font-weight: 650 }
+.slider input { margin: .27rem 0 .58rem; width: 100% }
+.panel p { margin: 0; color: var(--sub) }
+.status { margin-top: auto; background: #153333; border-radius: 8px; padding: .72rem; color: #9de9d5 }
+.status.warn { background: #392c1f; color: var(--warm) }
+.teach { border-top: 1px solid var(--edge); padding-top: .8rem; font-size: .9rem }
+.teach input[type=number] { width: 4.5rem }
+.teach input, .teach select, .smallrow button { padding: .4rem .5rem }
+.smallrow { margin-top: .5rem; gap: .38rem }
+.name { width: 100%; margin-top: .3rem }
+.transport { margin-top: 1rem; padding: .9rem 1.15rem }
+.time { white-space: nowrap; color: var(--sub) }
+.timeline { width: 100%; margin: .9rem 0 }
+.steps { display: flex; gap: .4rem; overflow: auto; padding: .2rem .15rem .6rem; scrollbar-color: #527087 transparent; scrollbar-width: thin }
+.steps button { flex: 0 0 auto; max-width: none; white-space: nowrap; padding: .34rem .65rem }
+.auditpanel { margin: 1rem 0 }
+.auditpanel output { color: var(--sub); flex: 1 1 280px }
+.info, .print { padding: 1.3rem }
+details > summary { font-weight: 600; color: #ddecf8 }
+details[open] > summary { margin-bottom: .85rem }
+details summary::marker { color: var(--green) }
+.info p, .print > p, .katalog b, .katalog .slicer, .info dd, #mountResult { color: var(--sub) }
+.info p, .print > p, #mountResult { max-width: 96ch }
+.info dl, .katalog, #loadRows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem }
+.info dt { font-weight: 600 }
+.info dd { margin: .4rem 0 }
+.katalog article, #loadRows article { background: #101a27; border: 1px solid var(--edge); border-radius: 10px; padding: 1.15rem }
+.katalog article { display: flex; flex-direction: column; align-items: start }
+.katalog h3 { margin-bottom: .25rem }
+.katalog b { font-size: .9rem; font-weight: 530 }
+.katalog p { margin: .8rem 0 }
+.katalog .slicer { margin-top: auto }
+.katalog a { font-size: .95rem; font-weight: 600; margin-top: .4rem }
+.print .mount { margin: .8rem 0; padding-left: 1.2rem }
+.print .mount li { margin: .6rem 0 }
+.filter, .stereo-controls { margin: 1.25rem 0; gap: .75rem }
+.filter output { color: var(--sub) }
+.stereo-controls label { font-weight: 600 }
+.stereo-controls input[type=number] { max-width: 12em; margin-top: .25rem }
+.camera-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem }
+.camera-pair figure { margin: 0; min-width: 0 }
+.camera-pair figcaption { margin: .3rem 0 .55rem }
+.camera-pair canvas { width: 100%; height: auto; display: block; background: #293849; border-radius: 8px }
+.camera-pair input { max-width: 100% }
+#realPane canvas { cursor: crosshair }
+.measure, .scan-status { display: block; margin-top: .75rem; font-weight: 600; color: var(--green) }
+#massForm { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) auto; align-items: end; gap: .9rem; margin-top: 1.5rem }
+#massForm label { font-size: .95rem }
+#massForm input { display: block; font: inherit; margin-top: .35rem; width: 100% }
+#loadRows button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; font-size: .94rem; text-align: left; margin-top: .45rem }
+#loadRows button strong { text-align: right; color: var(--green) }
+#loadRows button span:last-child { color: var(--sub); text-align: right; min-width: 3.7rem }
+.info-mount, .loads details { margin-top: 1.35rem; padding-top: 1.2rem; border-top: 1px solid var(--edge) }
+.info-mount h3 { margin-bottom: .6rem }
+@media (max-width: 1080px) {
+    header, main { width: calc(100% - 2rem) }
+    .views { top: auto; bottom: .6rem; right: .6rem }
+    .stagehead { max-width: 90% }
+    .legend { display: none }
+    #massForm { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 800px) {
+    header { gap: .85rem; padding: 1rem 0 .65rem }
+    .grid { grid-template-columns: minmax(0,1fr) }
+    .stage { height: clamp(330px, 56vh, 470px) }
+    .panel { padding: .85rem 1rem }
+    .panel .sliders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .2rem 1.1rem }
+    .controls, .actions, .time, .views { font-size: .875rem; gap: .32rem }
+    .actions > *, .controls > *, .views button { padding: .4rem .55rem }
+    .navigace { justify-content: space-between; gap: .35rem; font-size: .94rem }
+    .strip { padding: .65rem .8rem }
+    .transport, .print, .info { padding: 1rem }
+    .katalog article, #loadRows article { padding: .85rem }
+    .stereo-controls input, .stereo-controls select { max-width: 100% }
+}
+@media (max-width: 600px) {
+    header, main { width: calc(100% - 1.4rem) }
+    .navigace { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem }
+    .navigace button { padding: .55rem 0 }
+    .navigace button[aria-selected=true] { background: var(--soft); border-radius: 6px 6px 0 0 }
+    .camera-pair { grid-template-columns: 1fr }
+    #loadRows button { grid-template-columns: 1fr auto; font-size: .88rem; padding: .5rem }
+    #loadRows button span:last-child { grid-column: 2; font-size: .8rem }
+    .slider .line { align-items: start; gap: .1rem; flex-direction: column }
+    .views { left: .5rem; right: .5rem; justify-content: center }
+    .views button { padding: .4rem; font-size: .81rem }
+    .actions { justify-content: start }
+    .actions > * { font-size: .83rem }
+    .stagehead { font-size: .9rem }
+    #massForm { gap: .65rem }
+    .filter input { width: 100% }
+    .grid { display: contents }
+    #pohyb { display: flex; flex-direction: column }
+    .panel { order: 2; margin-top: .9rem }
+    .transport { order: 1 }
+    .auditpanel, #pohyb > details { order: 3 }
+}
 </style></head>
-<body><header><div><h1>Emil <span>/</span> ETA 5229 Master</h1><small>Model V3.1 · plochý nosný talíř a stereokamery Yahboom</small></div><div class="actions"><a class="tisklink" id="openStereo" href="#stereoPanel">Stereopohled</a><a class="tisklink" href="#tisk">Tiskové díly</a><button id="glb">3D model (GLB)</button><button id="save">Export JSON</button><label class="file">Import JSON<input id="load" type="file" accept=".json,application/json"></label></div></header>
-<main><div class="grid"><section class="scene" aria-label="Interaktivní 3D pohled"><div class="stage" id="stage"><canvas id="ground"></canvas><canvas id="view" aria-label="Emil s pohyblivým ramenem"></canvas><div class="stagehead"><span id="stageName">Podlaha a miska</span><small id="phase"></small></div><div class="views"><button data-v="iso" aria-pressed="true">Šikmo</button><button data-v="top">Shora</button><button data-v="side">Z boku</button><button id="laser" aria-pressed="false">Laser</button><button id="path" aria-pressed="false">Dráha</button></div><div class="legend">Tažením otočíš pohled · kolečkem přiblížíš</div></div><div class="strip"><span id="object"></span><span id="coords" class="coords"></span></div></section>
-<aside class="panel"><div class="tabs" role="tablist"><button id="demoTab" role="tab" aria-selected="true">Přehrávání</button><button id="teachTab" role="tab" aria-selected="false">Učení poloh</button></div><h2>Klouby</h2><div class="sliders" id="sliders"></div><p id="hint" class="sub"></p><div id="teachBox" class="teach" hidden><label>Název polohy<input id="pname" class="name" maxlength="55" placeholder="Např. nad miskou"></label><div class="smallrow"><label>Přesun <input id="dt" type="number" min=".2" max="45" step=".1" value="2"> s</label><select id="event" aria-label="Událost"><option value="">Bez události</option><option value="grasp">Uchopit</option><option value="release">Položit</option></select></div><div class="smallrow"><button id="record" class="primary">Uložit polohu</button><button id="undo">Vrátit poslední</button></div><div class="smallrow"><button id="copy">Kopírovat celý vzor</button><button id="replace">Přepsat vybranou</button></div><p id="count" class="sub"></p></div><div class="status" id="status"></div><output id="scanStatus" class="scan-status"></output></aside></div>
-<section class="transport"><div class="bar"><div class="controls"><button id="play" class="primary">Přehrát</button><button id="reset" aria-label="Na začátek">↤</button><select id="speed" aria-label="Rychlost"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select><select id="seq" aria-label="Program"><option value="demo">Podlaha a miska</option><option value="sweep">Zkouška rozsahu</option><option value="own">Vlastní polohy</option></select></div><span id="time" class="time"></span></div><input class="timeline" id="timebar" type="range" min="0" max="22.5" step=".01" value="0" aria-label="Čas pohybu"><div id="steps" class="steps"></div></section>
-<section class="auditpanel"><button id="audit">Zkontrolovat celý pohyb</button> <output id="auditText" aria-live="polite"></output> <button id="auditJump" hidden>Ukázat první nález</button></section>
+<body><header><div><h1>Emil <span>/</span> ETA 5229 Master</h1><small>Model V3.1 · rameno Waveshare a stereokamery Yahboom</small></div><div class="actions"><button id="glb">3D model (GLB)</button><button id="save">Export JSON</button><label class="file">Import JSON<input id="load" type="file" accept=".json,application/json"></label></div></header>
+<main>
+<div class="navigace" role="tablist" aria-label="Pracovní plocha Emila">
+  <button type="button" role="tab" id="pohybTab" aria-controls="pohyb" aria-selected="true">Pohyb</button>
+  <button type="button" role="tab" id="zatezTab" aria-controls="zatez" aria-selected="false" tabindex="-1">Zatížení</button>
+  <button type="button" role="tab" id="openStereo" aria-controls="stereoPanel" aria-selected="false" tabindex="-1">Stereokamery</button>
+  <button type="button" role="tab" id="tiskTab" aria-controls="tisk" aria-selected="false" tabindex="-1">Tisk a montáž</button>
+</div>
 <div id="notice" role="status"></div>
+<div id="pohyb" role="tabpanel" aria-labelledby="pohybTab">
+<div class="grid"><section class="scene" aria-label="Interaktivní 3D pohled"><div class="stage" id="stage"><canvas id="ground"></canvas><canvas id="view" aria-label="Emil s pohyblivým ramenem"></canvas><div class="stagehead"><span id="stageName">Podlaha a miska</span><small id="phase"></small></div><div class="views"><button data-v="iso" aria-pressed="true">Šikmo</button><button data-v="top">Shora</button><button data-v="side">Z boku</button><button id="laser" aria-pressed="false">Laser</button><button id="path" aria-pressed="false">Dráha</button></div><div class="legend">Tažením otočíš pohled · kolečkem přiblížíš</div></div><div class="strip"><span id="object"></span><span id="coords" class="coords"></span></div></section>
+<aside class="panel"><div class="tabs" role="group" aria-label="Režim řízení"><button id="demoTab" aria-pressed="true">Přehrávání</button><button id="teachTab" aria-pressed="false">Učení poloh</button></div><h2>Klouby</h2><div class="sliders" id="sliders"></div><p id="hint" class="sub"></p><div id="teachBox" class="teach" hidden><label>Název polohy<input id="pname" class="name" maxlength="55" placeholder="Např. nad miskou"></label><div class="smallrow"><label>Přesun <input id="dt" type="number" min=".2" max="45" step=".1" value="2"> s</label><select id="event" aria-label="Událost"><option value="">Bez události</option><option value="grasp">Uchopit</option><option value="release">Položit</option></select></div><div class="smallrow"><button id="record" class="primary">Uložit polohu</button><button id="undo">Vrátit poslední</button></div><div class="smallrow"><button id="copy">Kopírovat celý vzor</button><button id="replace">Přepsat vybranou</button></div><p id="count" class="sub"></p></div><div class="status" id="status"></div><output id="scanStatus" class="scan-status"></output></aside></div>
+<section class="transport"><div class="bar"><div class="controls"><button id="play" class="primary">Přehrát</button><button id="reset" aria-label="Na začátek">Začátek</button><select id="speed" aria-label="Rychlost"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select><select id="seq" aria-label="Program"><option value="demo">Podlaha a miska</option><option value="sweep">Zkouška rozsahu</option><option value="own">Vlastní polohy</option></select></div><span id="time" class="time"></span></div><input class="timeline" id="timebar" type="range" min="0" max="22.5" step=".01" value="0" aria-label="Čas pohybu"><div id="steps" class="steps"></div></section>
+<section class="auditpanel"><button id="audit">Zkontrolovat celý pohyb</button> <output id="auditText" aria-live="polite"></output> <button id="auditJump" hidden>Ukázat první nález</button></section>
 <details class="info"><summary>Rozměry a meze simulace</summary>
 <p>Redmi Pad Pro stojí svisle na šířku a displejem míří dopředu. Přední kamera tabletu vidí před robota, zadní za něj. Dva samostatné USB moduly Yahboom na společné liště míří souběžně dopředu a dolů. Jejich kabely veď za držákem a nad rovinou skeneru.</p>
 <dl><div><dt>Podle výkresu výrobce</dt><dd>Základna 149,6 × 80 mm. Výkres uvádí délky 86,2 mm a 167 mm pro vyobrazenou polohu.</dd></div>
@@ -122,7 +205,28 @@ body{font-size:16px}
 <div><dt>Ověřit na stavebnici</dt><dd>Rozsah mechanismu, rozevření čelistí, vzdálenost os, montážní otvory, výhled laseru a únosnost uchycení. Jezdec nastavuje geometrický úhel. Skutečná serva vyžadují vlastní kalibraci.</dd></div></dl>
 <p>Vzorový přenos sleduje kouli Ø 32 mm. Kontrola používá zjednodušené obálky v okolí ramene. Vlastní kolize táhel, síla stisku a stabilita při jízdě vyžadují zkoušku na sestavě.</p>
 <p><a href="https://www.waveshare.com/img/devkit/accBoard/Robot-Arm-for-Pi/Robot-Arm-for-Pi-size.jpg">Rozměrový výkres Waveshare</a> · <a href="https://rpishop.cz/robot-arm/1653-waveshare-roboticka-ruka-pro-raspberry-pi.html">Objednaná stavebnice</a> · <a href="https://www.mi.com/global/product/redmi-pad-pro/specs/">Rozměry a hmotnost tabletu Xiaomi</a></p></details>
-<details class="info" id="stereoPanel"><summary>Stereopohled a měření vzdálenosti</summary>
+</div>
+<section class="info loads" id="zatez" role="tabpanel" aria-labelledby="zatezTab" hidden>
+  <h2>Zatížení ramene a nástavby</h2>
+  <p>Výpočet pro stojící podvozek. Doplň zvážené hmotnosti částí ramene, aby se do výpočtu započítala i jejich tíha a setrvačnost.</p>
+  <form id="massForm">
+    <label>Náklad (g)<input id="massPayload" required type="number" value="7.4" min="0" max="10000" step="any"></label>
+    <label>První článek (g)<input id="massUpper" type="number" placeholder="Nezváženo" min="0" max="10000" step="any"></label>
+    <label>Předloktí (g)<input id="massLower" type="number" placeholder="Nezváženo" min="0" max="10000" step="any"></label>
+    <label>Chapadlo se servem (g)<input id="massHand" type="number" placeholder="Nezváženo" min="0" max="10000" step="any"></label>
+    <button class="primary" type="submit">Přepočítat</button>
+  </form>
+  <p id="loadInfo" role="status"></p>
+  <div id="loadRows"></div>
+  <div class="info-mount"><h3>Stojan a nosný talíř</h3><div id="mountResult"></div></div>
+  <details><summary>Jak číst výsledky a co ověřit na sestavě</summary>
+    <p>Pro každý úsek programu se vyhodnotí krajní polohy a vzorky vzdálené nejvýše 0,01 s. Z kvintické interpolace poloh se odvodí rychlosti a zrychlení. Vodorovná vzdálenost, výška a otáčení základny určují sílu F = m(a − g). Špičky jsou absolutní hodnoty momentů r × F kolem jednotlivých os. Každá může nastat jindy. Rychlost přehrávače slouží pouze k prohlížení.</p>
+    <p>Oba články představují stejnoměrné tyče, těžiště chapadla leží v půli jeho vodorovné délky. Započítává se jen držený náklad a zadané hmotnosti. U uvolnění se kontroluje i okamžik těsně před otevřením. Síla stisku, ráz při uchopení, tření, pohon podvozku a další části mechanismu vyžadují měření.</p>
+    <p>Uvedené momenty představují zatížení v osách geometrického modelu. Pro převod na hřídele serv je potřeba změřit převody táhel v každé poloze a ověřit pracovní moment, rychlost a oteplení při skutečném napětí. Únosnost příruby, výplně tisku, lepidla, víka a sloupků zatím nemá změřenou mez. Z těchto výsledků nelze určit povolenou hmotnost nákladu.</p>
+    <p><a href="https://www.waveshare.com/wiki/Robot_Arm_for_Pi">Dokumentace ramene Waveshare</a> · <a href="https://www.mi.com/global/product/redmi-pad-pro/specs/">Specifikace tabletu Xiaomi</a></p>
+  </details>
+</section>
+<section class="info" id="stereoPanel" role="tabpanel" aria-labelledby="openStereo" hidden><h2>Stereopohled a měření vzdálenosti</h2>
 <div class="stereo-controls"><label for="stereoMode">Zdroj obrazu</label><select id="stereoMode"><option value="model">Virtuální kamery v modelu</option><option value="real">Vlastní rektifikované snímky</option></select></div>
 <div id="simPane"><p id="stereoParam"></p>
 <div class="stereo-controls"><label for="stereoTarget">Sledovat</label><select id="stereoTarget"><option value="sample">Zkušební koule před robotem</option><option value="payload">Předmět v pohybovém programu</option></select>
@@ -134,14 +238,15 @@ body{font-size:16px}
 <div class="camera-pair"><figure><figcaption><label>Levý snímek <input id="file-left" type="file" accept="image/*"></label></figcaption><canvas id="real-left" width="640" height="360" aria-label="V levém snímku označ měřený bod"></canvas></figure>
 <figure><figcaption><label>Pravý snímek <input id="file-right" type="file" accept="image/*"></label></figcaption><canvas id="real-right" width="640" height="360" aria-label="V pravém snímku označ stejný bod"></canvas></figure></div>
 <output class="measure" id="realResult" aria-live="polite"></output><p>Výpočet používá Z = f<sub>x</sub> × B / (u<sub>L</sub> − u<sub>R</sub>). Vstupní ohnisko musí odpovídat rozlišení nahraných snímků. <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">Kalibrace a rektifikace v OpenCV</a></p></div>
-<p><a href="https://rpishop.cz/695553/yahboom-usb-kamera-s-mikrofonem-pro-raspberry-pi-rdk-jetson-serie/">Objednané kamery Yahboom</a></p></details>
-<section class="print" id="tisk" aria-labelledby="tisk-titulek"><h2 id="tisk-titulek">Díly pro 3D tisk</h2>
+<p><a href="https://rpishop.cz/695553/yahboom-usb-kamera-s-mikrofonem-pro-raspberry-pi-rdk-jetson-serie/">Objednané kamery Yahboom</a></p></section>
+<section class="print" id="tisk" role="tabpanel" aria-labelledby="tiskTab" hidden><h2 id="tisk-titulek">Díly pro 3D tisk</h2>
 <p>Projekty 3MF jsou připravené v OrcaSliceru pro Anycubic Kobra S1 Max, trysku 0,4 mm a vrstvu 0,20 mm. STL jsou v milimetrech. Tiskni v měřítku 100 %. Kovové rameno a jeho serva jsou součástí zakoupené stavebnice.</p>
 <details class="info" id="uchyceni"><summary>Montáž na víko laserové věže</summary>
 <ol class="mount"><li>Přilož talíř nasucho. Středová plocha Ø 66 mm dosedá na pevné horní víko se třemi původními sloupky. Zkontroluj využitelný průměr, rovinnost, materiál a volný pohyb laseru i nárazníku.</li>
 <li>V modelu má rovná lepicí plocha vrstvu lepidla 0,5 mm. Při výběru lepidla ověř slučitelnost s PETG a materiálem víka. Lepidlo udrž na horní ploše mimo štěrbinu senzoru. Ověř nosnost víka, tří sloupků a vytvrzeného spoje i při nataženém rameni.</li>
 <li>Veď oba USB kabely nahoru po držáku a upevni je v odlehčení tahu. Před jízdou zkontroluj na mapě laseru celý obvod se zaparkovanou rukou. Tlačítko Laser ukáže, které směry v modelu zastíní rameno při sběru.</li></ol>
-<p>Modelová skenovací štěrbina sahá do výšky 94,5 mm. Lepidlo začíná ve výšce 98 mm a celý spodek talíře leží ve výšce 98,5 mm. Deska je silná 7 mm. V modelu zbývají nad štěrbinou 4 mm. Pět nových tiskových projektů spotřebuje podle sliceru přibližně 565 g PETG. S tabletem (571 g) je to zhruba 1,14 kg ještě před započtením ramene, kamer, misky, elektroniky a spojovacího materiálu. Skutečnou hmotnost hotových dílů zvaž. Nosnost víka, sloupků a lepeného spoje nebyla změřena. Tři původní sloupky mají vlastní stín. Šedá výseč v pohledu Laser ukazuje odhad stínu původního sloupku, oranžová stín pohybující se ruky nebo nákladu. Zakreslené polohy a rozměry sloupků jsou orientační.</p></details>
+<p>Modelová skenovací štěrbina sahá do výšky 94,5 mm. Lepidlo začíná ve výšce 98 mm a celý spodek talíře leží ve výšce 98,5 mm. Deska je silná 7 mm. V modelu zbývají nad štěrbinou 4 mm. Šest osazených tiskových sad včetně misky spotřebuje podle sliceru přibližně 611 g PETG. S tabletem (571 g) je to zhruba 1,18 kg ještě před započtením ramene, kamer, elektroniky a spojovacího materiálu. Skutečnou hmotnost hotových dílů zvaž. Nosnost víka, sloupků a lepeného spoje nebyla změřena. Tři původní sloupky mají vlastní stín. Šedá výseč v pohledu Laser ukazuje odhad stínu původního sloupku, oranžová stín pohybující se ruky nebo nákladu. Zakreslené polohy a rozměry sloupků jsou orientační.</p></details>
+<div class="filter"><label for="hledat">Najít díl</label><input id="hledat" type="search" placeholder="Např. talíř nebo PETG"><output id="vyberDilu" aria-live="polite"></output></div>
 <div class="katalog"><article><h3>Nosný talíř</h3><b>Ø 328 × 7 mm</b><p>Spodní plocha je po celé desce rovná. Talíř dosedá středem na pevné víko laseru. Montážní otvory a drážky odpovídají V3. Horní strana talíře leží při tisku na podložce.</p><p class="slicer">Odhad sliceru · PETG · 250,63 g · 35 vrstev</p><a href="?data=tisk-emil&amp;file=talir.3mf" download="talir.3mf">Projekt 3MF</a><a href="?data=tisk-emil&amp;file=talir.stl" download="talir.stl">Stáhnout STL</a></article>
 <article><h3>Stojan tabletu</h3><b>292 × 295 × 46 mm</b><p>Pro Redmi Pad Pro bez pouzdra. Stojan je při tisku položený na zádech. K talíři ho uchyť čtyřmi šrouby M4.</p><p class="slicer">Odhad sliceru · PETG · 249,21 g · 230 vrstev</p><a href="?data=tisk-emil&amp;file=stojan.3mf" download="stojan.3mf">Projekt 3MF</a><a href="?data=tisk-emil&amp;file=stojan.stl" download="stojan.stl">Stáhnout STL</a></article>
 <article><h3>Horní pojistka tabletu</h3><b>148 × 19,3 × 22,5 mm</b><p>Dva M4 šrouby s maticemi drží horní třmen. Měkké podložky dopasuj na skutečný tablet.</p><p class="slicer">Odhad sliceru · PETG · 22,42 g · 113 vrstev</p><a href="?data=tisk-emil&amp;file=pojistka-tabletu.3mf" download="pojistka-tabletu.3mf">Projekt 3MF</a><a href="?data=tisk-emil&amp;file=pojistka-tabletu.stl" download="pojistka-tabletu.stl">Stáhnout STL</a></article>
@@ -404,7 +509,7 @@ if(gl){
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
 }
 let width,height,dpr;
-function fit(){width=stage.clientWidth;height=stage.clientHeight;aspect=width/height;dpr=Math.min(window.devicePixelRatio||1,2);
+function fit(){if(!stage.clientWidth || !stage.clientHeight)return;width=stage.clientWidth;height=stage.clientHeight;aspect=width/height;dpr=Math.min(window.devicePixelRatio||1,2);
  for(const c of [canvas,ground]){c.width=Math.round(width*dpr);c.height=Math.round(height*dpr);}
  g.setTransform(dpr,0,0,dpr,0,0);if(gl)gl.viewport(0,0,canvas.width,canvas.height);render();}
 function project(p){const v=sub(p,eye),z=dot(v,basis[2]),k=height*Math.min(1,aspect/.90)/(2*Math.tan(16*rg)*z);return [width/2+dot(v,basis[0])*k,height/2-dot(v,basis[1])*k,z];}
@@ -413,11 +518,11 @@ function fill(pts,col){g.beginPath();pts.map(project).forEach(([x,y],i)=>i?g.lin
 let own=[],seq='demo',editing=false,manual=null,currentTime=0,playing=false,scale=1,showPath=false,selected=-1,lastStamp=0,lastUI=0;
 const active=()=>presets[seq]?.frames||own;
 function drawFloor(fs){g.clearRect(0,0,width,height);
- for(let i=-6;i<=6;i++){stroke([[i*.075,0,-.45],[i*.075,0,.45]],'#d3ddd2');stroke([[-.45,0,i*.075],[.45,0,i*.075]],'#d3ddd2');}
- fill(Array.from({length:65},(_,i)=>[.18*Math.cos(i*Math.PI/32),.001,.177*Math.sin(i*Math.PI/32)]),'rgba(54,72,64,.10)');
+ for(let i=-6;i<=6;i++){stroke([[i*.075,0,-.45],[i*.075,0,.45]],'rgba(125,170,192,.18)');stroke([[-.45,0,i*.075],[.45,0,i*.075]],'rgba(125,170,192,.18)');}
+ fill(Array.from({length:65},(_,i)=>[.18*Math.cos(i*Math.PI/32),.001,.177*Math.sin(i*Math.PI/32)]),'rgba(0,0,0,.32)');
  function circle(p,rad,col){stroke(Array.from({length:49},(_,i)=>[p[0]+rad*Math.cos(i*Math.PI/24),p[1],p[2]+rad*Math.sin(i*Math.PI/24)]),col,1.5);}
- circle([start[0]/1000,.001,start[2]/1000],.025,'#ba8e55');
- if(showPath&&fs.length>1){g.setLineDash([4,4]);const end=fs.at(-1).t_s;stroke(Array.from({length:160},(_,i)=>mul(arm(sample(fs,end*i/159)).tip,.001)),'#287b6a',1.8);g.setLineDash([]);}
+ circle([start[0]/1000,.001,start[2]/1000],.025,'#ffd390');
+ if(showPath&&fs.length>1){g.setLineDash([4,4]);const end=fs.at(-1).t_s;stroke(Array.from({length:160},(_,i)=>mul(arm(sample(fs,end*i/159)).tip,.001)),'#55e1c4',1.8);g.setLineDash([]);}
 }
 function drawMeshes(w){
  if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(ul.vp,false,vp);
@@ -512,7 +617,7 @@ function markPoint(ctx,p) {
 }
 let previewStamp=0;
 function simulatedStereo(q,payload,force=false) {
-    if(!$('stereoPanel').open || $('stereoMode').value!=='model') return;
+    if($('stereoPanel').hidden || $('stereoMode').value!=='model') return;
     const now=performance.now();
     if(!force && playing && now-previewStamp<180) return;
     previewStamp=now;
@@ -591,14 +696,17 @@ for(const side of stereoViews) {
 function changeStereo() {
     const real=$('stereoMode').value==='real';
     $('realPane').hidden=!real;$('simPane').hidden=real;
-    if(real) realResult();
+    if(real) {
+        stop();
+        realResult();
+    }
     else if(width) render();
 }
-$('stereoMode').onchange=changeStereo;$('stereoPanel').ontoggle=changeStereo;
+$('stereoMode').onchange=changeStereo;
 $('stereoTarget').onchange=()=>render();$('stereoRange').oninput=()=>render();
 $('realFocal').oninput=$('realBaseline').oninput=realResult;
 $('stereoParam').textContent='Rozteč optických středů '+numberCs(stereoRig.baseline_mm)+' mm · sklon '+numberCs(stereoRig.pitch_down_deg)+'° dolů · virtuální ohnisko '+exampleFocal+' px při 1280 × 720.';
-$('openStereo').addEventListener('click',()=>{$('stereoPanel').open=true;});
+
 let showLaser=false;
 $('laser').onclick=()=>{
     showLaser=!showLaser;$('laser').setAttribute('aria-pressed',String(showLaser));ui();render();
@@ -630,7 +738,10 @@ function drawLaserPlane(q,held) {
 }
 
 function render(){if(!width)return;const fs=active(),q=manual||sample(fs,currentTime),o=carried(fs,currentTime,q);
- simulatedStereo(q,o.pos);camera();drawFloor(fs);drawLaserPlane(q,o.held);drawMeshes(world(q,o.pos));}
+ simulatedStereo(q, o.pos);
+ if ($('pohyb').hidden) return;
+ camera(); drawFloor(fs); drawLaserPlane(q, o.held); drawMeshes(world(q, o.pos));
+}
 function setMsg(t){$('notice').textContent=t;}
 function stop(){playing=false;$('play').textContent='Přehrát';}
 function moveTo(t,idx=-1){stop();manual=null;currentTime=clamp(t,0,active().at(-1)?.t_s||0);selected=idx;if(idx>=0&&editing){$('pname').value=active()[idx].label;$('event').value=active()[idx].event||'';}ui();render();}
@@ -639,13 +750,13 @@ function ui(){
  const fs=active(),q=manual||sample(fs,currentTime),tip=arm(q).tip,o=carried(fs,currentTime,q),outside=check(q,o.held),end=fs.at(-1)?.t_s||0;
  const at=fs.findIndex(f=>f.t_s>=currentTime-.00001),idx=at<0?fs.length-1:at;
  $('stageName').textContent=presets[seq]?.name||'Vlastní polohy';$('phase').textContent=manual?'Ruční nastavení':fs[idx]?.label||'Prázdný program';
- $('time').textContent=currentTime.toFixed(1)+' / '+end.toFixed(1)+' s';$('timebar').max=end||1;$('timebar').value=currentTime;
+ $('time').textContent=numberCs(currentTime, 2)+' / '+numberCs(end, 2)+' s';$('timebar').max=end||1;$('timebar').value=currentTime;
  $('coords').textContent=['X','Y ↑','Z'].map((k,i)=>k+' '+Math.round(tip[i])).join('  ·  ')+' mm';$('object').textContent='Předmět · '+o.state;
- names.forEach((k,i)=>{$('q'+i).value=q[i];$('v'+i).textContent=q[i].toFixed(1)+(i===3?' mm':'°');});
+ names.forEach((k,i)=>{$('q'+i).value=q[i];$('v'+i).textContent=numberCs(q[i], 1)+(i===3?' mm':'°');});
  updateScanLabel(q,o.held);
  const st=$('status');st.textContent=outside.length?'Možný průnik · '+outside.join(', '):o.issue||'Kontrolované obálky mají v této poloze volný průchod.';st.classList.toggle('warn',!!outside.length||!!o.issue);
  $('count').textContent='Vlastní program · '+own.length+' poloh';$('undo').disabled=!own.length;$('replace').disabled=seq!=='own'||selected<0;$('play').disabled=fs.length<2;
- $('save').disabled=!fs.length;$('timebar').disabled=fs.length<2;$('demoTab').setAttribute('aria-selected',String(!editing));$('teachTab').setAttribute('aria-selected',String(editing));$('teachBox').hidden=!editing;
+ $('save').disabled=!fs.length;$('timebar').disabled=fs.length<2;$('demoTab').setAttribute('aria-pressed',String(!editing));$('teachTab').setAttribute('aria-pressed',String(editing));$('teachBox').hidden=!editing;
  $('hint').textContent=editing?'Nastav klouby a ulož polohu. Čas přesunu platí od předchozí polohy.':'Úhly ukazují právě přehrávanou polohu. Pro změnu použij Učení poloh.';
  [...$('steps').children].forEach((b,i)=>b.classList.toggle('current',i===(selected>=0?selected:idx)));
 }
@@ -729,5 +840,223 @@ $('audit').onclick=()=>{
     batch();
 };
 steps();mode(false);new ResizeObserver(fit).observe(stage);fit();
+
+// Vodorovná ramena a výšky od os kloubů v m, síly v N, momenty v N·m.
+// Na části s konstantním průřezem integrujeme dvěma Gaussovými body.
+function momentyPolohy(q, rychlost, zrychleni, hmotnosti, drzi) {
+    const [, alfa, beta] = q.map(x => x * rg);
+    const [omega, wa, wb] = rychlost;
+    const [epsilon, aa, ab] = zrychleni;
+    const prvni = [upper * .001 * Math.cos(alfa), upper * .001 * Math.sin(alfa)];
+    const druhy = [lower * .001 * Math.cos(beta), lower * .001 * Math.sin(beta)];
+    const soucet = [0, 0, 0];
+    function pridejBod(kg, podilA, podilB, konec, zaLoktem) {
+        if (!kg) return;
+        const x1 = prvni[0] * podilA, y1 = prvni[1] * podilA;
+        const x2 = druhy[0] * podilB, y2 = druhy[1] * podilB;
+        const r = x1 + x2 + konec, y = y1 + y2;
+        const dr = -y1 * wa - y2 * wb;
+        const ddr = -x1 * wa * wa - y1 * aa - x2 * wb * wb - y2 * ab;
+        const ddy = -y1 * wa * wa + x1 * aa - y2 * wb * wb + x2 * ab;
+        const radialni = kg * (ddr - r * omega * omega);
+        const svisla = kg * (9.80665 + ddy);
+        const tecna = kg * (r * epsilon + 2 * dr * omega);
+        soucet[0] += r * svisla - y * radialni;
+        if (zaLoktem) soucet[1] += (x2 + konec) * svisla - y2 * radialni;
+        soucet[2] += r * tecna;
+    }
+    for (const t of [.5 - Math.sqrt(3) / 6, .5 + Math.sqrt(3) / 6]) {
+        pridejBod(hmotnosti.prvni / 2, t, 0, 0, false);
+        pridejBod(hmotnosti.druhy / 2, 1, t, 0, true);
+    }
+    pridejBod(hmotnosti.cep, 1, 1, nose * .0005, true);
+    if (drzi) pridejBod(hmotnosti.predmet, 1, 1, nose * .001, true);
+    return soucet;
+}
+
+function projdiZatizeni(polohy, hmotnosti) {
+    const maxima = [0, 0, 0].map(() => ({moment:0, cas:0}));
+    let problem = '', pocet = 0, prenos = false;
+    function vyhodnot(q, rychlost, zrychleni, cas, drzi) {
+        prenos ||= drzi;
+        pocet++;
+        const momenty = momentyPolohy(q, rychlost, zrychleni, hmotnosti, drzi);
+        momenty.forEach((value, i) => {
+            if (Math.abs(value) > maxima[i].moment) maxima[i] = {moment:Math.abs(value), cas};
+        });
+    }
+    const klid = [0, 0, 0];
+    for (let i = 0; i < polohy.length; i++) {
+        const a = polohy[i], b = polohy[i + 1], zacatek = keys(a);
+        const stav = carried(polohy, a.t_s, zacatek);
+        if (stav.issue) problem = stav.issue;
+        if (i === 0 || a.event) vyhodnot(zacatek, klid, klid, a.t_s, stav.held);
+        if (!b) continue;
+        const dt = b.t_s - a.t_s;
+        const kroku = Math.ceil(100 * dt - 1e-10);
+        const rozdil = sub(keys(b), zacatek);
+        for (let k = 1; k <= kroku; k++) {
+            const u = k / kroku;
+            const posun = u ** 3 * (10 - 15 * u + 6 * u * u);
+            const rychlost = 30 * u ** 2 * (1 - u) ** 2 / dt;
+            const zrychleni = 60 * u * (1 - u) * (1 - 2 * u) / (dt * dt);
+            const q = add(zacatek, mul(rozdil, posun));
+            if (stav.held && Math.abs(q[3] - 32) > 3.00001) {
+                problem = 'Mezera čelistí neodpovídá drženému předmětu.';
+            }
+            vyhodnot(q, mul(rozdil, rychlost * rg), mul(rozdil, zrychleni * rg), a.t_s + u * dt, stav.held);
+        }
+    }
+    return {maxima, problem, pocet, prenos};
+}
+
+// Řez stojanem 55 mm nad talířem podle nosny-talir.scad.
+// Dvě části žeber se v šířce 7 mm přidávají k desce 46 × 8 mm.
+function stanovZatizeniStojanu() {
+    const casti = [{b:46, h:8, x:-82}, {b:14, h:9, x:-73.5}];
+    const plocha = casti.reduce((sum,c) => sum + c.b * c.h, 0);
+    const teziste = casti.reduce((sum,c) => sum + c.b * c.h * c.x, 0) / plocha;
+    const setrvacnost = casti.reduce((sum,c) =>
+        sum + c.b * c.h ** 3 / 12 + c.b * c.h * (c.x - teziste) ** 2, 0);
+    const prurez = setrvacnost / Math.max(teziste + 86, -69 - teziste);
+    const tablet = .571, sila = tablet * 9.80665;
+    const moment = sila * Math.abs(hardware.tablet.center_mm[0] - teziste);
+    const napeti = sila / plocha + moment / prurez;
+    const tisk = (250.63 + 249.21 + 22.42 + 8.77 + 33.69 + 46.50) / 1000;
+    const spocitano = tisk + tablet;
+    $('mountResult').textContent =
+        'Šest osazených tiskových sad včetně misky a samotný tablet mají podle podkladů ' +
+        numberCs(spocitano, 3) + ' kg. Na víko působí svisle nejméně ' + numberCs(spocitano * 9.80665, 2) +
+        ' N podle těchto odhadů. Rameno, kamery, kabely, šrouby a náklad se přičítají zvlášť. ' +
+        'Samotný tablet zatíží stojan 55 mm nad talířem momentem ' + numberCs(moment * .001, 3) +
+        ' N·m. Nominální napětí v plném řezu je ' + numberCs(napeti, 3) +
+        ' MPa (F/A + M/W, A = ' + numberCs(plocha) + ' mm², W = ' + numberCs(prurez) +
+        ' mm³). Vliv vrstev, výplně a vrubů zde není zahrnut.';
+}
+
+function zobrazZatizeni() {
+    const vstupy = ['massUpper', 'massLower', 'massHand'];
+    const hodnoty = vstupy.map(id => $(id).valueAsNumber);
+    if (!$('massForm').checkValidity()) {
+        $('loadRows').replaceChildren();
+        $('loadInfo').textContent = 'Zkontroluj zadané hmotnosti.';
+        return;
+    }
+    const [prvni, druhy, cep] = hodnoty.map(v => Number.isFinite(v) ? v * .001 : 0);
+    const hmotnosti = {prvni, druhy, cep, predmet:$('massPayload').valueAsNumber * .001};
+    $('loadInfo').textContent = hodnoty.some(v => !Number.isFinite(v))
+        ? 'Dílčí výpočet. Prázdné hmotnosti se vynechávají. Výchozích 7,4 g odpovídá výtisku koule podle sliceru.'
+        : 'Výpočet pro zadané hmotnosti. Ověření převodů serv a mechanických mezí vyžaduje zkoušku.';
+    const programy = {...presets};
+    if (own.length) programy.own = {name:'Vlastní polohy', frames:own};
+    const radky = Object.entries(programy).map(([id, program]) => {
+        const vysledek = projdiZatizeni(program.frames, hmotnosti);
+        const box = document.createElement('article');
+        const nadpis = document.createElement('h3');
+        nadpis.textContent = program.name;
+        const stav = document.createElement('p');
+        stav.textContent = vysledek.problem ||
+            (vysledek.prenos ? 'Přenos předmětu' : 'Bez uchopeného předmětu') +
+            ' · ' + numberCs(vysledek.pocet) + ' vyhodnocení';
+        box.append(nadpis, stav);
+        const pocitano = prvni + druhy + cep + (vysledek.prenos ? hmotnosti.predmet : 0);
+        if (!pocitano || vysledek.problem) {
+            stav.textContent += vysledek.problem ? ' Oprav události programu.' : '. Pro výpočet doplň hmotnosti ramene.';
+            return box;
+        }
+        vysledek.maxima.forEach(({moment,cas}, osa) => {
+            const skok = document.createElement('button');
+            const popis = document.createElement('span');
+            popis.textContent = ['Rameno', 'Loket', 'Otáčení'][osa];
+            const hodnota = document.createElement('strong');
+            hodnota.textContent = numberCs(moment * 1000, 2) + ' mN·m';
+            const casText = document.createElement('span');
+            casText.textContent = numberCs(cas, 2) + ' s';
+            skok.append(popis, hodnota, casText);
+            skok.title = 'Zobrazit polohu v simulátoru';
+            skok.onclick = () => {
+                otevriKartu('pohyb', true);
+                pickSeq(id);
+                moveTo(cas);
+                $('play').focus({preventScroll:true});
+            };
+            box.append(skok);
+        });
+        return box;
+    });
+    $('loadRows').replaceChildren(...radky);
+}
+$('massForm').addEventListener('submit', event => {
+    event.preventDefault();
+    zobrazZatizeni();
+});
+$('massForm').addEventListener('input', () => {
+    $('loadRows').replaceChildren();
+    $('loadInfo').textContent = 'Hmotnosti se změnily. Přepočítej zatížení.';
+});
+stanovZatizeniStojanu();
+
+const prehravac = document.querySelector('.transport');
+const karty = [...document.querySelectorAll('.navigace [role=tab]')];
+const nazvyKaret = karty.map(karta => karta.getAttribute('aria-controls'));
+function otevriKartu(id, zapis = false) {
+    if (!nazvyKaret.includes(id)) id = 'pohyb';
+    const stereo = id === 'stereoPanel';
+    if (id !== 'pohyb' && !stereo) stop();
+    // Kamery i model používají stejný program, čas a rychlost přehrávání.
+    if (stereo) $('simPane').insertBefore(prehravac, $('stereoResult'));
+    else $('pohyb').insertBefore(prehravac, document.querySelector('.auditpanel'));
+    karty.forEach((tlacitko, index) => {
+        const panel = $(nazvyKaret[index]);
+        const vybrana = panel.id === id;
+        tlacitko.tabIndex = vybrana ? 0 : -1;
+        tlacitko.setAttribute('aria-selected', String(vybrana));
+        panel.hidden = !vybrana;
+    });
+    if (zapis && location.hash !== '#' + id) {
+        history.pushState(null, '', '#' + id);
+    }
+    if (id === 'pohyb') fit();
+    if (id === 'stereoPanel') changeStereo();
+    if (id === 'zatez') zobrazZatizeni();
+}
+karty.forEach((karta, index) => {
+    karta.onclick = () => otevriKartu(nazvyKaret[index], true);
+    karta.onkeydown = event => {
+        let dalsi = index;
+        switch (event.key) {
+            case 'ArrowRight': dalsi = (index + 1) % karty.length; break;
+            case 'ArrowLeft': dalsi = (index + karty.length - 1) % karty.length; break;
+            case 'Home': dalsi = 0; break;
+            case 'End': dalsi = karty.length - 1; break;
+            default: return;
+        }
+        event.preventDefault();
+        karty[dalsi].focus();
+        otevriKartu(nazvyKaret[dalsi], true);
+    };
+});
+function podleOdkazu() {
+    const id = location.hash.slice(1);
+    if (id === 'uchyceni') $('uchyceni').open = true;
+    otevriKartu(id === 'uchyceni' ? 'tisk' : id);
+}
+window.addEventListener('hashchange', podleOdkazu);
+const katalog = [...document.querySelectorAll('.katalog article')];
+function bezDiakritiky(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function filtrujDily() {
+    const dotaz = bezDiakritiky($('hledat').value.trim());
+    let pocet = 0;
+    for (const polozka of katalog) {
+        polozka.hidden = !bezDiakritiky(polozka.textContent).includes(dotaz);
+        if (!polozka.hidden) pocet++;
+    }
+    $('vyberDilu').textContent = pocet ? 'Zobrazeno ' + pocet + ' z ' + katalog.length : 'Žádný odpovídající díl';
+}
+$('hledat').oninput = filtrujDily;
+filtrujDily();
+podleOdkazu();
 
 </script></body></html>

@@ -83,20 +83,40 @@ def poddajnost_clanku(Pd, L):
         D = Tr @ D @ T6; c = c * [-1, 1, 1]; radky = [[nm, k, (np.array(st) * [-1, 1, 1]).tolist()] for nm, k, st in radky]
     return D, c, radky
 
-def prispevek(D, cg, radky, R, p, w, sgn, C, kon):
-    """Posun konce řetězce (mm, svět) od poddajnosti jednoho dílu: D v souřadnicích dílu (R, p), síla w (MuJoCo [moment, síla] k bodu C) se znaménkem sgn."""
-    f = sgn * w[:, 3:]; tau_c = sgn * w[:, :3]; coef = []
+def sila_hmoty(kg, poloha_mm, cas):
+    """Reakce připojené hmoty [N] včetně setrvačných sil ve světových osách."""
+    v = np.gradient(poloha_mm / 1000, cas, axis=0)
+    return kg * (np.array([0, 0, -9.81]) - np.gradient(v, cas, axis=0))
+
+def prispevek(D, cg, radky, R, p, vnitrni, cas, C, kon, natoceni=False):
+    """Průhyb trupu od samostatných reakcí obou ramen, krku, baterie a případně švihové kyčle."""
+    coef = []
+    slozky = {}
     for nm, k, st in radky:
-        sw = np.einsum('nij,j->ni', R, np.array(st)) + p
-        Ms = tau_c + np.cross(C * 1000 - sw, f) / 1000.0
-        FL = np.einsum('nji,nj->ni', R, f); ML = np.einsum('nji,nj->ni', R, Ms); coef.append((FL if k < 3 else ML)[:, k % 3])
+        if nm not in slozky:
+            sw = np.einsum('nij,j->ni', R, np.array(st)) + p
+            if nm == 'baterie':
+                # Hmotnost baterie s řízením podle trup_skrin_mkp.ZAT.
+                f = sila_hmoty(0.45, sw, cas)
+                Ms = np.zeros_like(f)
+            else:
+                # Při zrcadlení stavu B se prohodí i strany úchytů.
+                j = {'rameno': 8, 'kyčel': 2, 'krk': 0}[nm.split()[0]]
+                if st[0] < 0 and j != 0:
+                    j += 10
+                w = -vnitrni[:, j]
+                f = w[:, 3:]
+                Ms = w[:, :3] + np.cross(C - sw / 1000, f)
+            slozky[nm] = np.hstack([np.einsum('nji,nj->ni', R, a) for a in (f, Ms)])
+        coef.append(slozky[nm][:, k])
     d = np.stack(coef, 1) @ D; tw = np.einsum('nij,nj->ni', R, d[:, :3]); th = np.einsum('nij,nj->ni', R, d[:, 3:])
-    return tw + np.cross(th, kon - (np.einsum('nij,j->ni', R, cg) + p))
+    posun = tw + np.cross(th, kon - (np.einsum('nij,j->ni', R, cg) + p))
+    return (posun, th) if natoceni else posun
 
 def poddajnost_trupu():
     """Poddajnost skříně trupu pro řetězce (trup-skrin.json, ověření jemnou sítí): kyčel P vůči vetknuté kyčli L (stav B) a úchyty ramen vůči oběma
     kyčlím (stav A). Levá kyčel zrcadlením pravé. Vrací {řetěz: (D, těžiště, řádky)} v souřadnicích trupu, nebo {} když D chybí."""
-    T = json.loads((UK / 'trup-skrin.json').read_text()).get('overeni') or {}; st = (T.get('hodnoty') or {}).get('stavy') or {}
+    T = json.loads((UK / 'trup-skrin.json').read_text(encoding='utf-8')).get('overeni') or {}; st = (T.get('hodnoty') or {}).get('stavy') or {}
     def g(stav, sk): return (st.get(stav) or {}).get('tuhost', {}).get(sk)
     out = {}
     for ret, stav, sk, zrc in (('noha P', 'B', 'kyčel P', False), ('noha L', 'B', 'kyčel P', True), ('ruka L', 'A', 'rameno L', False), ('ruka P', 'A', 'rameno P', False)):
@@ -108,10 +128,19 @@ def poddajnost_trupu():
         out[ret] = (D, c, radky)
     return out
 
-def pruhyb_ukolu(z, Pd, konce, t_od=1.0, trup=None):
+def pruhyb_ukolu(z, Pd, konce, t_od=1.0, trup=None, bremena=None):
     """Průhyb konců řetězců (mm, svět) v každém vzorku záznamu. konce = {řetěz: (článek, bod v souřadnicích článku, mm)}.
     trup = poddajnost_trupu(): podíl skříně – u nohy jen ve švihu (méně zatížená kyčel; stojná kyčel vetknutá), u paže vůči oběma kyčlím."""
     t = z['t']; ok = np.where(t > t_od)[0]; F_int = z['int']; F_ext = z['ext']; C = z['c']; POS = z['pos'] * 1000; MAT = z['mat'].reshape(len(t), 23, 3, 3)
+    if bremena:
+        # MuJoCo zahrnuje břemeno do hmotnosti předloktí. Osy nad ním už
+        # nesou jeho tíhu, ale vnější zatížení vlastní dlaně v cfrc_ext chybí.
+        F_ext = F_ext.copy()
+        for L, (kg, bod) in bremena.items():
+            misto = POS[:, L] + np.einsum('nij,j->ni', MAT[:, L], bod)
+            sila = sila_hmoty(kg, misto, t)
+            F_ext[:, L, 3:] += sila
+            F_ext[:, L, :3] += np.cross(misto / 1000 - C, sila)
     vys = {}; svih = {'noha L': np.linalg.norm(F_int[:, 2, 3:], axis=1) < np.linalg.norm(F_int[:, 12, 3:], axis=1)}; svih['noha P'] = ~svih['noha L']
     for nazev, retez in RETEZY.items():
         Lk, bod = konce[nazev]; Rk = MAT[:, Lk]; pk = POS[:, Lk]; kon = np.einsum('nij,j->ni', Rk, bod) + pk   # konec ve světě (mm)
@@ -137,10 +166,13 @@ def pruhyb_ukolu(z, Pd, konce, t_od=1.0, trup=None):
         s_trupem = None
         if trup and nazev in trup:   # skříň trupu: síla končetiny na trup = −(trup → první článek)
             D_, cg_, rad_ = trup[nazev]
-            dt = prispevek(D_, cg_, rad_, MAT[:, 22], POS[:, 22], F_int[:, retez[0]], -1.0, C, kon)
-            if nazev in svih: dt = dt * svih[nazev][:, None]
+            dt, th = prispevek(D_, cg_, rad_, MAT[:, 22], POS[:, 22], F_int, t, C, kon, natoceni=True)
+            if nazev in svih:
+                dt = dt * svih[nazev][:, None]
+                th = th * svih[nazev][:, None]
             m2 = np.linalg.norm(celkem + dt, axis=1); j2 = ok[np.argmax(m2[ok])]
             s_trupem = dict(max_mm=float(m2[j2]), cas_s=float(t[j2]), trup_mm=float(np.linalg.norm(dt[j2])), trup_max_mm=float(np.linalg.norm(dt[ok], axis=1).max()))
+            s_trupem['natoceni_deg'] = float(np.degrees(np.linalg.norm(th[ok], axis=1).max()))
         import kriteria as K
         mez_sim = (K.MEZE['retezec_nohy_mm'] if nazev.startswith('noha') else K.MEZE['retezec_mm']) / K.FAKTOR_PROVOZ   # mez řetězce v provozu převedená na simulaci
         vys[nazev] = dict(max_mm=float(mag[i_max]), p95_mm=float(np.percentile(mag[ok], 95)), p50_mm=float(np.median(mag[ok])), cas_s=float(t[i_max]),

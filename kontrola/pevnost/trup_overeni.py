@@ -36,7 +36,8 @@ def main():
         print(f'  síť: {len(m.faces)} ploch povrchu, {len(elems)} prvků', flush=True); r = {}; its = []
         for k in ('A', 'B'):
             if k not in stavy and not (k == 'A' and 'C' in stavy): continue
-            mezi = TS.PRAC / f'overeni-{k}-{"".join(stavy)}-{len(elems)}.pkl'   # mezivýsledek stavu (výpočet stavu trvá přes 20 min)
+            # R18 změnila moment krku i blokování. Dřívější případy nelze znovu použít.
+            mezi = TS.PRAC / f'overeni-r18-{k}-{"".join(stavy)}-{len(elems)}.pkl'
             if x.pokracuj and mezi.exists():
                 z = pickle.loads(mezi.read_bytes()); rr, it_ = z['rr'], z['its']; print(f'  stav {k}: mezivýsledek {mezi.name}', flush=True)
             else:

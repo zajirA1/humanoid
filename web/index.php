@@ -145,12 +145,65 @@ header('Cache-Control: no-store');
 ?><!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Přihlášení · Humanoid</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f1ea;color:#1f2a30;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-form{width:min(340px,calc(100vw - 48px));background:#fffdf8;border:1px solid #d9d2c4;border-radius:14px;padding:24px}
-h1{font-size:20px;margin:0 0 16px}label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #c9c1b2;border-radius:8px}
-button{margin-top:14px;width:100%;font:600 16px/1 inherit;padding:12px;border:0;border-radius:8px;background:#1f2a30;color:#fff;cursor:pointer}
-p{color:#8a3a2a;margin:12px 0 0}input:focus-visible,button:focus-visible{outline:2px solid #ad653a;outline-offset:2px}</style></head>
+<style>
+:root { color-scheme: dark }
+* { box-sizing: border-box }
+body {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1.2rem;
+    background: radial-gradient(ellipse at 50% 42%, #1a2c3d, #0d141e 65%);
+    color: #eef5fc;
+    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+form {
+    width: min(100%, 25rem);
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: 1px solid #35495e;
+    border-radius: 18px;
+    background: #151f2c;
+    box-shadow: 0 18px 64px #050c164d;
+}
+h1 {
+    position: relative;
+    margin: 0 0 1.6rem;
+    padding-top: 3.85rem;
+    font-size: clamp(1.3rem, 5vw, 1.55rem);
+    letter-spacing: -.035em;
+    font-weight: 650;
+    line-height: 1.2;
+}
+h1::before, h1::after { content: ""; position: absolute }
+h1::before {
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: #55e1c4;
+}
+h1::after {
+    box-sizing: border-box;
+    left: 7px;
+    top: 11px;
+    width: 30px;
+    height: 22px;
+    border: 3px solid #102936;
+    border-radius: 8px;
+    background: radial-gradient(ellipse 2.4px 3.7px at 30% 50%, #102936 85%, transparent 100%),
+                radial-gradient(ellipse 2.4px 3.7px at 70% 50%, #102936 85%, transparent 100%);
+}
+label { display: block; color: #c9d9e8; font-weight: 550; margin-bottom: .48rem }
+input, button { width: 100%; padding: .72rem .9rem; font: inherit; border-radius: 9px }
+input { color: #eef5fc; background: #101925; border: 1px solid #445d74 }
+button { margin-top: 1.2rem; background: #55e1c4; color: #082a27; border: 0; font-weight: 650; cursor: pointer }
+button:hover { background: #83eed7 }
+input:focus-visible, button:focus-visible { outline: 2px solid #55e1c4; outline-offset: 3px }
+p[role="alert"] { color: #ffb3a5; margin: 1rem 0 0 }
+</style></head>
 <body><form method="post" action="<?= $adresaModelu ?>" autocomplete="on">
 <h1><?= $emil ? 'Emil na vysavači' : 'Humanoid' ?> · simulátor</h1>
 <label for="heslo">Heslo</label>

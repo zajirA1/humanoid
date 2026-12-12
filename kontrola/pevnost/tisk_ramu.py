@@ -75,7 +75,7 @@ def sablona():
     with zipfile.ZipFile(SABLONA) as z:
         return json.loads(z.read('Metadata/project_settings.config'))
 
-def projekt_3mf(cesta, nazev, popis, v, f, nastaveni):
+def projekt_3mf(cesta, nazev, popis, v, f, nastaveni, etapa=7):
     """Projekt 3MF ve formátu, který OrcaSlicer a Anycubic Slicer Next otevřou s nastavením (jako projekty Emila na vysavači)."""
     CORE = 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'; BBL = 'http://schemas.bambulab.com/package/2021'
     vs = ''.join(f'<vertex x="{x:.4f}" y="{y:.4f}" z="{z:.4f}" />' for x, y, z in v)
@@ -83,7 +83,7 @@ def projekt_3mf(cesta, nazev, popis, v, f, nastaveni):
     model = (f'<?xml version="1.0" encoding="UTF-8"?>\n<model xmlns="{CORE}" xml:lang="cs-CZ" unit="millimeter" xmlns:BambuStudio="{BBL}">'
              f'<metadata name="Application">BambuStudio-01.09.00.06</metadata><metadata name="BambuStudio:3mfVersion">1</metadata>'
              f'<metadata name="Designer">Humanoid H22</metadata><metadata name="Title">{esc(nazev)}</metadata>'
-             f'<metadata name="Description">{esc(popis)}</metadata><metadata name="BambuStudio:Generator">Humanoid H22 – pevnost etapa 7</metadata>'
+             f'<metadata name="Description">{esc(popis)}</metadata><metadata name="BambuStudio:Generator">Humanoid H22 – pevnost etapa {etapa}</metadata>'
              f'<resources><object id="1" type="model" name="{esc(nazev)}"><mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object></resources>'
              f'<build><item objectid="1" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1" /></build></model>')
     nast = (f'<?xml version="1.0" encoding="UTF-8"?>\n<config><object id="1"><metadata key="name" value="{esc(nazev)}" /><metadata key="extruder" value="1" />'

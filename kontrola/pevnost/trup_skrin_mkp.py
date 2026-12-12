@@ -16,14 +16,14 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / 'kontr
 import prepocet as P, kriteria as K
 import paze as PZ, prostor as PR, mkp as MK, ram_rust as RR, trup_skrin as TS
 H = TS.H; PRAC = TS.PRAC
-STALL = 3 * 0.980665
+STALL = K.STALL_3215
 ZAT = {   # nejhorší ze všech úkolů (zdroj/pevnost/ukoly), F N, Mb N·m, Mx N·m
     'rameno': dict(F=17.19, Mb=1.057, Mx=1.033, stall=STALL, Mb_mezni=STALL),               # ohyb v mezním stavu: blokovací moment serva bočního zdvihu nebo lokte
-    'kycel_svih': dict(F=0.76 * 9.81 * 1.5, Mb=0.76 * 9.81 * 0.12 * 1.5, Mx=0.3, stall=STALL, Mb_mezni=3 * 2.24152),
+    'kycel_svih': dict(F=0.76 * 9.81 * 1.5, Mb=0.76 * 9.81 * 0.12 * 1.5, Mx=0.3, stall=STALL, Mb_mezni=K.STALL_DVOJICE),
     # druhá kyčel ve stoji na jedné noze nese švihovou nohu (0,76 kg, těžiště ~120 mm, dynamika 1,5×). Špičky kloubu (34,5 N, 2,0 N·m z chůze) vznikají
     # ve stojné fázi, tedy na kyčli, která je ve stavu B vetknutá – přičíst je i druhé kyčli by je počítalo dvakrát. Přetlačování nohou ve stoji na obou
     # nohou kryje mezní stav: moment v ose = blokovací moment serva kyčle, ohyb = blokovací moment dvojice serv bočního náklonu.
-    'krk': dict(F=2.88, Mb=0.196, Mx=0.007, stall=3 * 0.104, Mb_mezni=3 * 0.104),
+    'krk': dict(F=2.88, Mb=0.196, Mx=0.007, stall=K.STALL_XL330, Mb_mezni=K.STALL_XL330),
     'baterie': dict(F=0.45 * 9.81 * 2, Mb=0.0, Mx=0.0, stall=0.0),                              # baterie a řízení ~0,45 kg, dynamika 2 g
 }
 ZAT_ZDROJ = 'etapa 4 (úkoly R16)'
@@ -65,7 +65,7 @@ def skupiny(D):
     fixL, fixP = body(items, 2), body(items, 12)
     bat = np.vstack([body(items, None, 'podlozka_baterie'), body(items, None, 'pasek_baterie')])
     ramL = g('rameno L', body(items, 8), 8, ZAT['rameno']); ramP = g('rameno P', body(items, 18), 18, ZAT['rameno'])
-    krk = g('krk', body(items, 0), 0, ZAT['krk'], jen_sily=True)
+    krk = g('krk', body(items, 0), 0, ZAT['krk'])
     bater = dict(nazev='baterie', body=bat, stred=bat.mean(0), osa=np.array([0, 0, 1.0]), Z=ZAT['baterie'], fak=FAK, jen_sily=True)
     kyc = g('kyčel P', fixP, 12, ZAT['kycel_svih'])
     return fixL, fixP, [ramL, ramP, krk, bater], kyc

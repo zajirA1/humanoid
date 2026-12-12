@@ -33,7 +33,8 @@ def nahrad(text, stary, novy):
 
 
 def aplikuj(text, profily):
-    text = nahrad(text, 'EMIL H22 / R16 · APLIKACE 0.9.2', 'EMIL H22 / R16 · APLIKACE 0.10.0')
+    if 'EMIL H22 / R16 · APLIKACE 0.9.2' in text:
+        text = nahrad(text, 'EMIL H22 / R16 · APLIKACE 0.9.2', 'EMIL H22 / R16 · APLIKACE 0.10.0')
     bloky = []
     for klic, profil in profily.items():
         raw = json.dumps(profil, separators=(',', ':'), allow_nan=False).encode()

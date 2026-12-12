@@ -1,5 +1,8 @@
 function render(){if(!width)return;const fs=active(),q=manual||sample(fs,currentTime),o=carried(fs,currentTime,q);
- simulatedStereo(q,o.pos);camera();drawFloor(fs);drawLaserPlane(q,o.held);drawMeshes(world(q,o.pos));}
+ simulatedStereo(q, o.pos);
+ if ($('pohyb').hidden) return;
+ camera(); drawFloor(fs); drawLaserPlane(q, o.held); drawMeshes(world(q, o.pos));
+}
 function setMsg(t){$('notice').textContent=t;}
 function stop(){playing=false;$('play').textContent='Přehrát';}
 function moveTo(t,idx=-1){stop();manual=null;currentTime=clamp(t,0,active().at(-1)?.t_s||0);selected=idx;if(idx>=0&&editing){$('pname').value=active()[idx].label;$('event').value=active()[idx].event||'';}ui();render();}
@@ -8,13 +11,13 @@ function ui(){
  const fs=active(),q=manual||sample(fs,currentTime),tip=arm(q).tip,o=carried(fs,currentTime,q),outside=check(q,o.held),end=fs.at(-1)?.t_s||0;
  const at=fs.findIndex(f=>f.t_s>=currentTime-.00001),idx=at<0?fs.length-1:at;
  $('stageName').textContent=presets[seq]?.name||'Vlastní polohy';$('phase').textContent=manual?'Ruční nastavení':fs[idx]?.label||'Prázdný program';
- $('time').textContent=currentTime.toFixed(1)+' / '+end.toFixed(1)+' s';$('timebar').max=end||1;$('timebar').value=currentTime;
+ $('time').textContent=numberCs(currentTime, 2)+' / '+numberCs(end, 2)+' s';$('timebar').max=end||1;$('timebar').value=currentTime;
  $('coords').textContent=['X','Y ↑','Z'].map((k,i)=>k+' '+Math.round(tip[i])).join('  ·  ')+' mm';$('object').textContent='Předmět · '+o.state;
- names.forEach((k,i)=>{$('q'+i).value=q[i];$('v'+i).textContent=q[i].toFixed(1)+(i===3?' mm':'°');});
+ names.forEach((k,i)=>{$('q'+i).value=q[i];$('v'+i).textContent=numberCs(q[i], 1)+(i===3?' mm':'°');});
  updateScanLabel(q,o.held);
  const st=$('status');st.textContent=outside.length?'Možný průnik · '+outside.join(', '):o.issue||'Kontrolované obálky mají v této poloze volný průchod.';st.classList.toggle('warn',!!outside.length||!!o.issue);
  $('count').textContent='Vlastní program · '+own.length+' poloh';$('undo').disabled=!own.length;$('replace').disabled=seq!=='own'||selected<0;$('play').disabled=fs.length<2;
- $('save').disabled=!fs.length;$('timebar').disabled=fs.length<2;$('demoTab').setAttribute('aria-selected',String(!editing));$('teachTab').setAttribute('aria-selected',String(editing));$('teachBox').hidden=!editing;
+ $('save').disabled=!fs.length;$('timebar').disabled=fs.length<2;$('demoTab').setAttribute('aria-pressed',String(!editing));$('teachTab').setAttribute('aria-pressed',String(editing));$('teachBox').hidden=!editing;
  $('hint').textContent=editing?'Nastav klouby a ulož polohu. Čas přesunu platí od předchozí polohy.':'Úhly ukazují právě přehrávanou polohu. Pro změnu použij Učení poloh.';
  [...$('steps').children].forEach((b,i)=>b.classList.toggle('current',i===(selected>=0?selected:idx)));
 }

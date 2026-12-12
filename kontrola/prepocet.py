@@ -119,7 +119,7 @@ def mj_xml(P,E,links,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,kp_scale=1.
 <default class="env"><geom contype="1" conaffinity="2"/></default><default class="foot"><geom contype="2" conaffinity="1"/></default><default class="pad"><geom contype="2" conaffinity="1"/></default></default>
 <worldbody><geom name="floor" type="plane" size="2 2 .1" class="env"/><geom name="step" type="box" pos="0 -0.14 {step_h*MM/2:.5f}" size="0.33 0.14 {step_h*MM/2:.5f}" class="env"/>
 <body name="b22" pos="0 0 0"><freejoint name="root"/>{inertial(22)}{''.join(body(c) for c in children[22])}</body></worldbody><actuator>{act}</actuator></mujoco>'''
-def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,y_offset=0.0,settle=1.0,tail=3.0,vyvazovani=None,momenty=False,*,casy_s=None,pohon=None,hz_zaznamu=6,vzorek_pohonu=None):
+def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.0,y_offset=0.0,settle=1.0,tail=3.0,vyvazovani=None,momenty=False,*,casy_s=None,pohon=None,hz_zaznamu=6,vzorek_pohonu=None,vzorek_auditu=None):
     import mujoco
     MM=1e-3; m=mujoco.MjModel.from_xml_string(mj_xml(P,E,links,mu,step_h,mass_scale,lim_scale,G=G)); d=mujoco.MjData(m)
     Q=np.radians(np.array([f['q'] for f in frames])); n=len(frames); T=(n-1)/HZ
@@ -162,6 +162,8 @@ def simuluj(frames,P,E,links,G,ff,mu=0.5,step_h=STEP,mass_scale=1.0,lim_scale=1.
             m.actuator_forcerange[:,1]=np.minimum(lim,blokovani*np.clip(1-v,0,1))
             if t>=0: pomer_rychlosti=np.maximum(pomer_rychlosti,np.abs(v))
         mujoco.mj_step(m,d); af=np.abs(d.actuator_force); pk=np.maximum(pk,af)
+        if vzorek_auditu is not None and 0 <= t <= T + 1e-9:
+            vzorek_auditu(t, m, d)
         if vzorek_pohonu is not None and 0 <= t <= T + 1e-9:
             # Obě veličiny vyčíslil MuJoCo v témže kroku, před integrací polohy.
             vzorek_pohonu(k, t, d.actuator_force, d.actuator_velocity)
