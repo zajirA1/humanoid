@@ -5,6 +5,12 @@ on:
   workflow_dispatch:   # spouští i workflow Nová revize po svém commitu (commit přes GITHUB_TOKEN push událost nevyvolá)
 permissions:
   contents: read
+# Nová revize nahradí rozpracovanou kontrolu téhož PR.
+# Běhy na main a ruční kontroly mají každý vlastní skupinu.
+concurrency:
+  group: humanoid-kontrola-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   kontrola:
     runs-on: ubuntu-latest
