@@ -10,6 +10,10 @@ grep -q 'Require all denied' web/app/.htaccess
 grep -q 'Require all denied' web/soukrome/.htaccess
 grep -q 'Disallow: /' web/robots.txt
 test -s web/app/emil-h22.html
+python3 -I zdroj/luna/sestav.py --kontrola
+node --check zdroj/luna/scena.js
+node --check zdroj/luna/rozhrani.js
+node testy/t_luna.js
 (cd testy && node t_engine.js)
 (cd testy && node t_proudy.js)
 (cd testy && node t_emil_eta.js)

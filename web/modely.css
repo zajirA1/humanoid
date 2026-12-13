@@ -33,5 +33,5 @@
 }
 @media (max-width: 600px) {
     #robot-modely, .h-ready #robot-modely { padding-inline: .7rem }
-    #robot-modely a { flex: 1 1 0; padding: .7rem .3rem .6rem; font-size: .9rem }
+    #robot-modely a { flex: 1 1 auto; min-width: 0; padding: .7rem .3rem .6rem; font-size: clamp(.78rem, 3.4vw, .9rem) }
 }

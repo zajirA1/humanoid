@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luna · Chůze a momenty</title>
+<style>{{styl.css}}</style>
+</head>
+<body>
+<main>
+<header>
+ <svg class="logo" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#55e1c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="12" width="38" height="28" rx="8"/><path d="M7 16 4 9l9 1 4 2m18 0 4-2 9-1-3 7"/><path stroke-width="4" d="M18 22v5m16-5v5"/><path d="m22 32 4 2 4-2"/></svg>
+ <div><h1>Luna <span>XGO-Lite2</span></h1><p>Simulace chůze a momentů v kloubech</p></div>
+ <div class="akce"><button id="reset" title="Obnovit výchozí hodnoty"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.6 8.6 0 1 1 1 7"/></svg>Obnovit</button>
+ <button id="export" title="Export do CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
+</header>
+<section class="deska">
+ <div class="hlavni">
+  <article class="panel vystup">
+   <div class="prostor">
+    <canvas id="pes" aria-label="Prostorový model robota a terénu. Pohled otočíte tažením a přiblížíte kolečkem nebo dvěma prsty."></canvas>
+    <div class="pohled">
+      <strong id="faze"></strong>
+      <div class="skupina"><button id="iso" title="Výchozí prostorový pohled">3D</button><button id="bok">Z boku</button></div>
+    </div>
+   </div>
+   <div class="prehravac">
+    <div class="radek"><button class="hlavniBtn" id="start"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8z"/></svg>Spustit</button>
+    <button id="zpet" aria-label="Předchozí fáze" title="Předchozí fáze"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+    <button id="vpred" aria-label="Další fáze" title="Další fáze"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+    <input id="posun" type="range" min="0" max="1" value="0" aria-label="Průběh simulace"><output id="procent" for="posun"></output>
+    <select id="rychlost" aria-label="Rychlost přehrávání" title="Mění pouze rychlost přehrávání"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+    <div class="vrstvy"><label><input id="opory" type="checkbox" checked>Opory a těžiště</label><label><input id="sily" type="checkbox">Síly</label><label><input id="stopa" type="checkbox">Dráha tlapky</label><span id="kontakt"></span></div>
+   </div>
+  </article>
+  <div class="panel souhrn">
+   <div><small>Celá trasa</small><strong id="verdikt"></strong><button class="odkaz" id="problem"></button></div>
+   <div><small>Nejvyšší moment</small><b id="maximum"></b><button class="odkaz" id="spicka"></button></div>
+   <div><small>Nejmenší rezerva opory</small><b id="minimum"></b><button class="odkaz" id="nejmene">Ukázat polohu</button></div>
+  </div>
+ </div>
+ <aside class="panel zadani">
+  <h2>Nastavení zkoušky</h2>
+  <div id="karty" class="skupina"></div>
+  <div id="nastaveni"></div>
+  <div class="podrobnosti"><span>Modelový výpočet</span><a href="#metoda">Předpoklady ↓</a></div>
+ </aside>
+</section>
+<div id="riziko" role="status"></div>
+<section class="analyza">
+ <article class="panel graf">
+  <div class="nadpis"><h2>Moment v průběhu trasy</h2><select id="vyber" aria-label="Noha v grafu"></select></div>
+  <div class="legenda"><span>Vybočení</span><span>Kyčel</span><span>Koleno</span><span id="reference"></span></div>
+  <canvas id="graf" aria-label="Moment tří kloubů vybrané nohy v N·m podle průběhu trasy. Kliknutím vyberete polohu."></canvas>
+  <div class="pomoc">Posunem v grafu vybereš polohu. Přerušovaná čára značí srovnávací moment.</div>
+ </article>
+ <article class="panel klouby">
+  <div class="nadpis"><h2>Všech 12 kloubů</h2><div class="skupina"><button id="nyni" aria-pressed="true">Teď</button><button id="maxima" aria-pressed="false">Max.</button></div></div>
+  <table><thead><tr><th>Tlapka</th><th>Vybočení</th><th>Kyčel</th><th>Koleno</th><th>Síla</th></tr></thead><tbody id="hodnoty"></tbody></table>
+  <div class="pomoc" id="popisTab"></div>
+ </article>
+</section>
+<section class="panel porovnani" id="serie">
+ <div class="nadpis"><div><h2>Zkouška různých výšek</h2><p id="serieHint">Stejný krok a zatížení pro více překážek. Vyber výsledek pro přehrání.</p></div><button id="srovnat">Porovnat výšky</button></div>
+ <div id="vysky"></div>
+</section>
+<section class="panel porovnani">
+ <div class="nadpis"><div><h2>Porovnání pokusů</h2><p id="poznamka">Ulož nastavení a vyzkoušej třeba jinou výšku kroku.</p></div><button id="ulozit">+ Uložit pokus</button></div>
+ <div id="pokusy"></div>
+</section>
+<details class="panel" id="metoda">
+ <summary>Co přesně simulace počítá</summary>
+ <div class="text">
+  <div><h3>Mechanika a rozsah</h3><p>Každá poloha předepisuje polohu trupu a tlapek. Inverzní kinematika dopočítá klouby. Model rozdělí tíhu včetně případného nákladu mezi opory a odhadne velikost momentu v každé ose ze svislé síly a jejího ramene. Rychlost přehrávání nemění výpočet.</p>
+  <p>Rezerva opory je vzdálenost svislého průmětu těžiště od okraje opěrné plochy. Záporná hodnota znamená, že je mimo ni. Pak nelze udržet statickou rovnováhu. Hodnoty z neproveditelných poloh ukazují pouze požadavky zkoušené dráhy.</p></div>
+  <div><h3>Čím se model liší od skutečné Luny</h3><p>Jde o kvazistatický odhad s bodovým těžištěm. Nezahrnuje setrvačnost, rázy, smyk, ohyb dílů, vlastní tíhu jednotlivých článků ani odezvu firmwaru. Nohy mají v kontrole terénu zjednodušený obrys, tlapka má poloměr 9 mm. Vzájemné střety nohou, kontakt chapadla ani skutečné úhlové dorazy serv se nekontrolují. Náklad působí 45 mm před přední osou a 60 mm nad ní ve směru těla. Kniha je pevný blok, ve skutečnosti se může posunout.</p>
+  <p>Průchod bez zjištěného problému platí jen pro vzorkované polohy modelu. Nezaručuje průchod skutečného robota. Předvolby zdvihu jsou návrhy trajektorií. Simulátor neposílá žádné povely do Luny.</p></div>
+  <div><h3>Podklady a kalibrace</h3><p>Výchozí rozteče os a délky vycházejí z <a href="https://wiki.elecfreaks.com/en/pico/cm4-xgo-robot-kit/xgo2-overview/" target="_blank" rel="noopener noreferrer">3D sestavy XGO-Lite2</a>. <a href="https://wiki.elecfreaks.com/en/pico/cm4-xgo-robot-kit/product-parameters/xgo-lite-v2-product-parameters/" target="_blank" rel="noopener noreferrer">Výrobce</a> uvádí 575 g a 2,3 kgf·cm při 6 V, tedy přibližně 0,226 N·m. Trvalý provozní moment tím není ověřen.</p>
+  <p>Pro srovnání s konkrétním strojem zadej změřenou hmotnost, polohu těžiště, délky článků a vlastní mez. Časová osa vyjadřuje postup v modelu. CSV obsahuje všechny polohy, vstupní hodnoty, kontakty, síly a momenty.</p></div>
+ </div>
+</details>
+<footer>Luna · vývojový simulátor 1.0 <span>Výpočty probíhají v prohlížeči</span></footer>
+</main>
+<script>{{model.js}}</script>
+<script>{{scena.js}}</script>
+<script>{{rozhrani.js}}</script>
+</body>
+</html>

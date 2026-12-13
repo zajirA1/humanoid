@@ -28,8 +28,16 @@ function pokusy_nacti(string $soukrome): array {
 }
 $klic = sha1((string) ($_SERVER['REMOTE_ADDR'] ?? '?'));
 $chyba = '';
-$emil = ($_GET['model'] ?? '') === 'emil';
-$adresaModelu = $emil ? './?model=emil' : './';
+$modely = [
+    '' => ['Humanoid H22', 'emil-h22.html'],
+    'emil' => ['Emil na vysavači', 'emil-eta.html'],
+    'luna' => ['Luna', 'luna.html'],
+];
+$model = is_string($_GET['model'] ?? null) && isset($modely[$_GET['model']]) ? $_GET['model'] : '';
+function adresa_modelu(string $klic): string {
+    return $klic === '' ? './' : './?model=' . $klic;
+}
+$adresaModelu = adresa_modelu($model);
 
 if (isset($_GET['odhlasit'])) {
     $_SESSION = [];
@@ -118,7 +126,7 @@ if (!empty($_SESSION['ok']) && ($_GET['data'] ?? '') === 'kondo') {
 }
 
 if (!empty($_SESSION['ok'])) {
-    $soubor = __DIR__ . ($emil ? '/app/emil-eta.html' : '/app/emil-h22.html');
+    $soubor = __DIR__ . '/app/' . $modely[$model][1];
     if (!is_file($soubor)) { http_response_code(500); exit('Soubor simulátoru na serveru chybí.'); }
     if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
     header('Content-Type: text/html; charset=utf-8');
@@ -131,9 +139,11 @@ if (!empty($_SESSION['ok'])) {
     $meta = '<meta name="robot-csrf" content="' . htmlspecialchars((string) $_SESSION['csrf'], ENT_QUOTES) . '"><meta name="robot-api" content="api.php">';
     $meta .= '<link rel="stylesheet" href="./modely.css">';
     $aktualni = ' aria-current="page"';
-    $navigace = '<nav id="robot-modely" aria-label="Model robota">'
-        . '<a href="./"' . ($emil ? '' : $aktualni) . '>Humanoid H22</a>'
-        . '<a href="./?model=emil"' . ($emil ? $aktualni : '') . '>Emil na vysavači</a></nav>';
+    $navigace = '<nav id="robot-modely" aria-label="Model robota">';
+    foreach ($modely as $id => [$nazev]) {
+        $navigace .= '<a href="' . adresa_modelu($id) . '"' . ($model === $id ? $aktualni : '') . '>' . $nazev . '</a>';
+    }
+    $navigace .= '</nav>';
     $html = (string) file_get_contents($soubor);
     $html = preg_replace('~</head>~i', $meta . '$0', $html, 1);
     echo preg_replace('~<body\b[^>]*>~i', '$0' . $navigace, $html, 1);
@@ -144,7 +154,7 @@ if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
 header('Cache-Control: no-store');
 ?><!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Přihlášení · Humanoid</title>
+<meta name="robots" content="noindex, nofollow"><title>Přihlášení · <?= $model === 'luna' ? 'Luna' : 'Humanoid' ?></title>
 <style>
 :root { color-scheme: dark }
 * { box-sizing: border-box }
@@ -205,7 +215,7 @@ input:focus-visible, button:focus-visible { outline: 2px solid #55e1c4; outline-
 p[role="alert"] { color: #ffb3a5; margin: 1rem 0 0 }
 </style></head>
 <body><form method="post" action="<?= $adresaModelu ?>" autocomplete="on">
-<h1><?= $emil ? 'Emil na vysavači' : 'Humanoid' ?> · simulátor</h1>
+<h1><?= $model === '' ? 'Humanoid' : $modely[$model][0] ?> · simulátor</h1>
 <label for="heslo">Heslo</label>
 <input type="password" id="heslo" name="heslo" autocomplete="current-password" required autofocus>
 <input type="hidden" name="csrf" value="<?= htmlspecialchars((string) $_SESSION['csrf'], ENT_QUOTES) ?>">

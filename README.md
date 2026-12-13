@@ -57,3 +57,9 @@ bash .github/kontrola.sh     hesla v repozitáři, PHP, výpočet sil proti refe
 - Rozpis mezer po jednotlivých dílech (dialog Mezery dílů) a podrobná zpráva R13 jsou z R13; R15 se liší jen ve fázi 3 a souhrnné hodnoty R15 jsou v oddílu R15.
 - Skripty ve `vypocty/` (původní hledání pohybu R13) mají cesty natvrdo (`/home/claude/sim`, `/home/claude/work`) a potřebují data
   vytěžená z původní stránky a mezivýsledky z e2. Jsou uložené kvůli dohledatelnosti, ne jako hotový nástroj.
+
+## Luna • chůze a momenty
+
+Za stejným přihlášením je vedle H22 a ETA třetí volba [Luna](https://robot.caribhaus.com/?model=luna). Má vlastní číslování 1.0, revize H22 a ETA se nemění. Obsahuje pět profilů terénu, přenos váhy, 12 momentů, graf, porovnání výšek a export CSV. [Geometrie, kalibrace a zdroje](zdroj/luna/podklady.md) odlišují referenční CAD a katalogové parametry od veličin konkrétního stroje. Jde o offline kvazistatiku. Simulace nepředává povely do Luny.
+
+Zdroj je v `zdroj/luna/`. Po změně spusť `python3 -I zdroj/luna/sestav.py` a ulož i výsledný `web/app/luna.html`. Součástí `bash .github/kontrola.sh` je kontrola shody sestavení a `node testy/t_luna.js`. Interaktivní zkoušku v dočasné kopii spouští `python3 -I testy/t_luna_web.py` s PHP, Playwright a Chromium (cesta přes proměnnou `CHROMIUM`). Test používá dočasnou relaci bez produkčních údajů. Při vydání se porovnávají všechny tři přihlášené stránky i zamítnutí přímého přístupu k souboru Luny.

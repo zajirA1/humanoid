@@ -117,6 +117,18 @@ def main():
         raise ValueError(f"Neočekávané zpřístupnění souboru {name}")
 
     base = Path("web/app")
+    luna = Formular()
+    stranka = get("?model=luna").decode()
+    luna.feed(stranka)
+    if not luna.csrf or luna.action != "./?model=luna" or "LunaModel" in stranka:
+        raise ValueError("Chyba ochrany nebo cílové záložky Luny.")
+    try:
+        get("app/luna.html")
+    except HTTPError as chyba:
+        if chyba.code != 403:
+            raise
+    else:
+        raise ValueError("Nechráněný přístup k simulátoru Luny.")
     form = Formular()
     form.feed(get("?model=emil").decode())
     if not form.csrf or form.action != "./?model=emil":
@@ -128,12 +140,14 @@ def main():
     css = b'<link rel="stylesheet" href="./modely.css">'
     if get("modely.css") != Path("web/modely.css").read_bytes():
         raise ValueError("Styly záložek neodpovídají vydání.")
-    for model, odpoved in [("emil-eta", emil), ("emil-h22", get(""))]:
+    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna"))]:
         aktivni = ' aria-current="page"'
         prvni = aktivni if model == "emil-h22" else ""
         druhy = aktivni if model == "emil-eta" else ""
+        treti = aktivni if model == "luna" else ""
         nav = (f'<nav id="robot-modely" aria-label="Model robota"><a href="./"{prvni}>Humanoid H22</a>'
-               f'<a href="./?model=emil"{druhy}>Emil na vysavači</a></nav>').encode()
+               f'<a href="./?model=emil"{druhy}>Emil na vysavači</a>'
+               f'<a href="./?model=luna"{treti}>Luna</a></nav>').encode()
         zdroj = (base / f"{model}.html").read_bytes().replace(b"</head>", css + b"</head>", 1)
         zdroj = re.sub(br"<body\b[^>]*>", lambda match: match.group() + nav, zdroj, count=1, flags=re.I)
         bez_relace = re.sub(br'<meta name="robot-(?:csrf|api)" content="[^"]*">', b'', odpoved)

@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luna · Chůze a momenty</title>
+<style>:root{color-scheme:dark;--bg:#0b121d;--panel:#131e2d;--edge:#28394c;--fg:#eef4fb;--mute:#a5b7cd;--acc:#55e1c4;--warn:#ffb36b;--red:#ff8c96;--blue:#8ebaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1580px;padding:0 clamp(16px,3vw,54px);margin:auto}
+header,.akce,button,.radek,.nadpis,.vrstvy,.podrobnosti,.pohled,.skupina,.legenda,footer,.zaznam{display:flex;align-items:center;gap:10px}
+header{margin:24px 0;gap:15px}
+.logo{width:53px;height:53px;padding:5px;border:1px solid #255050;background:#103336;border-radius:15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.7px;line-height:1.15}
+h1 span{display:inline-block;font-size:12px;letter-spacing:.35px;font-weight:600;color:var(--acc);padding:4px 8px;border:1px solid #27504f;border-radius:6px;vertical-align:middle;margin-left:6px}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.3px}
+h3{font-size:15px;color:var(--fg);margin-bottom:8px}
+p,small,.pomoc,.vrstvy,.podrobnosti,footer,.legenda{color:var(--mute)}
+header p,.nadpis p{margin-top:4px;font-size:14px}
+.akce{margin-left:auto}
+a{color:var(--acc);text-underline-offset:3px}
+button,input,select{font:inherit;min-width:0;accent-color:var(--acc)}
+button,select{border:1px solid #34465c;background:#172537;color:#e0eaf6;min-height:36px;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;justify-content:center;line-height:1.25}
+button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button:hover,select:hover{border-color:var(--acc);background:#213749}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #8aebfe;outline-offset:3px}
+.hlavniBtn{background:var(--acc);color:#082925;border-color:transparent;min-width:114px;font-weight:700}
+.hlavniBtn:hover{background:#90f4df}
+.skupina{gap:3px;padding:3px;border:1px solid var(--edge);background:#0d1826;border-radius:10px}
+.skupina button{flex:1;background:none;border-color:transparent;color:var(--mute);min-height:30px;padding:5px 10px;white-space:nowrap;border-radius:6px}
+.skupina button:hover{color:white;background:#203449}
+.skupina button[aria-pressed=true]{color:var(--acc);background:#163738}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:15px;min-width:0}
+.deska,.analyza,.hlavni{display:grid;gap:16px;min-width:0}
+.deska{grid-template-columns:minmax(0,1fr) clamp(332px,29%,405px)}
+.hlavni{grid-template-rows:1fr auto}
+.vystup{display:flex;flex-direction:column;overflow:hidden}
+.prostor{position:relative;flex:1;min-height:clamp(345px,42vh,530px);background:#0c1725}
+#pes{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pohled{position:absolute;top:12px;left:16px;right:13px;pointer-events:none;justify-content:space-between}
+.pohled .skupina{pointer-events:auto}
+#faze{font-size:13px;line-height:1.3;letter-spacing:.05px;background:#0b1421cd;padding:7px 10px;border-radius:6px}
+.prehravac{padding:14px 18px 13px;border-top:1px solid var(--edge)}
+.radek{gap:7px}
+.radek button:not(.hlavniBtn){padding:7px;min-width:35px}
+#posun{flex:1;margin:0 6px}
+#procent{font-size:13px;font-weight:600;width:43px;text-align:right;margin-right:5px}
+#rychlost{padding:6px}
+.vrstvy{gap:18px;font-size:12.5px;flex-wrap:wrap;margin-top:12px}
+.vrstvy label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.vrstvy input{margin:0;width:15px;height:15px}
+#kontakt{margin-left:auto}
+.souhrn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:16px 0}
+.souhrn>div{padding:0 19px;display:flex;flex-direction:column;align-items:start;gap:4px}
+.souhrn>div+div{border-left:1px solid var(--edge)}
+.souhrn b,.souhrn strong{font-size:clamp(18px,1.52vw,22px);font-weight:650;line-height:1.3;letter-spacing:-.4px}
+small,.odkaz,.pomoc,.podrobnosti,footer,.legenda{font-size:12.5px}
+.odkaz{color:var(--blue);font-weight:500;min-height:20px;padding:0;background:none;border:none;text-align:left;justify-content:flex-start}
+.odkaz:hover{background:none;text-decoration:underline}
+.odkaz:disabled{color:var(--mute);opacity:1;text-decoration:none}
+.ok{color:var(--acc)}.chyba{color:var(--warn)}
+.zadani,.graf,.klouby,.porovnani,details{padding:19px 21px}
+.zadani{display:flex;flex-direction:column;gap:15px}
+#nastaveni{flex:1;display:flex;flex-direction:column;gap:12px}
+#nastaveni label,.pole span:first-child{font-size:13.5px;font-weight:550}
+#nastaveni select{width:100%;margin-top:6px;display:block;font-size:14px;height:39px}
+.pole .radek{justify-content:space-between;gap:6px}
+.pole .hodnota{display:flex;align-items:baseline;color:var(--mute);font-size:12px;gap:5px}
+.pole input[type=number]{background:#0c1725;color:#e1effa;border:1px solid #32465b;border-radius:6px;font-size:14px;padding:3px 4px 3px 5px;width:74px;text-align:right}
+.pole input[type=number]:focus{border-color:var(--acc)}
+.hodnota span{min-width:24px}
+input[type=range]{--v:0%;width:100%;height:17px;margin:3px 0 0;cursor:pointer;appearance:none;background:transparent;display:block}
+input[type=range]::-webkit-slider-runnable-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--acc) var(--v),#34465b var(--v))}
+input[type=range]::-moz-range-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--acc) var(--v),#34465b var(--v))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid #9af4e0;background:#44ccb1;margin-top:-5px;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #9af4e0;background:#44ccb1;border-radius:50%}
+#nastaveni .popis{font-size:13px;color:var(--mute);margin-top:1px}
+.podrobnosti{justify-content:space-between;padding-top:12px;border-top:1px solid var(--edge)}
+.podrobnosti a{text-decoration:none}
+#riziko:not(:empty){border:1px solid #5b4530;padding:12px 18px;background:#2c231e;border-radius:12px;font-size:13px;margin-top:16px;color:#ffce99;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#riziko button{min-height:32px;border-color:#805632;background:#392a20;color:#ffcd9c}
+.analyza{grid-template-columns:1.25fr 1fr;margin-top:16px}
+.nadpis,footer{justify-content:space-between;flex-wrap:wrap}
+.legenda{flex-wrap:wrap;gap:6px 16px;margin:15px 0 6px}
+.legenda span{display:flex;gap:6px;align-items:center}
+.legenda span:before{content:"";width:13px;height:3px;background:var(--acc);border-radius:3px}
+.legenda span:nth-child(2):before{background:var(--blue)}
+.legenda span:nth-child(3):before{background:var(--warn)}
+.legenda span:last-child:before{background:none;border-top:1px dashed var(--red);height:0}
+#graf{width:100%;height:168px;display:block;cursor:crosshair;touch-action:pan-y}
+.pomoc{margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;margin-top:9px}
+th{font-size:12px;font-weight:500;color:var(--mute)}
+th,td{padding:9px 5px;white-space:nowrap;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+td button{font-weight:550;font-size:13px;min-height:24px;border:0;border-radius:0;color:var(--fg);background:none;padding:0 2px}
+td button:hover{color:var(--acc);background:none}
+tr.vybrane{background:#143334}
+.vybrane button{color:var(--acc)}
+td.mez{color:var(--red);font-weight:650}
+.porovnani,details{margin-top:16px}
+.zaznam{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.zaznam>span:first-child{flex:1 1 270px}.zaznam .skupina{border:0;background:none}
+details summary{cursor:pointer;font-size:16px;font-weight:600}
+.text{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:15px;font-size:14px}
+.text p{margin-bottom:10px}
+footer{padding:22px 0 32px}
+@media(min-width:1650px){.prostor{min-height:475px}}
+@media(max-width:1120px){
+ main{padding:0 18px}.deska{grid-template-columns:minmax(0,1fr) 315px}
+ .souhrn>div{padding:0 12px}.souhrn small{font-size:12px}.souhrn .odkaz{font-size:11.5px}
+ .analyza{grid-template-columns:1fr 1fr}
+ .graf,.klouby,.zadani{padding:16px}.vrstvy{gap:12px}
+ .prehravac{padding:13px 15px}
+}
+@media(max-width:930px){
+ .deska,.analyza{grid-template-columns:1fr}.prostor{min-height:clamp(350px,51vw,440px)}
+ #nastaveni{display:grid;grid-template-columns:1fr 1fr;gap:14px 25px}
+ .popis{grid-column:1/-1}.text{grid-template-columns:1fr;gap:7px}
+ #nastaveni select{margin-top:4px}.souhrn>div{padding:0 18px}
+}
+@media(max-width:620px){
+ main{padding:0 10px}header{margin:15px 3px;gap:9px;flex-wrap:wrap}
+ .logo{width:39px;height:39px;border-radius:11px;padding:3px}
+ h1{font-size:23px}h1 span{font-size:10px;margin-left:3px}
+ header p{font-size:12px;max-width:50vw}
+ .akce{gap:5px}.akce button{font-size:0;padding:8px;gap:0}
+ .akce button svg{width:18px;height:18px}
+ .deska,.hlavni,.analyza{gap:10px}.panel{border-radius:12px}
+ .pohled{top:8px;left:7px;right:7px;gap:4px}#faze{font-size:11.5px;padding:5px 6px}
+ .prostor{min-height:clamp(273px,73vw,353px)}
+ .prehravac{padding:10px 11px}.radek{gap:5px}
+ .radek button:not(.hlavniBtn){padding:5px;min-width:29px}
+ .hlavniBtn{min-width:82px;padding-inline:6px;gap:4px;font-size:12px}
+ .hlavniBtn svg{width:14px}.radek #rychlost{font-size:12px;padding:4px 1px}
+ #procent{width:34px;font-size:11px;margin-right:0}#posun{margin-inline:2px}
+ .vrstvy{font-size:11.8px;gap:9px;margin-top:9px}.vrstvy label{gap:4px}
+ #kontakt{display:none}.skupina button{font-size:12px;padding-inline:8px}
+ .souhrn{padding:11px 0;grid-template-columns:.94fr 1fr 1fr}
+ .souhrn>div{padding:0 9px;gap:5px}.souhrn b,.souhrn strong{font-size:16px}
+ .souhrn small,.souhrn .odkaz{font-size:11px;line-height:1.3}
+ .souhrn small{min-height:29px}
+ .zadani,.graf,.klouby,.porovnani,details{padding:13px}
+ .zadani,#nastaveni{gap:12px}#nastaveni{display:flex}
+ h2{font-size:16px}.analyza,.porovnani,details{margin-top:10px}
+ .nadpis{gap:8px}#vyber{font-size:12px;padding-inline:6px}
+ table{font-size:12px}th,td{padding:8px 3px}td button,th{font-size:11.5px}
+ .legenda{gap:6px 10px;font-size:11.5px}#graf{height:159px}
+ .zaznam{gap:6px}.porovnani .nadpis{flex-wrap:nowrap}
+ .porovnani button{flex-shrink:0}.nadpis p{font-size:12px}
+ .text{font-size:13px}footer{font-size:11px}
+}
+@media(max-width:385px){.logo{display:none}header p{max-width:60vw}.souhrn>div{padding:0 6px}.souhrn b,.souhrn strong{font-size:14px}.vrstvy{gap:7px;font-size:10px}.klouby,.graf{padding:10px}.skupina button{padding-inline:6px}th,td{padding:8px 2px}td button,th{font-size:10.5px}}
+.odkaz:not(:disabled)::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg);flex-shrink:0}
+#vysky:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-top:16px}
+#vysky button{display:grid;gap:4px;padding:12px 4px;font-weight:450;font-size:12px}
+#vysky b{font-size:15px}
+#vysky button[aria-pressed=true]{border-color:var(--acc)}
+@media(max-width:620px){#vysky:not(:empty){grid-template-columns:repeat(3,1fr)}#vysky button{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <svg class="logo" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#55e1c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="12" width="38" height="28" rx="8"/><path d="M7 16 4 9l9 1 4 2m18 0 4-2 9-1-3 7"/><path stroke-width="4" d="M18 22v5m16-5v5"/><path d="m22 32 4 2 4-2"/></svg>
+ <div><h1>Luna <span>XGO-Lite2</span></h1><p>Simulace chůze a momentů v kloubech</p></div>
+ <div class="akce"><button id="reset" title="Obnovit výchozí hodnoty"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.6 8.6 0 1 1 1 7"/></svg>Obnovit</button>
+ <button id="export" title="Export do CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
+</header>
+<section class="deska">
+ <div class="hlavni">
+  <article class="panel vystup">
+   <div class="prostor">
+    <canvas id="pes" aria-label="Prostorový model robota a terénu. Pohled otočíte tažením a přiblížíte kolečkem nebo dvěma prsty."></canvas>
+    <div class="pohled">
+      <strong id="faze"></strong>
+      <div class="skupina"><button id="iso" title="Výchozí prostorový pohled">3D</button><button id="bok">Z boku</button></div>
+    </div>
+   </div>
+   <div class="prehravac">
+    <div class="radek"><button class="hlavniBtn" id="start"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8z"/></svg>Spustit</button>
+    <button id="zpet" aria-label="Předchozí fáze" title="Předchozí fáze"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+    <button id="vpred" aria-label="Další fáze" title="Další fáze"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+    <input id="posun" type="range" min="0" max="1" value="0" aria-label="Průběh simulace"><output id="procent" for="posun"></output>
+    <select id="rychlost" aria-label="Rychlost přehrávání" title="Mění pouze rychlost přehrávání"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+    <div class="vrstvy"><label><input id="opory" type="checkbox" checked>Opory a těžiště</label><label><input id="sily" type="checkbox">Síly</label><label><input id="stopa" type="checkbox">Dráha tlapky</label><span id="kontakt"></span></div>
+   </div>
+  </article>
+  <div class="panel souhrn">
+   <div><small>Celá trasa</small><strong id="verdikt"></strong><button class="odkaz" id="problem"></button></div>
+   <div><small>Nejvyšší moment</small><b id="maximum"></b><button class="odkaz" id="spicka"></button></div>
+   <div><small>Nejmenší rezerva opory</small><b id="minimum"></b><button class="odkaz" id="nejmene">Ukázat polohu</button></div>
+  </div>
+ </div>
+ <aside class="panel zadani">
+  <h2>Nastavení zkoušky</h2>
+  <div id="karty" class="skupina"></div>
+  <div id="nastaveni"></div>
+  <div class="podrobnosti"><span>Modelový výpočet</span><a href="#metoda">Předpoklady ↓</a></div>
+ </aside>
+</section>
+<div id="riziko" role="status"></div>
+<section class="analyza">
+ <article class="panel graf">
+  <div class="nadpis"><h2>Moment v průběhu trasy</h2><select id="vyber" aria-label="Noha v grafu"></select></div>
+  <div class="legenda"><span>Vybočení</span><span>Kyčel</span><span>Koleno</span><span id="reference"></span></div>
+  <canvas id="graf" aria-label="Moment tří kloubů vybrané nohy v N·m podle průběhu trasy. Kliknutím vyberete polohu."></canvas>
+  <div class="pomoc">Posunem v grafu vybereš polohu. Přerušovaná čára značí srovnávací moment.</div>
+ </article>
+ <article class="panel klouby">
+  <div class="nadpis"><h2>Všech 12 kloubů</h2><div class="skupina"><button id="nyni" aria-pressed="true">Teď</button><button id="maxima" aria-pressed="false">Max.</button></div></div>
+  <table><thead><tr><th>Tlapka</th><th>Vybočení</th><th>Kyčel</th><th>Koleno</th><th>Síla</th></tr></thead><tbody id="hodnoty"></tbody></table>
+  <div class="pomoc" id="popisTab"></div>
+ </article>
+</section>
+<section class="panel porovnani" id="serie">
+ <div class="nadpis"><div><h2>Zkouška různých výšek</h2><p id="serieHint">Stejný krok a zatížení pro více překážek. Vyber výsledek pro přehrání.</p></div><button id="srovnat">Porovnat výšky</button></div>
+ <div id="vysky"></div>
+</section>
+<section class="panel porovnani">
+ <div class="nadpis"><div><h2>Porovnání pokusů</h2><p id="poznamka">Ulož nastavení a vyzkoušej třeba jinou výšku kroku.</p></div><button id="ulozit">+ Uložit pokus</button></div>
+ <div id="pokusy"></div>
+</section>
+<details class="panel" id="metoda">
+ <summary>Co přesně simulace počítá</summary>
+ <div class="text">
+  <div><h3>Mechanika a rozsah</h3><p>Každá poloha předepisuje polohu trupu a tlapek. Inverzní kinematika dopočítá klouby. Model rozdělí tíhu včetně případného nákladu mezi opory a odhadne velikost momentu v každé ose ze svislé síly a jejího ramene. Rychlost přehrávání nemění výpočet.</p>
+  <p>Rezerva opory je vzdálenost svislého průmětu těžiště od okraje opěrné plochy. Záporná hodnota znamená, že je mimo ni. Pak nelze udržet statickou rovnováhu. Hodnoty z neproveditelných poloh ukazují pouze požadavky zkoušené dráhy.</p></div>
+  <div><h3>Čím se model liší od skutečné Luny</h3><p>Jde o kvazistatický odhad s bodovým těžištěm. Nezahrnuje setrvačnost, rázy, smyk, ohyb dílů, vlastní tíhu jednotlivých článků ani odezvu firmwaru. Nohy mají v kontrole terénu zjednodušený obrys, tlapka má poloměr 9 mm. Vzájemné střety nohou, kontakt chapadla ani skutečné úhlové dorazy serv se nekontrolují. Náklad působí 45 mm před přední osou a 60 mm nad ní ve směru těla. Kniha je pevný blok, ve skutečnosti se může posunout.</p>
+  <p>Průchod bez zjištěného problému platí jen pro vzorkované polohy modelu. Nezaručuje průchod skutečného robota. Předvolby zdvihu jsou návrhy trajektorií. Simulátor neposílá žádné povely do Luny.</p></div>
+  <div><h3>Podklady a kalibrace</h3><p>Výchozí rozteče os a délky vycházejí z <a href="https://wiki.elecfreaks.com/en/pico/cm4-xgo-robot-kit/xgo2-overview/" target="_blank" rel="noopener noreferrer">3D sestavy XGO-Lite2</a>. <a href="https://wiki.elecfreaks.com/en/pico/cm4-xgo-robot-kit/product-parameters/xgo-lite-v2-product-parameters/" target="_blank" rel="noopener noreferrer">Výrobce</a> uvádí 575 g a 2,3 kgf·cm při 6 V, tedy přibližně 0,226 N·m. Trvalý provozní moment tím není ověřen.</p>
+  <p>Pro srovnání s konkrétním strojem zadej změřenou hmotnost, polohu těžiště, délky článků a vlastní mez. Časová osa vyjadřuje postup v modelu. CSV obsahuje všechny polohy, vstupní hodnoty, kontakty, síly a momenty.</p></div>
+ </div>
+</details>
+<footer>Luna · vývojový simulátor 1.0 <span>Výpočty probíhají v prohlížeči</span></footer>
+</main>
+<script>/* Vývojový model Luny. Polohy v mm, úhly v rad, síly v N, momenty v N·m.
+   Tíha je soustředěná v těžišti sestavy. Podlaha přenáší svislé reakce.
+   Jde o kvazistatiku předepsaného pohybu, bez setrvačnosti, tření a regulace.
+   Výsledky nejsou příkazy servům ani změřené parametry konkrétního stroje. */
+(() => {
+  'use strict';
+  const defaults = Object.freeze({
+    scene:'step', height:20, depth:160, count:3, lift:34, stride:42,
+    mass:0.575, load:0, offset:0, limit:0.226,
+    bodyLength:133.9, bodyWidth:45, posture:89, upper:54.9, lower:66.816, shift:12
+  });
+  const G = 9.80665, TLA = 9, BOK = 28.55, EPS = 1e-7;
+  const jmena = ['Levá přední','Pravá přední','Levá zadní','Pravá zadní'];
+  const poradi = [0,3,1,2];
+  const omez = (x,min,max) => Math.min(max,Math.max(min,x));
+  const mezi = (a,b,u) => a+(b-a)*u;
+  function hladce(u) {
+    u = omez(u,0,1);
+    return u*u*(3-2*u);
+  }
+  function ground(p,x) {
+    if (p.scene==='flat' || x<0) return 0;
+    if (p.scene==='step') return p.height;
+    if (p.scene==='stairs') return p.height*Math.min(p.count,1+Math.floor(x/p.depth));
+    return x<p.depth ? p.height : 0;
+  }
+  function hrany(p) {
+    if (!p.height || p.scene==='flat') return [];
+    if (p.scene==='step') return [0];
+    if (p.scene==='stairs') return Array.from({length:p.count},(_,i) => i*p.depth);
+    return [0,p.depth];
+  }
+  // Body společného podélného posunu pro čtyři po sobě jdoucí přenosy.
+  // Cíle u hran vynecháváme. Pokud ani jedna posloupnost nestačí, ukážeme
+  // požadovanou dráhu s příslušnou kolizí místo prodloužení povoleného kroku.
+  function trasa(p,hr) {
+    const L = p.bodyLength/2, odstup = L + p.stride;
+    const delka = 2*odstup + (hr.at(-1) || 0);
+    const n = Math.ceil(delka/2), dx = delka/n;
+    const x = i => i*dx-odstup;
+    const cena = Array(n+1).fill(Infinity), pred = [];
+    cena[0] = 0;
+    for (let i=1;i<=n;i++) {
+      let pokuta = 0;
+      for (const posun of [L,-L]) {
+        const a = x(i)+posun;
+        for (const h of hr) {
+          const d = Math.abs(h-a);
+          const vyse = ground(p,h+Math.sign(h-a)*0.01)>ground(p,a);
+          if (d<(vyse ? TLA+1 : 7)-EPS) pokuta += 1000;
+          // Holeň se nad tlapkou stáčí dozadu. U sestupné hrany
+          // potřebujeme navíc místo pro tento přesah.
+          if (a>h && vyse)
+            pokuta += Math.max(0,0.82*p.height+5-d)*0.3;
+        }
+      }
+      for (let j=i-1;j>=0 && (i-j)*dx<=p.stride+EPS;j--) {
+        const c = cena[j]+1+Math.pow(1-(i-j)*dx/p.stride,2)+pokuta;
+        if (c<cena[i]) { cena[i] = c; pred[i] = j; }
+      }
+    }
+    const vys = [];
+    for (let i=n;i>0;i=pred[i]) vys.push(x(i));
+    vys.push(x(0));
+    return vys.reverse();
+  }
+  // Trojúhelník podpory je v půdorysu. Chrání nás vzdálenost kolmého
+  // průmětu těžiště od nejbližší hrany, bez ohledu na výšky kontaktů.
+  function opora(stopy,vynech,c) {
+    const idx = [0,2,3,1].filter(i => i!==vynech);
+    let margin = Infinity, nej = Infinity, x=c[0], y=c[1];
+    for (let i=0;i<idx.length;i++) {
+      const a=stopy[idx[i]], b=stopy[idx[(i+1)%idx.length]];
+      const dx=b[0]-a[0], dy=b[1]-a[1], l2=dx*dx+dy*dy;
+      const vx=c[0]-a[0], vy=c[1]-a[1];
+      margin = Math.min(margin,(dx*vy-dy*vx)/Math.sqrt(l2));
+      const u = omez((vx*dx+vy*dy)/l2,0,1);
+      const d = (vx-u*dx)**2 + (vy-u*dy)**2;
+      if (d<nej) { nej=d; x=a[0]+u*dx; y=a[1]+u*dy; }
+    }
+    return {margin,x:margin<0 ? x : c[0], y:margin<0 ? y : c[1]};
+  }
+  // Pro trojici opor je rozdělení svislých sil jednoznačné. Ve výchozím
+  // a koncovém postoji je levá a pravá strana stejně zatížená. Vně opory
+  // jde jen o mezní reakci pod nejbližším bodem, rovnováha tam není.
+  function podily(stopy,vynech,com,navrh) {
+    const {x,y} = opora(stopy,vynech,com);
+    const L = omez(0.5+y/(2*stopy[0][1]),0,1), P = 1-L;
+    const a=stopy[0][0]-stopy[2][0], b=stopy[1][0]-stopy[3][0];
+    const m=x-L*stopy[2][0]-P*stopy[3][0];
+    let l,r;
+    if (vynech===0 || vynech===2) {
+      l = vynech===2 ? L : 0;
+      r = (m-a*l)/b;
+    } else if (vynech===1 || vynech===3) {
+      r = vynech===3 ? P : 0;
+      l = (m-b*r)/a;
+    } else {
+      // Nejbližší nezáporná dvojice předních reakcí se správným
+      // momentem. I po nestabilní fázi se při získání plné opory
+      // rovnováha obnoví, jakmile se těžiště vrátí do mnohoúhelníku.
+      const l0=navrh ? navrh[0] : L/2, r0=navrh ? navrh[1] : P/2;
+      l=omez(l0+a*(m-a*l0-b*r0)/(a*a+b*b),Math.max(0,(m-b*P)/a),Math.min(L,m/a));
+      r=(m-a*l)/b;
+    }
+    l=omez(l,0,L); r=omez(r,0,P);
+    return [l,r,L-l,P-r];
+  }
+  // Vyvážení posunem trupu od úhlopříčky dovnitř trojúhelníku.
+  // Případná přídavná zátěž nebo nesouměrnost může tuto rezervu vyčerpat.
+  function postoj(p,stopy,k,z) {
+    const f=z[0]+z[1], r=z[2]+z[3];
+    const pitch=Math.atan2((f-r)/2,p.bodyLength);
+    let x,y;
+    if (k<0) {
+      x=(stopy[0][0]+stopy[2][0])/2; y=0;
+    } else {
+      const a=stopy[k^1], b=stopy[k^2], uvnitr=stopy[k^3];
+      const dx=b[0]-a[0], dy=b[1]-a[1];
+      const s=Math.sign(dx*(uvnitr[1]-a[1])-dy*(uvnitr[0]-a[0]))*p.shift/Math.hypot(dx,dy);
+      x=(a[0]+b[0])/2-dy*s;
+      y=(a[1]+b[1])/2+dx*s;
+    }
+    return {body:[x,y,p.posture+(f+r)/4],pitch};
+  }
+  // Úsečka s kruhovým obalem ve svislém řezu proti profilu.
+  // Nejblíž je konec úsečky, průchod přes hranu nebo kolmý průmět rohu.
+  function vule(p,hr,a,b,r) {
+    const dx=b[0]-a[0], dz=b[2]-a[2];
+    let min = Math.min(a[2]-ground(p,a[0]),b[2]-ground(p,b[0]));
+    for (const x of hr) {
+      if (x<Math.min(a[0],b[0])-r || x>Math.max(a[0],b[0])+r) continue;
+      const h=Math.max(ground(p,x-0.01),ground(p,x+0.01));
+      const v=Math.abs(dx)<EPS ? (dz<0?1:0) : omez((x-a[0])/dx,0,1);
+      const vyska=a[2]+v*dz-h;
+      if (vyska<=0) {
+        const d=Math.abs(a[0]+v*dx-x);
+        min=Math.min(min,d<EPS ? vyska : d);
+      } else {
+        const u=omez(((x-a[0])*dx+(h-a[2])*dz)/Math.max(EPS,dx*dx+dz*dz),0,1);
+        min=Math.min(min,Math.hypot(a[0]+u*dx-x,a[2]+u*dz-h));
+      }
+    }
+    return min-r;
+  }
+  function snimek(p,hr,stopy,post,swing,phase,podil,zdvih) {
+    const {body,pitch}=post;
+    const cp=Math.cos(pitch), sp=Math.sin(pitch);
+    const bod = (x,y,z) => [body[0]+x*cp-z*sp,body[1]+y,body[2]+x*sp+z*cp];
+    const L=p.bodyLength/2, m=p.mass+p.load/1000;
+    const com=bod((p.mass*p.offset+p.load/1000*(L+45))/m,0,60*p.load/1000/m);
+    const {margin}=opora(stopy,swing,com);
+    const sily = podily(stopy,swing,com,podil);
+    const issues = new Set();
+    if (margin<=EPS) issues.add('Nestabilita');
+    if (zdvih) issues.add('Malý zdvih');
+    if (vule(p,hr,bod(-L-25.59,0,-13),bod(L+19.96,0,-13),0)<-EPS
+        || vule(p,hr,bod(L+16.54,0,-21.77),bod(L+38.84,0,-21.77),0)<-EPS) issues.add('Kolize trupu');
+    const cop=[0,0,0];
+    const legs=stopy.map((foot,i) => {
+      const strana=i%2 ? -1 : 1, predni=i<2 ? 1 : -1;
+      const force=sily[i]*m*G;
+      for (let j=0;j<3;j++) cop[j]+=sily[i]*foot[j];
+      const pivot=bod(predni*L,strana*p.bodyWidth/2,0);
+      const ankle=[foot[0],foot[1],foot[2]+TLA];
+      const dx=ankle[0]-pivot[0], dy=ankle[1]-pivot[1], dz=ankle[2]-pivot[2];
+      const u=dx*cp+dz*sp, w=-dx*sp+dz*cp;
+      // Vyklonění okolo podélné osy. Mezi osami je nosník délky BOK.
+      const d2=dy*dy+w*w-BOK*BOK, d=Math.sqrt(Math.max(0,d2));
+      const alfa=Math.atan2(dy,-w)-Math.atan2(strana*BOK,d);
+      if (Math.abs(alfa)>Math.PI/6+EPS) issues.add('Vybočení');
+      const ca=Math.cos(alfa), sa=Math.sin(alfa);
+      const osa=[-sp*sa,ca,cp*sa];
+      const hip=pivot.map((v,j) => v+strana*BOK*osa[j]);
+      // Dva články v rovině kolmé na osu ohybu, všechna kolena dozadu.
+      const D=Math.hypot(u,d), A=p.upper, B=p.lower;
+      if (d2<0 || D>A+B+EPS || D<Math.abs(A-B)-EPS || w>=0) issues.add('Mimo dosah');
+      const beta=Math.atan2(u,d)-Math.acos(omez((A*A+D*D-B*B)/(2*A*Math.max(D,EPS)),-1,1));
+      const gama=Math.acos(omez((D*D-A*A-B*B)/(2*A*B),-1,1));
+      const sx=A*Math.sin(beta), down=A*Math.cos(beta);
+      const knee=[hip[0]+sx*cp+down*sp*ca, hip[1]+down*sa, hip[2]+sx*sp-down*cp*ca];
+      // Dolní článek je zalomený. Samotná spojnice koleno–kotník
+      // přehlíží kontakt na sestupné hraně, např. u prahu 25 × 20 mm.
+      // Přibližná obálka z řezu XGO-lite2.STEP v osách U = podél
+      // holeně, V = U × osa kolene. Nominální délka 66,816 mm.
+      const ax=ankle[0]-knee[0], ay=ankle[1]-knee[1], az=ankle[2]-knee[2];
+      const vx=ay*osa[2]-az*osa[1], vy=az*osa[0]-ax*osa[2], vz=ax*osa[1]-ay*osa[0];
+      const ohyb=(s,v) => [knee[0]+(s*ax+v*vx)/66.816, knee[1]+(s*ay+v*vy)/66.816,
+                           knee[2]+(s*az+v*vz)/66.816];
+      const shin=[ohyb(8,-18),ohyb(27.1,-12.6),ohyb(38.4,-8.4)];
+      const r=4*B/66.816;
+      const mezera=Math.min(vule(p,hr,hip,knee,4),vule(p,hr,knee,ankle,r),
+        vule(p,hr,knee,shin[0],r),vule(p,hr,shin[0],shin[1],r),
+        vule(p,hr,shin[1],shin[2],r),vule(p,hr,shin[2],ankle,r));
+      if (mezera<-EPS) issues.add('Kolize nohy');
+      let vyska = foot[2]-ground(p,foot[0]);
+      // Kruhová obálka chodidla proti svislým stěnám a jejich rohům.
+      for (const x of hr) {
+        const h=Math.max(ground(p,x-0.01),ground(p,x+0.01));
+        if (swing!==i && Math.abs(x-foot[0])<7-EPS) issues.add('Došlap na hraně');
+        vyska=Math.min(vyska,Math.hypot(x-ankle[0],Math.max(0,ankle[2]-h))-TLA);
+      }
+      if (vyska < -EPS) issues.add('Kolize tlapky');
+      // Moment = absolutní projekce (r × F) na příslušnou osu.
+      const moment=(q,ax,ay) => Math.abs((foot[1]-q[1])*ax-(foot[0]-q[0])*ay)*force/1000;
+      const tau=[moment(pivot,cp,0),moment(hip,osa[0],osa[1]),moment(knee,osa[0],osa[1])];
+      if (Math.max(...tau)>p.limit+EPS) issues.add('Přetížení');
+      return {pivot,hip,knee,shin,ankle,foot,force,tau,clearance:mezera,stance:i!==swing,angles:[alfa,beta,gama]};
+    });
+    return {body,pitch,com,cop,legs,margin,phase,swing,issues:[...issues]};
+  }
+  function simulate(vstup={}) {
+    const p={...defaults,...vstup};
+    if (!['flat','book','threshold','step','stairs'].includes(p.scene)) throw new RangeError('Neznámý profil');
+    for (const k in defaults) {
+      if (k==='scene') continue;
+      if (!Number.isFinite(p[k]) || Math.abs(p[k])>10000) throw new RangeError('Neplatná hodnota '+k);
+    }
+    if (p.stride<5 || p.stride>=p.bodyLength || p.count<1 || p.count>10 || !Number.isInteger(p.count)
+      || p.depth<1 || p.depth*p.count>6000 || p.bodyWidth<1 || p.mass<=0 || p.load<0 || p.limit<=0
+      || p.upper<1 || p.lower<1 || p.height<0 || p.lift<0 || p.shift<0 || p.posture<1)
+      throw new RangeError('Parametr mimo rozsah modelu');
+    const hr=hrany(p), kroky=trasa(p,hr), frames=[];
+    const poloha = (x,k) => {
+      const a=x+(k<2 ? 1 : -1)*p.bodyLength/2;
+      return [a,(k%2 ? -1 : 1)*(p.bodyWidth/2+BOK),ground(p,a)];
+    };
+    const stopy=jmena.map((_,k) => poloha(kroky[0],k));
+    const n = kroky.length-1, ns = omez(Math.floor(500/n),8,16), np = n>50 ? 3 : 5;
+    let poz=postoj(p,stopy,-1,stopy.map(f=>f[2]));
+    const prvni=snimek(p,hr,stopy,poz,-1,'Výchozí postoj');
+    frames.push(prvni);
+    let sily=podily(stopy,-1,prvni.com);
+    // Při přenosu stojí všechny čtyři nohy. Reakce se mění stejně
+    // plynule jako průmět těžiště. Na hranicích fází je už noha odlehčená.
+    function presun(k) {
+      const cil=postoj(p,stopy,k,stopy.map(f=>f[2]));
+      const f=snimek(p,hr,stopy,cil,k,'');
+      const konec=podily(stopy,k,f.com);
+      for (let j=1;j<=np;j++) {
+        const u=hladce(j/np);
+        const telo={body:cil.body.map((v,i)=>mezi(poz.body[i],v,u)),pitch:cil.pitch};
+        const podil=sily.map((v,i)=>mezi(v,konec[i],u));
+        const faze=k>=0 ? 'Přenos váhy' : (j===np ? 'Konečný postoj' : 'Vyrovnání');
+        frames.push(snimek(p,hr,stopy,telo,-1,faze,podil));
+      }
+      poz=cil;
+      sily=konec;
+    }
+    for (let i=1;i<=n;i++) {
+      for (const k of poradi) {
+        presun(k);
+        const a=stopy[k], b=poloha(kroky[i],k);
+        const maxZ=Math.max(a[2],b[2],Math.min(a[2],b[2])+p.lift);
+        let prekazka=Math.max(a[2],b[2]);
+        for (const h of hr) {
+          if (h>a[0] && h<b[0])
+            prekazka=Math.max(prekazka,ground(p,h+0.01),ground(p,h-0.01));
+        }
+        const malo=prekazka-Math.min(a[2],b[2])>=p.lift-EPS;
+        const z=stopy.map(f=>f[2]);
+        for (let j=1;j<=ns;j++) {
+          const u=j/ns, v=hladce((u-0.2)/0.6);
+          const zTlapky=mezi(mezi(a[2],maxZ,hladce(u*3)),b[2],hladce(u*3-2));
+          stopy[k]=[mezi(a[0],b[0],v),a[1],zTlapky];
+          z[k]=mezi(a[2],b[2],v);
+          poz=postoj(p,stopy,k,z);
+          const faze=jmena[k]+(u<1/3 ? ' · zdvih' : u>2/3 ? ' · došlap' : ' · švih');
+          const f=snimek(p,hr,stopy,poz,k,faze,null,malo);
+          frames.push(f);
+          if (j===ns) sily=podily(stopy,k,f.com);
+        }
+        stopy[k]=b;
+      }
+    }
+    presun(-1);
+    frames.forEach((f,i) => { f.t=i/(frames.length-1); });
+    return {frames};
+  }
+  const api=Object.freeze({defaults,ground,simulate});
+  globalThis.LunaModel=api;
+  if (typeof module!=='undefined' && module.exports) module.exports=api;
+})();
+</script>
+<script>/* Luna • projekce klíčových bodů z výpočtu. Vše v mm, x dopředu, y vlevo, z nahoru.
+   Obal, chapadlo a šrouby jsou ilustrativní. Klouby a opory se berou přímo z modelu. */
+(() => {
+  'use strict';
+  const dvaPi = 2 * Math.PI;
+  const tyrkys = '#53e6d3', oranz = '#ffae62';
+  const mez = (x, a, b) => Math.max(a, Math.min(b, x));
+  const posun = (v, x, y, z) => [v[0] + x, v[1] + y, v[2] + z];
+  const stred = (v, w, t = .5) => v.map((s, i) => s + (w[i] - s) * t);
+  const skalar = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const kruh = Array.from({length: 24}, (_, i) => [Math.cos(dvaPi*i/24), Math.sin(dvaPi*i/24)]);
+
+  globalThis.LunaView = function LunaView(canvas) {
+    const g = canvas.getContext('2d');
+    const body = new Map();
+    const uhel = .57, vyska = .285;
+    let a = uhel, e = vyska, zoom = 1, profil = false;
+    let posledni = null, cekam = 0, sirka = 0, vys = 0, pozadi;
+    canvas.style.touchAction = 'none';
+    canvas.style.cursor = 'grab';
+    function obnovit() {
+      if (!cekam && posledni) cekam = requestAnimationFrame(() => { cekam = 0; kresli(...posledni); });
+    }
+    function pohled(bok) {
+      profil = bok;
+      a = bok ? 0 : uhel;
+      e = bok ? 0 : vyska;
+      zoom = 1;
+      obnovit();
+    }
+    canvas.addEventListener('pointerdown', ev => {
+      if (ev.button !== 0) return;
+      canvas.setPointerCapture(ev.pointerId);
+      body.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      canvas.style.cursor = 'grabbing';
+    });
+    function pust(ev) {
+      body.delete(ev.pointerId);
+      if (!body.size) canvas.style.cursor = 'grab';
+    }
+    for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(k, pust);
+    canvas.addEventListener('pointermove', ev => {
+      const od = body.get(ev.pointerId);
+      if (!od) return;
+      const x = ev.clientX, y = ev.clientY;
+      if (body.size > 1) {
+        const [u,v] = [...body.entries()].find(([id]) => id !== ev.pointerId)[1];
+        const d = Math.hypot(u - od[0], v - od[1]);
+        if (d > 2) zoom = mez(zoom*Math.hypot(u-x, v-y)/d, .54, 2.8);
+      } else {
+        profil = false;
+        a += (x - od[0])*.009;
+        e = mez(e + (y - od[1])*.007, .025, 1.37);
+      }
+      body.set(ev.pointerId, [x, y]);
+      obnovit();
+    });
+    canvas.addEventListener('wheel', ev => {
+      ev.preventDefault();
+      zoom = mez(zoom*Math.exp(-ev.deltaY*(ev.deltaMode ? .032 : .0013)), .54, 2.8);
+      obnovit();
+    }, { passive: false });
+    canvas.addEventListener('dblclick', () => pohled(false));
+    const velikost = new ResizeObserver(obnovit);
+    velikost.observe(canvas);
+
+    function kresli(p, f, o = {}) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const sx = Math.round(w*dpr), sy = Math.round(h*dpr);
+      if (sirka !== sx || vys !== sy) {
+        canvas.width = sirka = sx;
+        canvas.height = vys = sy;
+        g.setTransform(sx/w, 0, 0, sy/h, 0, 0);
+        pozadi = g.createRadialGradient(w*.52, h*.46, 0, w*.5, h*.6, Math.hypot(w*.53,h*.8));
+        pozadi.addColorStop(0, '#1b3249');
+        pozadi.addColorStop(.7, '#0f1f30');
+        pozadi.addColorStop(1, '#0c1725');
+      }
+      g.fillStyle = pozadi;
+      g.fillRect(0,0,w,h);
+      g.lineJoin = g.lineCap = 'round';
+      const delka = p.bodyLength/2, polo = p.bodyWidth/2, pul = polo + 5.665;
+      const {legs, com, body: telo} = f;
+      const yaw = Math.sin(a), cy = Math.cos(a), se = Math.sin(e), ce = Math.cos(e);
+      const oko = [yaw*ce,-cy*ce,se], pravo = [cy,yaw,0], nahoru = [-yaw*se,cy*se,ce];
+      const cp = Math.cos(f.pitch), sp = Math.sin(f.pitch);
+      const teloBod = ([x,y,z]) => posun(telo, cp*x-sp*z, y, cp*z+sp*x);
+      const stredZ = telo[2] - p.posture*.23;
+      const osa = [telo[0] + (profil ? 26 : 20), telo[1]*.35, stredZ];
+      const meritko = zoom*Math.min(w/(p.bodyLength+184), (h-35)/(p.posture+130+(profil ? -13 : 26)));
+      const vzd = bod => skalar(oko,bod)-skalar(oko,osa);
+      function bod3D(bod) {
+        const z = vzd(bod);
+        const s = meritko*(profil ? 1 : 1100/Math.max(180,1100-z));
+        return [w*.5+s*(skalar(pravo,bod)-skalar(pravo,osa)),
+                h*.51+18-s*(skalar(nahoru,bod)-skalar(nahoru,osa)), s];
+      }
+      function cesta(body2D,zavri = false) {
+        g.beginPath();
+        g.moveTo(body2D[0][0],body2D[0][1]);
+        for (let i=1;i<body2D.length;i++) g.lineTo(body2D[i][0],body2D[i][1]);
+        if (zavri) g.closePath();
+      }
+      function carou(barva,sila) {
+        g.strokeStyle = barva;
+        g.lineWidth = sila;
+        g.stroke();
+      }
+      function cara(body2D,barva,sila=1) {
+        cesta(body2D);
+        carou(barva,sila);
+      }
+      function usecka(A,B,barva,sila=1) { cara([bod3D(A),bod3D(B)],barva,sila); }
+      function plocha(body3D,barva,linka,sila=1) {
+        cesta(body3D.map(bod3D),true);
+        g.fillStyle = barva;
+        g.fill();
+        if (linka) carou(linka,sila);
+      }
+      function terc([x,y],r,barva,linka,sila=1) {
+        g.beginPath(); g.arc(x,y,r,0,dvaPi);
+        g.fillStyle = barva; g.fill();
+        if (linka) carou(linka,sila);
+      }
+      function prechod(x,y,u,v,barvy) {
+        const gradient = g.createLinearGradient(x,y,u,v);
+        barvy.forEach((b,i) => gradient.addColorStop(i/(barvy.length-1),b));
+        return gradient;
+      }
+      function elipsa([x,y,z],rx,ry) {
+        return kruh.map(([c,s]) => [x+c*rx,y+s*ry,z]);
+      }
+      function naZemi(x) { return globalThis.LunaModel.ground(p,x); }
+
+      // Pochozí plochy jsou přesné v podélném směru. Šířka je pro náhled.
+      const schody = p.scene === 'stairs', kniha = p.scene === 'book';
+      const dale = schody || p.scene === 'step';
+      const kolik = p.scene === 'flat' || p.height<=0 ? 0 : (schody ? p.count : 1);
+      const kraj = kniha ? Math.max(86,polo+42) : Math.max(105,polo+72);
+      const x1 = Math.floor((osa[0]-850)/50)*50, x2 = Math.ceil((osa[0]+850)/50)*50;
+      const rohy = (z,l,r,b) => [[l,-b,z],[r,-b,z],[r,b,z],[l,b,z]];
+      function stin(x,y,z,rx,ry,alfa) {
+        const [u,v,s] = bod3D([x,y,z]);
+        const pomer = (profil ? .025 : Math.max(.035,se));
+        const M = g.createRadialGradient(0,0,0,0,0,1);
+        M.addColorStop(0,'rgba(1,7,15,'+alfa+')');
+        M.addColorStop(1,'rgba(1,7,15,0)');
+        g.save();
+        g.translate(u,v);
+        g.transform(s*cy*rx, s*yaw*pomer*rx, s*yaw*ry, -s*cy*pomer*ry, 0,0);
+        g.fillStyle = M;
+        g.fillRect(-1,-1,2,2);
+        g.restore();
+      }
+      function stiny(z,hrany) {
+        g.save();
+        if (hrany) { cesta(hrany.map(bod3D),true); g.clip(); }
+        stin(telo[0]+3,telo[1],z,delka+65,polo+45,.67);
+        for (const noha of legs) {
+          const [x,y,h] = noha.foot;
+          if (h-z < -1) continue;
+          const nad = mez(h-z,0,56);
+          stin(x,y,z,24+nad*.33,17+nad*.33,.75-.011*nad);
+          if (nad<3) stin(x,y,z,11,8,.95);
+        }
+        g.restore();
+      }
+      const krokMrizky = meritko<.83 ? 50 : 25;
+      if (profil) {
+        const br = bod3D([0,0,0])[1];
+        g.fillStyle = '#132639';
+        g.fillRect(0,br,w,h);
+        for(let z=0;z<300;z+=25) usecka([x1,0,z],[x2,0,z],z===0?'#46617a':'#99bddd11');
+        for(let x=x1;x<=x2;x+=25) usecka([x,0,0],[x,0,300],'#99bddd11');
+      } else {
+        for(let x=x1;x<=x2;x+=krokMrizky)
+          usecka([x,-775,0],[x,775,0],x%100 ? '#82b3d51a' : '#82b3d52c',.85);
+        for(let y=-800;y<=800;y+=krokMrizky)
+          usecka([x1,y,0],[x2,y,0],y%100 ? '#82b3d51a' : '#82b3d52c',.85);
+      }
+      stiny(0);
+      const hrany = [];
+      for(let i=0;i<kolik;i++) {
+        const l = p.depth*i;
+        const r = i===kolik-1 && dale ? Math.max(l+380,x2) : l+p.depth;
+        const z = naZemi(l+.05), z0 = naZemi(l-.05);
+        hrany.push({l,r,z,z0});
+      }
+      const strana = cy>=0 ? -1 : 1;
+      function stupen({l,r,z,z0}) {
+        const y=kraj*strana, A=bod3D([l,y,z]), B=bod3D([l,y,0]);
+        const lice = (x,h) => [[x,-kraj,h],[x,kraj,h],[x,kraj,z],[x,-kraj,z]];
+        const tmavy = prechod(A[0],A[1],B[0],B[1],kniha?
+          ['#304e78','#9cafbc','#74899a','#2e4e74']:['#294360','#14263c']);
+        if(!profil && yaw<=0) plocha(lice(l,z0),tmavy,'#465f78');
+        if(!profil && yaw>0 && !dale) plocha(lice(r,0),tmavy,'#465f78');
+        plocha([[l,y,0],[r,y,0],[r,y,z],[l,y,z]],tmavy,'#527087',.8);
+        if(kniha) {
+          for (const k of [.25,.42,.55,.73]) usecka([l,y,z*k],[r,y,z*k],'#37495d88',.55);
+        }
+        const vrch = rohy(z,l,r,kraj);
+        if(!profil) {
+          plocha(vrch,kniha?'#2a5b93':'#233e55','#557288');
+          if(kniha) {
+            plocha(rohy(z,l+4,r-4,kraj-5),'#d0e6ff07','#96cef180',.8);
+            usecka([l+7,-kraj+11,z],[l+7,kraj-11,z],'#96cef156');
+          } else {
+            for(let x=Math.ceil(l/krokMrizky)*krokMrizky; x<r; x+=krokMrizky)
+              usecka([x,-kraj,z],[x,kraj,z],'#99c9dc26',.8);
+            for(let y=Math.ceil(-kraj/krokMrizky)*krokMrizky;y<kraj;y+=krokMrizky)
+              usecka([l,y,z],[r,y,z],'#99c9dc26',.8);
+          }
+          stiny(z,vrch);
+          usecka([l,-kraj,z],[l,kraj,z],'#60e2da',1.45);
+          if (!dale) usecka([r,-kraj,z],[r,kraj,z],'#70c6cd',1.1);
+        }
+        usecka([l,y,z],[r,y,z],'#689bb4',1);
+        usecka([l,y,z],[l,y,z0],'#65e4d7',1.8);
+      }
+      for(const hrana of yaw>=0 ? hrany : [...hrany].reverse()) stupen(hrana);
+
+      // Body opory a stopa jsou z každého snímku, nikoli odvozené z otáčení serv.
+      const odstin = f.margin<0 ? oranz : tyrkys;
+      const svisle = [com[0],com[1],naZemi(com[0])];
+      if(o.support) {
+        const s = [0,1,3,2].filter(i => legs[i].stance).map(i => legs[i].foot);
+        if(s.length>=3) plocha(s,odstin+'17',odstin+'a6',1.15);
+        for(const v of s) plocha(elipsa(v,10,10),odstin+'24',odstin,1);
+      }
+      if(o.trail && o.frames?.length) {
+        const bodyTrasy = o.frames.map(x => x.legs[o.selected].foot)
+          .filter(v => Math.abs(v[0]-osa[0]) < 520).map(bod3D);
+        if(bodyTrasy.length>1) {
+          g.setLineDash([3,3]);
+          cara(bodyTrasy,'#8ff5efab',1.6);
+          g.setLineDash([]);
+        }
+      }
+      // Mechanika. Každý díl se řadí podle vzdálenosti od kamery.
+      const dily = [];
+      const vloz = (d,fn) => dily.push({d,fn});
+      const stribro = ['#e9f4f9','#bacbdc','#869fb9','#4f627d'];
+      const cerna = ['#45596f','#263a50','#172435','#111d2a'];
+      const modra = ['#6cbdff','#237ec4','#175988','#123756'];
+      const skrin = (x,y,z,dx,dy,dz,barvy,hrana=2) => {
+        const d = Math.min(hrana,dx*.4,dy*.4);
+        const X=x+dx, Y=y+dy, Z=z+dz;
+        const obrys = [[x+d,y],[X-d,y],[X,y+d],[X,Y-d],[X-d,Y],[x+d,Y],[x,Y-d],[x,y+d]];
+        const spodni = obrys.map(([u,v]) => teloBod([u,v,z]));
+        const horni = obrys.map(([u,v]) => teloBod([u,v,Z]));
+        const ox = oko[0]*cp+oko[2]*sp, oy = oko[1];
+        for(let i=0;i<8;i++) {
+          const j=(i+1)%8;
+          const nx=obrys[j][1]-obrys[i][1], ny=obrys[i][0]-obrys[j][0];
+          if (nx*ox+ny*oy < 0) continue;
+          const koef=(nx*.42-ny*.8)/Math.hypot(nx,ny);
+          const A=bod3D(horni[i]), B=bod3D(spodni[i]);
+          const barva=prechod(A[0],A[1],B[0],B[1],koef>.5?
+            [barvy[1],barvy[2]] : [barvy[2],barvy[3]]);
+          plocha([horni[i],horni[j],spodni[j],spodni[i]],barva,barva,.65);
+          usecka(spodni[i],spodni[j],'#030a1660',.7);
+        }
+        if(oko[2]*cp-oko[0]*sp>=0) {
+          const A=bod3D(horni[0]), B=bod3D(horni[4]);
+          plocha(horni,prechod(A[0],A[1],B[0],B[1],[barvy[1],barvy[0],barvy[1]]),'#d0eafb50',.8);
+        } else plocha(spodni,barvy[3]);
+      };
+      function valec(A,B,sirka,odstiny,svetlo=false) {
+        const [u,v,s1]=bod3D(A), [x,y,s2]=bod3D(B);
+        const d=Math.hypot(u-x,v-y)||1;
+        const r=sirka*(s1+s2)*.25;
+        const k=(y-v)/d*r, m=(u-x)/d*r;
+        const pruh=prechod(u-k,v-m,u+k,v+m,odstiny);
+        cesta([[u,v],[x,y]]);
+        carou('#091421',r*2+Math.min(1.6,s1));
+        carou(pruh,r*2);
+        if(svetlo) {
+          const barva=svetlo===true?'#f2fcffad':svetlo;
+          const A=stred([u,v],[x,y],.18), B=stred([u,v],[x,y],.82);
+          cara([A,B],barva,Math.max(1,r*.27));
+        }
+      }
+      const kov = ['#3b516c','#91aabe','#edf6fc','#c3d6e7','#697e98'];
+      const grafit = ['#081322','#1d3148','#3d5067','#172638','#0c1826'];
+      function kloub(M,r,n,s,barva) {
+        const [x,y,k]=bod3D(M);
+        const velikost=k*r;
+        terc([x,y],velikost,prechod(x,y-velikost,x,y+velikost,['#51677f','#172334','#080f19']),'#091324',1.25);
+        if (oko[1]*s<-.1) return;
+        const q=posun(M,0,s*r*.33,0);
+        const obvod=(r) => kruh.map(([c,t])=>posun(q,c*r,0,t*r));
+        plocha(obvod(r*.84),'#121f2e',barva||'#69829a',Math.max(.7,k*.94));
+        plocha(obvod(r*.53),'#31465d','#607792',.7);
+        plocha(obvod(r*.32),barva||'#91a8ba');
+        plocha(obvod(r*.15),'#142638');
+        if(velikost>9 && n) {
+          for(const j of [3,9,15,21]) {
+            const [dx,dz] = kruh[j];
+            terc(bod3D(posun(q,dx*r*.69,0,dz*r*.69)),Math.max(.5,k*.63),'#b2c8da');
+          }
+        }
+      }
+      function noha(L,i) {
+        const {hip,knee,stance,tau,foot} = L;
+        const kotnik=L.ankle||posun(foot,0,0,9);
+        const s=i%2 ? -1 : 1;
+        const vyber=o.selected===i;
+        const barva=j=> Math.abs(tau[j])>p.limit ? oranz : vyber ? tyrkys : null;
+        const M=L.pivot||posun(hip,0,-13*s,0);
+        const pasky=vyber ? '#2ad3cd' : '#2685d1';
+        // Černé pouzdro serva a kovová vidlice od základny ke kolenu.
+        valec(M,hip,21,grafit);
+        valec(hip,knee,16.3,grafit);
+        valec(posun(stred(hip,knee,.16),0,s*5,0),posun(stred(hip,knee,.82),0,s*5,0),11.8,kov,pasky);
+        // Zalomení spodní části odpovídá obálce použité při kontrole hran.
+        const [pata,ohyb,spoj]=L.shin;
+        const hrana=L.clearance<0 ? oranz : pasky;
+        plocha([knee,pata,ohyb,spoj,kotnik],'#24384f','#3e5874');
+        valec(knee,kotnik,5.5,kov);
+        valec(knee,pata,8,grafit);
+        valec(pata,spoj,8.2,grafit,hrana);
+        valec(spoj,kotnik,7.8,grafit,hrana);
+        const [px,py,pr]=bod3D(pata);
+        terc([px,py],pr*3.7,'#40556e',hrana,1);
+        terc([px,py],pr*1.7,'#a8bbce');
+        const [u,v,k]=bod3D(kotnik);
+        terc([u,v],k*(kotnik[2]-foot[2]),prechod(u-3*k,v-6*k,u+2*k,v+7*k,['#52667b','#172636','#07101b']),'#101e2c',1);
+        terc([u,v],k*5.2,'#192d43','#708ca8',k*.77);
+        terc([u,v],k*3.6,'#354861');
+        kloub(knee,8.6,true,s,barva(2));
+        kloub(hip,12.4,true,s,barva(1)||barva(0));
+        if(!stance) terc(bod3D(foot),1.9,vyber?tyrkys:'#b2d8ff');
+      }
+      for(let i=0;i<4;i++) {
+        const L=legs[i];
+        // Při obvyklém šikmém pohledu jsou boční kryty u kamery před trupem.
+        const hloubka=vzd(L.hip)-.54*(L.hip[0]-telo[0])*oko[0]*Math.abs(cy);
+        vloz(hloubka,() => noha(L,i));
+      }
+
+      // Dvoudílné šasi, světlé bočnice a mřížka větrání.
+      const b = delka+19.96, zadek = -delka-25.59, cela = b-zadek;
+      const stranaBod=(x,z) => teloBod([x,strana*(pul+1),z]);
+      vloz(vzd(telo),() => {
+        skrin(zadek,-pul,-13,cela,2*pul,10,cerna,6);
+        skrin(zadek,-pul,-3,cela,2*pul,17,stribro,5);
+        skrin(zadek+4,-pul+4,14,cela-8,2*pul-8,2,cerna,5);
+        skrin(zadek+9,-pul+8,16,cela-18,2*pul-16,2.82,stribro,4);
+        usecka(stranaBod(-b+6,-4),stranaBod(b-6,-4),'#3195d8',meritko*1.6);
+        usecka(stranaBod(-b+8,13),stranaBod(b-8,13),'#dcebf7',meritko);
+        if(Math.abs(cy)>.12) {
+          for(let x=-b+42;x< -b*.34;x+=4.5)
+            usecka(stranaBod(x,1),stranaBod(x+4,11),'#334961',meritko*1.9);
+          for(let x=b*.39;x<b-43;x+=4.5)
+            usecka(stranaBod(x,1),stranaBod(x+4,11),'#334961',meritko*1.9);
+          const [u,v] = bod3D(stranaBod(0,5));
+          const D=bod3D(stranaBod(-strana*10,5)), E=bod3D(stranaBod(0,-5));
+          g.save();
+          g.setTransform(g.getTransform().translate(u,v).multiply(new DOMMatrix([
+            (D[0]-u)/10,(D[1]-v)/10,(E[0]-u)/10,(E[1]-v)/10,0,0])));
+          g.textAlign='center';g.textBaseline='middle';
+          g.font='900 11px system-ui, sans-serif';g.fillStyle='#192e47';g.fillText('L U N A',0,0);
+          g.restore();
+        }
+        for(const x of [-b+16,b-16]) for(const y of [-pul+13,pul-13])
+          terc(bod3D(teloBod([x,y,18.82])),1.55*meritko,'#1c344b','#eefaff',.6);
+        skrin(-b+14,-pul+12,18.82,delka*.48,2*pul-24,3,cerna,3);
+        for(let x=-b+18;x< -b+delka*.48+10;x+=4)
+          usecka(teloBod([x,14-pul,21.82]),teloBod([x,pul-14,21.82]),'#0d1926',.92*meritko);
+      });
+      // Čelní displej s optikou.
+      const sir = 32;
+      vloz(vzd(teloBod([b+6,0,7])),() => {
+        skrin(b-3.42,-sir,-21.77,22.3,2*sir,56.46,cerna,3);
+        skrin(b+7,-sir,-21.77,4,2*sir,56.46,modra,1);
+        if(Math.abs(cy)>.16) {
+          for(const k of [-12,22]) terc(bod3D(teloBod([b+2,strana*sir,k])),1.8*meritko,'#101e2d','#66859f',.68);
+        }
+        const blizko = oko[0]*cp+oko[2]*sp;
+        if(blizko<=.03 && !profil) return;
+        const panel = (u,v) => teloBod([b+18.9,u,v]);
+        const okno = (rx,d,h) => [panel(-rx,d),panel(-rx,h),panel(rx,h),panel(rx,d)];
+        if(blizko>.03) {
+          plocha(okno(sir-2,-19,32),'#111b27','#c0d3df',1);
+          plocha(okno(25.9,-14.61,21.39),'#04101b','#415769',.85);
+          const k=meritko;
+          for(const s of [-1,1]) {
+            const y=s*sir*.4;
+            const oko = [panel(y,2), panel(y,10)];
+            usecka(...oko,'#00cbdb30',10*k);
+            usecka(...oko,'#4ef1ed',5*k);
+            usecka(...oko,'#a8fff8',1.5*k);
+            usecka(panel(y-4,-4),panel(y+4,-4),'#427ca6',1.5*k);
+          }
+          terc(bod3D(panel(0,25)),3.45*k,'#050d15','#627893',1);
+          terc(bod3D(panel(0,25)),1.8*k,'#3596cf');
+          terc(bod3D(panel(-.7,26)),.7*k,'#b3ecff');
+        }
+      });
+      // Rameno s dvojicí čelistí nad displejem, zátěž v místě podle modelu.
+      const A=teloBod([5.15,0,33.06]), B=teloBod([delka-1.93,0,35.19]);
+      const C=teloBod([delka+6.42,0,61.67]);
+      vloz(vzd(A)+11,() => {
+        skrin(-9,-14,18.82,28,28,15,cerna,3);
+        valec(A,B,15,grafit);
+        for(const s of [-strana,strana]) {
+          const spoj = teloBod([delka-1.93,9*s,35.19]);
+          valec(teloBod([5.15,9*s,33.06]),spoj,7.5,kov);
+          kloub(spoj,8,false,s);
+        }
+        kloub(teloBod([5.15,strana*13,33.06]),9,true,strana);
+      });
+      vloz(vzd(C)+3,()=>{
+        skrin(3,-9,45.2,delka-4,18,8,cerna,2);
+        valec(A,teloBod([11,0,49]),9,grafit);
+        valec(B,C,13,grafit);
+        for(const s of [-strana,strana]) {
+          const horni=teloBod([delka+6.42,s*9,61.67]);
+          valec(teloBod([delka-1.93,9*s,35.19]),horni,6.5,kov);
+          kloub(horni,7,false,s);
+        }
+        skrin(delka-21,-11,52,30,22,25,cerna);
+        skrin(delka-5,-13,52,7,26,25,modra);
+        skrin(delka+5,-20,51,5,40,22,cerna);
+        const d=mez(12+Math.cbrt(p.load)*1.6,14,29);
+        const celist = s => {
+          const bod=(x,z) => teloBod([delka+x,s*(p.load?d*.5+1.5:17.6),60+z]);
+          const mrizka = [[10,-11],[20,-8],[39,-8],[42.59,-4],[42.59,6],[39,10],[20,10],[10,14],[10,-11]];
+          const obrys=mrizka.map(([x,z])=>bod3D(bod(x,z)));
+          cara(obrys,'#091625',3*meritko);
+          cara(obrys,'#a7c7da',1.8*meritko);
+          plocha([bod(10,-11),bod(18,-7),bod(18,9),bod(10,14)],'#7996ad');
+          for(const z of [-4,6]) usecka(bod(13,z),bod(42,z),'#b6d5e7',1.65*meritko);
+          for(const z of [-8,6]) usecka(bod(30,z),bod(30,z+4),'#87a8c0',1.65*meritko);
+          for(const z of [-5,7]) terc(bod3D(bod(14,z)),meritko*1.35,'#0e1e32','#c0d8e6',.55);
+        };
+        celist(-strana);
+        if(p.load>0) skrin(delka+45-d*.5,-d*.5,60-d*.5,d,d,d,
+          ['#ffe3bd','#ffb764','#bd6728','#844b24']);
+        celist(strana);
+      });
+      dily.sort((m,n) => m.d-n.d);
+      for(const dil of dily) dil.fn();
+
+      if(o.support) {
+        const [u,v] = bod3D(com);
+        g.setLineDash([3,3]);
+        usecka(com,svisle,'#ffdea6cc',1.45);
+        g.setLineDash([]);
+        terc(bod3D(svisle),3.7,'#102233',odstin,1.55);
+        terc([u,v],7.4,'#0e1c2aaf',oranz,1.5);
+        terc([u,v],3.7,oranz);
+        for(const s of [-1,1]) {
+          cara([[u+s*5,v],[u+s*10,v]],oranz,1.4);
+          cara([[u,v+s*5],[u,v+s*10]],oranz,1.4);
+        }
+      }
+      if (legs[o.selected]) {
+        const L=legs[o.selected], kotnik=L.ankle||posun(L.foot,0,0,9);
+        const K=bod3D(kotnik);
+        terc(K,(kotnik[2]-L.foot[2])*K[2]+2,'#56e4d31a',tyrkys,1.5);
+      }
+      if(o.forces) {
+        for(const L of legs) {
+          if(!L.stance || !(L.force>0)) continue;
+          const dolu=bod3D(L.foot);
+          const nahore=bod3D(posun(L.foot,0,0,L.force*17));
+          const u=nahore[0],v=nahore[1];
+          const sir=mez((dolu[1]-v)*.19,1,5);
+          cara([dolu,nahore],'#0c1826',4);
+          cara([dolu,nahore],'#94efb5',1.8);
+          cara([[u-sir,v+sir*1.5],[u,v],[u+sir,v+sir*1.5]],'#94efb5',2);
+        }
+      }
+
+      // Kóta u viditelné hrany nejbližší k přední dvojici tlapek.
+      if(hrany.length) {
+        const cil=telo[0]+delka;
+        const poradi=hrany.slice().sort((i,j)=>Math.abs(i.l-cil)-Math.abs(j.l-cil));
+        for(const {l,z,z0} of poradi) {
+          let yKota=strana*kraj;
+          // Je-li čelo mimo okno, posunout kótu po hraně do viditelné části.
+          while(Math.abs(yKota)>kraj*.44 && bod3D([l,yKota,z0])[1]>h-8) yKota-=strana*4;
+          const A=bod3D([l,yKota,z]), B=bod3D([l,yKota,z0]);
+          if (A[0]<-4 || A[0]>w+4 || B[1]<52 || A[1]>h-16) continue;
+          const smer=(A[0]<w/2? -1 : 1);
+          const x=mez(A[0]+smer*24,15,w-15);
+          const y=mez((A[1]+B[1])*.5,58,h-19);
+          const znak=String(Math.round((z-z0)*10)/10).replace('.',',')+' mm';
+          g.font='600 11px system-ui, sans-serif';
+          const r=g.measureText(znak).width*.5+7;
+          const u=mez(x+(r+8)*smer,r+6,w-r-6);
+          g.setLineDash([3,2]);
+          cara([A,[x,A[1]]],'#7adfd1b0');
+          cara([B,[x,B[1]]],'#7adfd1b0');
+          g.setLineDash([]);
+          cara([[x,A[1]],[x,B[1]]],tyrkys,1.15);
+          for(const d of [A[1],B[1]]) cara([[x-3.5,d],[x+3.5,d]],tyrkys,1.4);
+          g.beginPath();
+          g.roundRect(u-r,y-10,r*2,20,5);
+          g.fillStyle='#0a1c29f0'; g.fill(); carou('#368481',1);
+          g.textAlign='center';g.textBaseline='middle';g.fillStyle='#85f1d9';
+          g.fillText(znak,u,y+.4);
+          break;
+        }
+      }
+    }
+    return {
+      draw(p,f,o){ posledni=[p,f,o]; kresli(p,f,o); },
+      side(){ pohled(true); },
+      iso(){ pohled(false); },
+      reset(){ pohled(false); }
+    };
+  };
+})();
+</script>
+<script>/* Všechny výsledky pocházejí ze stejné posloupnosti poloh. Přehrávač pouze
+   vybírá snímek, nikdy neškáluje vypočtený moment podle rychlosti videa. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = (typ, rodic, text, trida) => {
+    const n = document.createElement(typ);
+    if (text !== undefined) n.textContent = text;
+    if (trida) n.className = trida;
+    rodic.append(n);
+    return n;
+  };
+  function tlacitko(rodic,text,fn,vybrane) {
+    const b = el('button',rodic,text);
+    b.onclick = fn;
+    if (vybrane !== undefined) b.setAttribute('aria-pressed',String(vybrane));
+    return b;
+  }
+  const cislo = (x,n=0) => x.toFixed(n).replace('.',',');
+  const omez = (x,a,b) => Math.max(a,Math.min(x,b));
+  const nohy = ['Levá přední','Pravá přední','Levá zadní','Pravá zadní'];
+  const osy = ['vybočení','kyčel','koleno'];
+  const barvy = ['#55e1c4','#8ebaff','#ffb36b'];
+  const povrchy = {flat:'Rovina',threshold:'Práh',book:'Kniha na zemi',step:'Jeden schod',stairs:'Schodiště'};
+  const predvolby = {flat:[0,160],threshold:[12,35],book:[20,220],step:[20,160],stairs:[20,160]};
+  const pole = {
+    height:['Výška překážky',0,210,1], depth:['Hloubka',15,320,1], count:['Počet stupňů',2,5,1,'ks'],
+    lift:['Zdvih tlapky',10,70,1], stride:['Nejdelší krok',24,65,1], load:['Zátěž v chapadle',0,500,5,'g'],
+    mass:['Hmotnost těla',0.3,1.5,0.001,'kg'], posture:['Výška kyčlí',60,115,1],
+    bodyLength:['Rozteč kyčlí podélně',100,180,0.1],bodyWidth:['Rozteč os příčně',30,95,0.1],
+    upper:['Stehno',40,90,0.1],lower:['Bérec',40,95,0.001],
+    offset:['Posun těžiště vpřed',-50,50,1],shift:['Přenos váhy',0,25,1],
+    limit:['Srovnávací moment',0.025,0.8,0.001,'N·m']
+  };
+  const karty=['Trať','Robot','Zatížení'],vychozi=LunaModel.defaults;
+  const pohled=LunaView($('pes'));
+  let p={...vychozi}, karta=0, noha=0, index=0, snimky=[], souhrn;
+  let ukazka=true,prehravani=false, posledni=0, pozice=0, zmena=0, animace=0, prehled=false;
+  const pokusy=[];
+  function vypln(e) {
+    e.style.setProperty('--v',(100*(+e.value-e.min)/(e.max-e.min))+'%');
+  }
+  function ovladac(id) {
+    const [popis,min,max,krok,jednotka='mm']=pole[id];
+    const kontejner=el('div',$('nastaveni'),undefined,'pole');
+    const radek=el('div',kontejner,undefined,'radek');
+    const jmeno=(id==='height' && p.scene==='stairs')?'Výška stupně':popis;
+    const label=el('label',radek,jmeno);
+    const hodnota=el('div',radek,undefined,'hodnota');
+    const vstup=el('input',hodnota);
+    const jezdec=el('input',kontejner);
+    el('span',hodnota,jednotka);
+    label.htmlFor=id;
+    for (const [e,typ] of [[vstup,'number'],[jezdec,'range']]) {
+      Object.assign(e,{id:id+(e===vstup?'':'-range'),type:typ,min,max,step:krok,value:p[id]});
+      e.setAttribute('aria-label',jmeno+' ('+jednotka+')');
+    }
+    function nastav(c) {
+      p[id]=+omez(min+Math.round((c-min)/krok)*krok,min,max).toFixed(3);
+      jezdec.value=p[id];
+      vypln(jezdec);
+      naplanuj();
+    }
+    jezdec.oninput=()=>{nastav(+jezdec.value);vstup.value=p[id];};
+    vstup.oninput=()=>{if(vstup.value && vstup.validity.valid)nastav(+vstup.value);};
+    vstup.onchange=()=>{
+      if(vstup.value && Number.isFinite(+vstup.value))nastav(+vstup.value);
+      vstup.value=p[id];
+    };
+    vstup.onblur=()=>{vstup.value=p[id];};
+    vstup.onkeydown=e=>{if(e.key==='Enter')vstup.blur();};
+    vypln(jezdec);
+  }
+  function ovladani() {
+    $('karty').replaceChildren();
+    karty.forEach((s,i)=>tlacitko($('karty'),s,()=>{karta=i;ovladani();$('karty').children[i].focus({preventScroll:true});},i===karta));
+    const box=$('nastaveni');
+    box.replaceChildren();
+    const popis=txt=>el('p',box,txt,'popis');
+    if(karta===0){
+      const pop=el('label',box,'Terén');
+      const volba=el('select',pop);
+      volba.id='teren';
+      for(const [k,v] of Object.entries(povrchy)) volba.add(new Option(v,k));
+      volba.value=p.scene;
+      volba.onchange=()=>{
+        p.scene=volba.value;
+        [p.height,p.depth]=predvolby[p.scene];
+        p.count=vychozi.count;
+        ovladani();prepocet(true);
+        $('teren').focus({preventScroll:true});
+      };
+      if(p.scene!=='flat')ovladac('height');
+      if(['book','stairs','threshold'].includes(p.scene))ovladac('depth');
+      if(p.scene==='stairs')ovladac('count');
+      ['lift','stride','load'].forEach(ovladac);
+      if(p.scene==='book')popis('Kniha se v modelu neposune ani neotevře. Ve skutečnosti může pod tlapkou ujet.');
+      if(p.scene==='step'||p.scene==='flat')popis('Zdvih se měří od nižší plochy. Při změně nastavení se celá trasa přepočítá.');
+      if(p.scene==='stairs')popis('Poslední stupeň pokračuje rovnou plochou.');
+    } else if(karta===1){
+      ['mass','posture','bodyLength','bodyWidth','upper','lower'].forEach(ovladac);
+      popis('Hmotnost zahrnuje celou Lunu bez neseného předmětu. Výchozí rozměry jsou odvozené z CAD.');
+    } else {
+      ['limit','load','shift','offset'].forEach(ovladac);
+      popis('Výrobce uvádí 2,3 kgf·cm při 6 V. Pro trvalou zátěž zadej vlastní ověřenou mez. Posun těžiště se týká těla bez nákladu.');
+      popis('Záporný posun znamená těžiště blíž k zadním nohám. Přenos váhy řídí přesun těla při zvednutí jedné nohy.');
+    }
+  }
+  function spocitej(frames){
+    let vrchol=0, k=0, i=0, j=0, d=0;
+    const chyby=new Map(),nej=nohy.map(()=>[0,0,0,0]);
+    frames.forEach((f,t)=>{
+      if(f.margin<frames[d].margin)d=t;
+      for(const chyba of f.issues)if(!chyby.has(chyba))chyby.set(chyba,t);
+      f.legs.forEach((n,a)=>{
+        nej[a][3]=Math.max(nej[a][3],n.force);
+        n.tau.forEach((x,b)=>{
+          nej[a][b]=Math.max(nej[a][b],x);
+          if(x>vrchol){vrchol=x;k=t;i=a;j=b;}
+        });
+      });
+    });
+    return {vrchol,k,i,j,d,rezerva:frames[d].margin,chyby,nej};
+  }
+  function naplanuj(){
+    pauza();
+    cancelAnimationFrame(zmena);
+    zmena=requestAnimationFrame(()=>prepocet(false));
+  }
+  let beh=0;
+  function prepocet(novy,ponechat=false){
+    if(!ponechat) {
+      beh++;
+      $('vysky').replaceChildren();
+      $('srovnat').disabled=false;
+      $('srovnat').textContent='Porovnat výšky';
+    }
+    $('serie').hidden=p.scene==='flat';
+    pauza();cancelAnimationFrame(zmena);zmena=0;
+    const progress=novy ? null : snimky[index]?.t;
+    snimky=LunaModel.simulate(p).frames;
+    souhrn=spocitej(snimky);
+    const {vrchol,k,i,j,d,rezerva,chyby}=souhrn;
+    $('posun').max=snimky.length-1;
+    $('maximum').textContent=cislo(vrchol,3)+' N·m';
+    $('maximum').className=vrchol>p.limit?'chyba':'';
+    $('minimum').textContent=cislo(rezerva,1)+' mm';
+    $('minimum').className=rezerva<=0?'chyba':'';
+    $('verdikt').className=chyby.size?'chyba':'ok';
+    $('verdikt').textContent=chyby.size?'Prověřit':'Bez nálezu';
+    $('problem').textContent=chyby.size?chyby.keys().next().value:'V rámci modelu';
+    $('problem').disabled=!chyby.size;
+    $('problem').onclick=()=>skok(chyby.values().next().value);
+    $('nejmene').onclick=()=>skok(d);
+    $('spicka').textContent=nohy[i]+' · '+osy[j];
+    $('spicka').onclick=()=>{vybrat(i);skok(k);};
+    $('reference').textContent=cislo(p.limit,3)+' N·m';
+    $('riziko').replaceChildren();
+    if(chyby.size){
+      el('strong',$('riziko'),'První výskyt v trase');
+      for(const [s,t] of chyby)tlacitko($('riziko'),s+' · '+cislo(snimky[t].t*100)+' %',()=>skok(t));
+    }
+    if(novy){
+      ukazka=true;
+      pohled.reset();
+      // První přední tlapka při překročení první hrany, případně prostředek dráhy.
+      const klic=snimky.findIndex(f=>f.swing===1 && f.legs[1].foot[0]>=-3 && f.legs[1].foot[2]>0);
+      index=klic<0 ? Math.round(snimky.length*.44) : klic;
+    } else index=Math.round((progress||0)*(snimky.length-1));
+    zobraz(index);
+  }
+  function skok(t) {
+    pauza();ukazka=false;zobraz(t);
+    if($('pes').getBoundingClientRect().top < -20)$('pes').scrollIntoView({block:'start'});
+  }
+  function vybrat(i) {noha=i;$('vyber').value=i;zobraz(index);}
+  const radky = nohy.map((n,i)=>{
+    const tr=el('tr',$('hodnoty'));
+    tlacitko(el('td',tr),n,()=>vybrat(i));
+    $('vyber').add(new Option(n,i));
+    return {tr,bunky:Array.from({length:4},()=>el('td',tr))};
+  });
+  function tabulka(f){
+    radky.forEach(({tr,bunky},i)=>{
+      tr.classList.toggle('vybrane',i===noha);
+      tr.querySelector('button').setAttribute('aria-pressed',String(i===noha));
+      const l=f.legs[i],data=prehled?souhrn.nej[i]:[...l.tau,l.force];
+      bunky.forEach((td,j)=>{
+        td.textContent=cislo(data[j],j===3?2:3);
+        td.classList.toggle('mez',j<3 && data[j]>p.limit);
+      });
+    });
+    $('popisTab').textContent=prehled?'Maxima každé osy v N·m a sil v N mohou nastat v různých polohách.':
+      'Momenty v N·m, síla v N. Rezerva opory teď '+cislo(f.margin,1)+' mm.';
+  }
+  function zobraz(t) {
+    index=omez(Math.round(t),0,snimky.length-1);
+    const f=snimky[index];
+    $('posun').value=index;vypln($('posun'));
+    $('procent').textContent=cislo(f.t*100)+' %';
+    $('faze').textContent=f.phase;
+    $('faze').className=f.issues.length?'chyba':'';
+    $('kontakt').textContent=(f.swing<0?'4':'3')+' opory';
+    $('zpet').disabled=index===0;
+    $('vpred').disabled=index===snimky.length-1;
+    pohled.draw(p,f,{selected:noha,support:$('opory').checked,forces:$('sily').checked,trail:$('stopa').checked,frames:snimky,index});
+    tabulka(f);graf();
+  }
+  function krok(smer){
+    let t=index;
+    if(smer<0 && t>0)t--;
+    const faze=snimky[t].phase;
+    if(smer>0){while(t<snimky.length-1 && snimky[t].phase===faze)t++;}
+    else {while(t>0 && snimky[t-1].phase===faze)t--;}
+    skok(t);
+  }
+  const hrat=$('start').innerHTML;
+  function pauza(){
+    cancelAnimationFrame(animace);
+    if(prehravani)$('start').innerHTML=hrat;
+    prehravani=false;
+  }
+  function tiktak(cas){
+    if(!prehravani)return;
+    pozice+=Math.min(100,cas-posledni)*Number($('rychlost').value)/24;
+    posledni=cas;
+    if(Math.round(pozice)!==index)zobraz(pozice);
+    if(index>=snimky.length-1)pauza();
+    else animace=requestAnimationFrame(tiktak);
+  }
+  $('start').onclick=()=>{
+    if(prehravani)return pauza();
+    if(zmena)prepocet(false);
+    if(ukazka || index===snimky.length-1)zobraz(0);
+    ukazka=false;
+    pozice=index;prehravani=true;posledni=performance.now();
+    $('start').innerHTML='<svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg>Pauza';
+    animace=requestAnimationFrame(tiktak);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauza();});
+  $('posun').oninput=e=>{pauza();ukazka=false;zobraz(+e.target.value);};
+  $('zpet').onclick=()=>krok(-1);$('vpred').onclick=()=>krok(1);
+  $('bok').onclick=()=>pohled.side();$('iso').onclick=()=>pohled.iso();
+  for(const id of ['sily','opory','stopa'])$(id).onchange=()=>zobraz(index);
+  $('vyber').onchange=e=>vybrat(+e.target.value);
+  function modTabulky(max){
+    prehled=max;
+    $('nyni').setAttribute('aria-pressed',String(!max));
+    $('maxima').setAttribute('aria-pressed',String(max));
+    tabulka(snimky[index]);
+  }
+  $('nyni').onclick=()=>modTabulky(false);
+  $('maxima').onclick=()=>modTabulky(true);
+  const platno=$('graf'),g=platno.getContext('2d');
+  const leva=45,prava=14;
+  function graf(){
+    if(!snimky.length)return;
+    const w=platno.clientWidth,h=platno.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+    const sirka=w-leva-prava, vyska=h-33;
+    if(sirka<30||vyska<=0)return;
+    if(platno.width!==Math.round(w*dpr)||platno.height!==Math.round(h*dpr)){
+      platno.width=Math.round(w*dpr);platno.height=Math.round(h*dpr);
+    }
+    const maximum=Math.ceil(Math.max(p.limit,souhrn.vrchol)*1.06*20)/20;
+    const x=i=>leva+i/(snimky.length-1)*sirka,y=m=>11+vyska*(1-m/maximum);
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    g.font='11px system-ui';g.fillStyle='#a5b7cd';g.textAlign='right';
+    g.textBaseline='middle';g.lineWidth=1;
+    const usecka=(a,b,c,d,barva)=>{
+      g.strokeStyle=barva;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke();
+    };
+    for(let i=0;i<=4;i++){
+      const m=i/4*maximum;
+      usecka(leva,y(m),w-prava,y(m),'#2c3c4f');
+      g.fillText(cislo(m,3),leva-8,y(m));
+    }
+    for(let i=0;i<=4;i++){
+      g.textAlign=i===4?'right':i===0?'left':'center';
+      g.fillText(i*25+' %',leva+i*sirka/4,h-7);
+    }
+    g.setLineDash([5,4]);usecka(leva,y(p.limit),w-prava,y(p.limit),'#ff8c96');g.setLineDash([]);
+    for(let k=0;k<3;k++){
+      g.beginPath();
+      g.strokeStyle=barvy[k];g.lineWidth=1.6;
+      for(let i=0;i<snimky.length;i++)g.lineTo(x(i),y(snimky[i].legs[noha].tau[k]));
+      g.stroke();
+    }
+    g.lineWidth=1;
+    usecka(x(index),9,x(index),y(0),'#ffffffbc');
+    snimky[index].legs[noha].tau.forEach((v,i)=>{
+      g.fillStyle=barvy[i];g.beginPath();g.arc(x(index),y(v),3.6,0,2*Math.PI);g.fill();
+    });
+  }
+  function vGrafu(e) {
+    const rect=platno.getBoundingClientRect();
+    pauza();ukazka=false;zobraz((e.clientX-rect.left-leva)/(rect.width-leva-prava)*(snimky.length-1));
+  }
+  platno.onpointerdown=e=>{platno.setPointerCapture(e.pointerId);vGrafu(e);};
+  platno.onpointermove=e=>{if(platno.hasPointerCapture(e.pointerId))vGrafu(e);};
+  new ResizeObserver(graf).observe(platno);
+  function nacti(parametry) {
+    p={...parametry};karta=0;noha=0;$('vyber').value='0';
+    ovladani();prepocet(true);modTabulky(false);
+  }
+  $('reset').onclick=()=>{
+    $('opory').checked=true;$('sily').checked=$('stopa').checked=false;
+    $('rychlost').value='1';nacti(vychozi);
+  };
+  function seznam() {
+    const listina=$('pokusy');
+    listina.replaceChildren();
+    $('poznamka').textContent=pokusy.length?'Pokusy jsou dostupné do zavření nebo obnovení stránky.':'Ulož nastavení a vyzkoušej třeba jinou výšku kroku.';
+    pokusy.forEach((v,i)=>{
+      const r=el('div',listina,undefined,'zaznam');
+      const s=v.parametry;
+      const rozmer=s.scene==='flat'?'':(s.scene==='stairs'?' '+s.count+'×':' ')+s.height+' mm';
+      el('span',r,(i+1)+'. '+povrchy[s.scene]+rozmer+' · zdvih '+s.lift+' mm · náklad '+s.load+' g');
+      el('span',r,cislo(v.vrchol,3)+' N·m · opora '+cislo(v.rezerva,1)+' mm');
+      el('b',r,v.problem||'Bez nálezu',v.problem?'chyba':'ok');
+      const a=el('div',r,undefined,'skupina');
+      tlacitko(a,'Načíst',()=>{nacti(s);$('pes').scrollIntoView({block:'start'});});
+      tlacitko(a,'Smazat',()=>{pokusy.splice(i,1);seznam();});
+    });
+  }
+  $('ulozit').onclick=()=>{
+    if(zmena)prepocet(false);
+    pokusy.push({parametry:{...p},vrchol:souhrn.vrchol,rezerva:souhrn.rezerva,problem:souhrn.chyby.keys().next().value});
+    seznam();
+  };
+  $('export').onclick=()=>{
+    if(zmena)prepocet(false);
+    const hlavicka=['snimek','postup_pct','faze','problemy','rezerva_mm','sklon_stupne','teziste_x_mm','teziste_y_mm','teziste_z_mm'];
+    for(const k of ['LP','PP','LZ','PZ'])for(const j of ['opora','sila_N','vyboceni_Nm','kycel_Nm','koleno_Nm','x_mm','y_mm','z_mm'])hlavicka.push(k+'_'+j);
+    const vstupy={teren:povrchy[p.scene],vyska_mm:p.height,hloubka_mm:p.depth,pocet:p.count,zdvih_mm:p.lift,krok_mm:p.stride,hmotnost_kg:p.mass,naklad_g:p.load,teziste_posun_mm:p.offset,mez_Nm:p.limit,rozvor_mm:p.bodyLength,roztec_mm:p.bodyWidth,postoj_mm:p.posture,stehno_mm:p.upper,berec_mm:p.lower,presun_mm:p.shift};
+    hlavicka.push(...Object.keys(vstupy));
+    const format=v=>typeof v==='number'?String(+v.toFixed(7)).replace('.',','):v;
+    const csv=[hlavicka.join(';')];
+    snimky.forEach((f,i)=>{
+      const line=[i,f.t*100,f.phase,f.issues.join(' | '),f.margin,f.pitch*180/Math.PI,...f.com];
+      f.legs.forEach(l=>line.push(+l.stance,l.force,...l.tau,...l.foot));
+      csv.push(line.concat(Object.values(vstupy)).map(format).join(';'));
+    });
+    const blob=new Blob(['\uFEFF',csv.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const odkaz=document.createElement('a');
+    odkaz.href=URL.createObjectURL(blob);
+    odkaz.download='Luna_'+p.scene+'_'+p.height+'mm_'+p.load+'g.csv';
+    odkaz.click();setTimeout(()=>URL.revokeObjectURL(odkaz.href),10000);
+  };
+  // Výšková série počítá samostatné trasy, bez předpokladu monotónní průchodnosti.
+  $('srovnat').onclick=async()=>{
+    if(zmena)prepocet(false);
+    pauza();
+    const ted=++beh;
+    const zadani={...p};
+    const vysky=[...new Set([5,10,15,20,25,30,40,50,80,150,210,p.height])].sort((a,b)=>a-b);
+    const vystup=$('vysky');
+    vystup.replaceChildren();
+    $('srovnat').disabled=true;
+    for(const h of vysky){
+      $('srovnat').textContent='Počítám '+h+' mm';
+      await new Promise(r=>requestAnimationFrame(r));
+      if(ted!==beh)return;
+      const vzorek=spocitej(LunaModel.simulate({...zadani,height:h}).frames);
+      const tl=tlacitko(vystup,'',()=>{
+        p={...zadani,height:h};karta=0;ovladani();prepocet(true,true);
+        const kde=souhrn.chyby.values().next().value;
+        if(kde!==undefined)skok(kde);
+        for(const b of vystup.children)b.setAttribute('aria-pressed',String(b===tl));
+        $('pes').scrollIntoView({block:'start'});
+      },h===p.height);
+      el('b',tl,h+' mm');
+      el('span',tl,cislo(vzorek.vrchol,3)+' N·m');
+      el('span',tl,vzorek.chyby.keys().next().value||'Bez nálezu',vzorek.chyby.size?'chyba':'ok');
+    }
+    $('srovnat').disabled=false;
+    $('srovnat').textContent='Porovnat výšky';
+  };
+  nacti(vychozi);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+:root{color-scheme:dark;--bg:#0b121d;--panel:#131e2d;--edge:#28394c;--fg:#eef4fb;--mute:#a5b7cd;--acc:#55e1c4;--warn:#ffb36b;--red:#ff8c96;--blue:#8ebaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1580px;padding:0 clamp(16px,3vw,54px);margin:auto}
+header,.akce,button,.radek,.nadpis,.vrstvy,.podrobnosti,.pohled,.skupina,.legenda,footer,.zaznam{display:flex;align-items:center;gap:10px}
+header{margin:24px 0;gap:15px}
+.logo{width:53px;height:53px;padding:5px;border:1px solid #255050;background:#103336;border-radius:15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.7px;line-height:1.15}
+h1 span{display:inline-block;font-size:12px;letter-spacing:.35px;font-weight:600;color:var(--acc);padding:4px 8px;border:1px solid #27504f;border-radius:6px;vertical-align:middle;margin-left:6px}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.3px}
+h3{font-size:15px;color:var(--fg);margin-bottom:8px}
+p,small,.pomoc,.vrstvy,.podrobnosti,footer,.legenda{color:var(--mute)}
+header p,.nadpis p{margin-top:4px;font-size:14px}
+.akce{margin-left:auto}
+a{color:var(--acc);text-underline-offset:3px}
+button,input,select{font:inherit;min-width:0;accent-color:var(--acc)}
+button,select{border:1px solid #34465c;background:#172537;color:#e0eaf6;min-height:36px;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;justify-content:center;line-height:1.25}
+button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button:hover,select:hover{border-color:var(--acc);background:#213749}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #8aebfe;outline-offset:3px}
+.hlavniBtn{background:var(--acc);color:#082925;border-color:transparent;min-width:114px;font-weight:700}
+.hlavniBtn:hover{background:#90f4df}
+.skupina{gap:3px;padding:3px;border:1px solid var(--edge);background:#0d1826;border-radius:10px}
+.skupina button{flex:1;background:none;border-color:transparent;color:var(--mute);min-height:30px;padding:5px 10px;white-space:nowrap;border-radius:6px}
+.skupina button:hover{color:white;background:#203449}
+.skupina button[aria-pressed=true]{color:var(--acc);background:#163738}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:15px;min-width:0}
+.deska,.analyza,.hlavni{display:grid;gap:16px;min-width:0}
+.deska{grid-template-columns:minmax(0,1fr) clamp(332px,29%,405px)}
+.hlavni{grid-template-rows:1fr auto}
+.vystup{display:flex;flex-direction:column;overflow:hidden}
+.prostor{position:relative;flex:1;min-height:clamp(345px,42vh,530px);background:#0c1725}
+#pes{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pohled{position:absolute;top:12px;left:16px;right:13px;pointer-events:none;justify-content:space-between}
+.pohled .skupina{pointer-events:auto}
+#faze{font-size:13px;line-height:1.3;letter-spacing:.05px;background:#0b1421cd;padding:7px 10px;border-radius:6px}
+.prehravac{padding:14px 18px 13px;border-top:1px solid var(--edge)}
+.radek{gap:7px}
+.radek button:not(.hlavniBtn){padding:7px;min-width:35px}
+#posun{flex:1;margin:0 6px}
+#procent{font-size:13px;font-weight:600;width:43px;text-align:right;margin-right:5px}
+#rychlost{padding:6px}
+.vrstvy{gap:18px;font-size:12.5px;flex-wrap:wrap;margin-top:12px}
+.vrstvy label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.vrstvy input{margin:0;width:15px;height:15px}
+#kontakt{margin-left:auto}
+.souhrn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:16px 0}
+.souhrn>div{padding:0 19px;display:flex;flex-direction:column;align-items:start;gap:4px}
+.souhrn>div+div{border-left:1px solid var(--edge)}
+.souhrn b,.souhrn strong{font-size:clamp(18px,1.52vw,22px);font-weight:650;line-height:1.3;letter-spacing:-.4px}
+small,.odkaz,.pomoc,.podrobnosti,footer,.legenda{font-size:12.5px}
+.odkaz{color:var(--blue);font-weight:500;min-height:20px;padding:0;background:none;border:none;text-align:left;justify-content:flex-start}
+.odkaz:hover{background:none;text-decoration:underline}
+.odkaz:disabled{color:var(--mute);opacity:1;text-decoration:none}
+.ok{color:var(--acc)}.chyba{color:var(--warn)}
+.zadani,.graf,.klouby,.porovnani,details{padding:19px 21px}
+.zadani{display:flex;flex-direction:column;gap:15px}
+#nastaveni{flex:1;display:flex;flex-direction:column;gap:12px}
+#nastaveni label,.pole span:first-child{font-size:13.5px;font-weight:550}
+#nastaveni select{width:100%;margin-top:6px;display:block;font-size:14px;height:39px}
+.pole .radek{justify-content:space-between;gap:6px}
+.pole .hodnota{display:flex;align-items:baseline;color:var(--mute);font-size:12px;gap:5px}
+.pole input[type=number]{background:#0c1725;color:#e1effa;border:1px solid #32465b;border-radius:6px;font-size:14px;padding:3px 4px 3px 5px;width:74px;text-align:right}
+.pole input[type=number]:focus{border-color:var(--acc)}
+.hodnota span{min-width:24px}
+input[type=range]{--v:0%;width:100%;height:17px;margin:3px 0 0;cursor:pointer;appearance:none;background:transparent;display:block}
+input[type=range]::-webkit-slider-runnable-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--acc) var(--v),#34465b var(--v))}
+input[type=range]::-moz-range-track{border-radius:4px;height:4px;background:linear-gradient(to right,var(--acc) var(--v),#34465b var(--v))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid #9af4e0;background:#44ccb1;margin-top:-5px;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:2px solid #9af4e0;background:#44ccb1;border-radius:50%}
+#nastaveni .popis{font-size:13px;color:var(--mute);margin-top:1px}
+.podrobnosti{justify-content:space-between;padding-top:12px;border-top:1px solid var(--edge)}
+.podrobnosti a{text-decoration:none}
+#riziko:not(:empty){border:1px solid #5b4530;padding:12px 18px;background:#2c231e;border-radius:12px;font-size:13px;margin-top:16px;color:#ffce99;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#riziko button{min-height:32px;border-color:#805632;background:#392a20;color:#ffcd9c}
+.analyza{grid-template-columns:1.25fr 1fr;margin-top:16px}
+.nadpis,footer{justify-content:space-between;flex-wrap:wrap}
+.legenda{flex-wrap:wrap;gap:6px 16px;margin:15px 0 6px}
+.legenda span{display:flex;gap:6px;align-items:center}
+.legenda span:before{content:"";width:13px;height:3px;background:var(--acc);border-radius:3px}
+.legenda span:nth-child(2):before{background:var(--blue)}
+.legenda span:nth-child(3):before{background:var(--warn)}
+.legenda span:last-child:before{background:none;border-top:1px dashed var(--red);height:0}
+#graf{width:100%;height:168px;display:block;cursor:crosshair;touch-action:pan-y}
+.pomoc{margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;margin-top:9px}
+th{font-size:12px;font-weight:500;color:var(--mute)}
+th,td{padding:9px 5px;white-space:nowrap;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+td button{font-weight:550;font-size:13px;min-height:24px;border:0;border-radius:0;color:var(--fg);background:none;padding:0 2px}
+td button:hover{color:var(--acc);background:none}
+tr.vybrane{background:#143334}
+.vybrane button{color:var(--acc)}
+td.mez{color:var(--red);font-weight:650}
+.porovnani,details{margin-top:16px}
+.zaznam{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.zaznam>span:first-child{flex:1 1 270px}.zaznam .skupina{border:0;background:none}
+details summary{cursor:pointer;font-size:16px;font-weight:600}
+.text{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:15px;font-size:14px}
+.text p{margin-bottom:10px}
+footer{padding:22px 0 32px}
+@media(min-width:1650px){.prostor{min-height:475px}}
+@media(max-width:1120px){
+ main{padding:0 18px}.deska{grid-template-columns:minmax(0,1fr) 315px}
+ .souhrn>div{padding:0 12px}.souhrn small{font-size:12px}.souhrn .odkaz{font-size:11.5px}
+ .analyza{grid-template-columns:1fr 1fr}
+ .graf,.klouby,.zadani{padding:16px}.vrstvy{gap:12px}
+ .prehravac{padding:13px 15px}
+}
+@media(max-width:930px){
+ .deska,.analyza{grid-template-columns:1fr}.prostor{min-height:clamp(350px,51vw,440px)}
+ #nastaveni{display:grid;grid-template-columns:1fr 1fr;gap:14px 25px}
+ .popis{grid-column:1/-1}.text{grid-template-columns:1fr;gap:7px}
+ #nastaveni select{margin-top:4px}.souhrn>div{padding:0 18px}
+}
+@media(max-width:620px){
+ main{padding:0 10px}header{margin:15px 3px;gap:9px;flex-wrap:wrap}
+ .logo{width:39px;height:39px;border-radius:11px;padding:3px}
+ h1{font-size:23px}h1 span{font-size:10px;margin-left:3px}
+ header p{font-size:12px;max-width:50vw}
+ .akce{gap:5px}.akce button{font-size:0;padding:8px;gap:0}
+ .akce button svg{width:18px;height:18px}
+ .deska,.hlavni,.analyza{gap:10px}.panel{border-radius:12px}
+ .pohled{top:8px;left:7px;right:7px;gap:4px}#faze{font-size:11.5px;padding:5px 6px}
+ .prostor{min-height:clamp(273px,73vw,353px)}
+ .prehravac{padding:10px 11px}.radek{gap:5px}
+ .radek button:not(.hlavniBtn){padding:5px;min-width:29px}
+ .hlavniBtn{min-width:82px;padding-inline:6px;gap:4px;font-size:12px}
+ .hlavniBtn svg{width:14px}.radek #rychlost{font-size:12px;padding:4px 1px}
+ #procent{width:34px;font-size:11px;margin-right:0}#posun{margin-inline:2px}
+ .vrstvy{font-size:11.8px;gap:9px;margin-top:9px}.vrstvy label{gap:4px}
+ #kontakt{display:none}.skupina button{font-size:12px;padding-inline:8px}
+ .souhrn{padding:11px 0;grid-template-columns:.94fr 1fr 1fr}
+ .souhrn>div{padding:0 9px;gap:5px}.souhrn b,.souhrn strong{font-size:16px}
+ .souhrn small,.souhrn .odkaz{font-size:11px;line-height:1.3}
+ .souhrn small{min-height:29px}
+ .zadani,.graf,.klouby,.porovnani,details{padding:13px}
+ .zadani,#nastaveni{gap:12px}#nastaveni{display:flex}
+ h2{font-size:16px}.analyza,.porovnani,details{margin-top:10px}
+ .nadpis{gap:8px}#vyber{font-size:12px;padding-inline:6px}
+ table{font-size:12px}th,td{padding:8px 3px}td button,th{font-size:11.5px}
+ .legenda{gap:6px 10px;font-size:11.5px}#graf{height:159px}
+ .zaznam{gap:6px}.porovnani .nadpis{flex-wrap:nowrap}
+ .porovnani button{flex-shrink:0}.nadpis p{font-size:12px}
+ .text{font-size:13px}footer{font-size:11px}
+}
+@media(max-width:385px){.logo{display:none}header p{max-width:60vw}.souhrn>div{padding:0 6px}.souhrn b,.souhrn strong{font-size:14px}.vrstvy{gap:7px;font-size:10px}.klouby,.graf{padding:10px}.skupina button{padding-inline:6px}th,td{padding:8px 2px}td button,th{font-size:10.5px}}
+.odkaz:not(:disabled)::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg);flex-shrink:0}
+#vysky:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-top:16px}
+#vysky button{display:grid;gap:4px;padding:12px 4px;font-weight:450;font-size:12px}
+#vysky b{font-size:15px}
+#vysky button[aria-pressed=true]{border-color:var(--acc)}
+@media(max-width:620px){#vysky:not(:empty){grid-template-columns:repeat(3,1fr)}#vysky button{font-size:11px}}
