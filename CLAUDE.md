@@ -144,3 +144,11 @@ node testy/t_engine.js        výpočet sil v JS proti referenci z Pythonu (1141
 Webová sekce je `https://robot.caribhaus.com/?model=emil`. Při každé nové verzi aktualizuj zdroj v `zdroj/emil-eta/`, přegeneruj stránku a dotčené soubory v tiskovém katalogu. Pro změnu geometrie prověř STL, projekt 3MF a souřadnice simulace. Převezmi vždy poslední vydanou geometrii z této větve.
 
 Po ověření zdrojů ulož revizi do GitHubu, proveď zkoušku a nasazení na Hetzner postupem výše. Ověř stažení po přihlášení a shodu souborů s daným commitem. Kopii a předání pro GPT i Claude ulož do projektového e2 podle pravidel výše a v projektu Emil udrž odkaz na stejnou revizi. Do předání zaznamenej ověřené cíle a případné chybějící kroky.
+
+## Úsporný režim pro Codex a Claude
+
+- Při vývoji ověřuj změny průběžně lokálně. Malé související opravy pošli společně, až projdou cílené testy. Nespojuj nesouvisející nebo urgentní opravy.
+- Před spuštěním Actions ověř stav pro konkrétní commit a událost. Pokud odpovídající kontrola běží, počkej. Úspěšnou kontrolu stejného rozsahu neopakuj ručně. Po chybě infrastruktury opakuj jen neúspěšné úlohy. Chybu kódu nejdřív oprav.
+- Před sloučením zkontroluj poslední verzi, před vydáním vyžaduj úplné kontroly finálního commitu. Přeskočená nebo zrušená úloha nenahrazuje povinný test. Nepoužívej značky pro přeskočení CI kvůli úspoře minut.
+- Seskup drobné změny do jednoho vydání. Zachovej výslovný souhlas s nasazením, zkoušku a kontrolu výsledku. Zkouška patří ke konkrétnímu commitu a cíli. Po změně je potřeba nová. Probíhající nasazení nikdy neruš kvůli novější kontrole.
+- Před commitem spusť `bash .github/kontrola.sh`. Zachovej kontrolu nové revize, zkoušku téhož commitu a následné ověření. Před opakováním náročného výpočtu porovnej vstupy, revizi a parametry. Nespouštěj duplicitní výpočty a neruš rozpracovanou revizi ani přepočet.
