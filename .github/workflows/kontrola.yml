@@ -7,9 +7,13 @@ permissions:
   contents: read
 # Nová revize nahradí rozpracovanou kontrolu téhož PR.
 # Běhy na main a ruční kontroly mají každý vlastní skupinu.
+# Opakování staršího běhu nesmí vytlačit novější kontrolu stejného PR.
 concurrency:
-  group: humanoid-kontrola-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: >-
+    humanoid-kontrola-${{ github.event_name }}-${{
+      github.run_attempt > 1 && format('opakovani-{0}', github.run_id)
+      || github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
 
 jobs:
   kontrola:
