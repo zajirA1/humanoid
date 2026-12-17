@@ -7,6 +7,9 @@ def kontrola():
     assert len(files)==len(set(files))
     html=(src/'app/h22-r21.html').read_text(encoding="utf-8")
     assert html.count('"vysledek":')==83 and 'DATA_ZKOUSKY' not in html
+    assert html.count('"spicka_B": {')==15  # 16. pohyb je samostatná chůze +11 %
+    assert '1,772 mm' in html and '1,919 mm' in html
+    assert len((src/'app/r21/Spicky-R21.csv').read_text(encoding="utf-8-sig").splitlines())==17
     for vlastni in [html]+[(src/'app/r21'/k).read_text(encoding='utf-8') for k in files if k.endswith('.html')]:
         for link in re.findall('href="([^"]+)"',vlastni):
             assert link.startswith('#') or link in ('./?model=r21','./?model=r21#tisk') or (link.startswith('./?data=r21&amp;file=') and link.split('file=')[1] in files),link

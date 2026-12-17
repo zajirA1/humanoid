@@ -7,10 +7,10 @@ vystup=cil/'r21'
 vystup.mkdir(exist_ok=True)
 hlavni='Revize-R21.html'
 soubory=[hlavni,'Klouby-R21.html','Pohyb-R21.html','H22-R21-01-merky.zip','H22-R21-02-prototypy.zip','H22-R21-03-tuhost.zip',
-    'CTI-ME.md','CHUZE.md','CITLIVOST.md','PRELEZ.md','MADLA.md','VSTAVANI.md','kotniky/overeni-R21.md','kycle/README.md','pevnost/NOSNOST.md',
+    'JEMNA.md','Spicky-R21.csv','Varianty-R21.csv','CTI-ME.md','CHUZE.md','CITLIVOST.md','PRELEZ.md','MADLA.md','VSTAVANI.md','kotniky/overeni-R21.md','kycle/README.md','pevnost/NOSNOST.md',
     'tisk/README.md','tisk/01-merky/CTI-ME.md','tisk/02-prototypy/CTI-ME.md','tisk/03-tuhost/CTI-ME.md',
     'Pohyby-R21.csv','tisk/tisk.csv','tisk/03-tuhost/zkousky.csv','kycle/B/prechody.csv','kycle/B/pul-srouby.csv','kycle/mereni-prazdne.csv',
-    'pevnost/vstavani/pohyby.csv','pevnost/vstavani/řezy.csv','pevnost/vstavani/osy.csv','pevnost/vstavani/rámy.csv','pevnost/otocky.csv','pevnost/chuze-1ms.csv','pevnost/pruhyby-1ms.csv','pevnost/paze-1ms.csv','pevnost/sily-chodidel.csv','pevnost/uchop.csv']
+    'pevnost/vstavani/pohyby.csv','pevnost/vstavani/řezy.csv','pevnost/vstavani/osy.csv','pevnost/vstavani/rámy.csv','pevnost/vstavani/B/chodidla.csv','pevnost/otocky.csv','pevnost/chuze-1ms.csv','pevnost/pruhyby-1ms.csv','pevnost/paze-1ms.csv','pevnost/sily-chodidel.csv','pevnost/uchop.csv']
 def ascii_jmeno(k):
     return unicodedata.normalize("NFKD",k).encode("ascii","ignore").decode().replace('/','-').replace('.md','.html')
 jmena={k:ascii_jmeno(k) for k in soubory}

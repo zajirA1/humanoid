@@ -2,6 +2,7 @@
     body{margin:0 auto;max-width:980px;padding:24px;font:16px/1.6 system-ui;color:#172e36;background:#f2f5f4;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{margin-top:1.6em}a{color:#00685e}div{overflow:auto}table{background:white;border-collapse:collapse;font:14px/1.5 system-ui;min-width:80%}td,th{padding:9px 14px;text-align:left;border-bottom:1px solid #d4dfdc;min-width:75px}th{background:#12333d;color:white}img{max-width:100%}code{background:#e2eeed;padding:1px 3px}nav{padding-bottom:12px;margin-bottom:28px;border-bottom:1px solid #bfd4cf}nav a{font-weight:bold;font-size:15px}</style></head>
     <body><nav><a href="./?model=r21">← H22 R21</a> &nbsp; / &nbsp; <a href="./?model=r21#tisk">Podklady pro tisk</a></nav>
 <h1>H22 R21 B · Přelez po upravených drahách</h1>
+<p><strong>Přednost má <a href="./?data=r21&amp;file=JEMNA.html">přesnější kontrola po 1 ms</a>.</strong> Níže je porovnání s dřívějším vyhodnocením vůlí po 10 ms.</p>
 <p>Všechna tři nastavení mají samostatné povely, délku 40 sekund a 1 141 uzlů. Krok fyziky byl 1 ms. Sítě byly přepočteny v 4 001 polohách po 10 ms pro každou výšku. Dále jsou uvedena minima od schodu či podlahy a maxima průhybu už s projektovým násobkem zatížení. D označuje poddajnost celé nohy ve scénáři měkčích průřezů, D/2 vyžaduje poloviční poddajnost všech článků obou nohou včetně spojů, žádná změna modulu paží a trupu oproti předpokladu 4 GPa.</p>
 <div><table>
 <tr><th>Výška</th><th>205 mm</th><th>210 mm</th><th>215 mm</th></tr>
@@ -20,7 +21,7 @@
 <tr><td>Nejbližší volný díl při D/2</td><td>05 · 2,656 mm</td><td>06 · 2,306 mm</td><td>05 · 2,004 mm</td></tr>
 </table></div>
 <h2>Kde zůstává riziko</h2>
-<p>- Nejblíže k překážce je levá holeň v uzlech 210 a 255, uprostřed tabulky levý kotník v uzlu 246. Do cílových 3,5 mm chybí při D/2 až 1,496 mm. Větší tuhost sama o sobě nezaručuje zlepšení ve všech polohách.</p>
+<p>- Ve výpočtu po 10 ms je nejblíže k překážce levá holeň v uzlech 210 a 255, uprostřed tabulky levý kotník v uzlu 246. Při 1 ms klesá rezerva levé holeně na 1,919 mm. Do cílových 3,5 mm tak chybí 1,581 mm. Větší tuhost sama o sobě nezaručuje zlepšení ve všech polohách.</p>
 <p>- Těsně před kontaktem nebo po odlehčení se i při D/2 překrývá obálka pružné podrážky s okolím až o 1,021 mm a návleku levé holeně až o 2,256 mm. V některých těchto polohách je reakce nulová. Je třeba ověřit, že hrana návlek nezachytí. Pružina a tření pěny nejsou součástí zpětné vazby simulátoru.</p>
 <p>- Mezi rámy 06 a 05 u 205 mm vychází při D/2 v záznamu dolní mez 1,758 mm, pod cílem 2 mm. Mezi stehnem a botou zbývá u skrčené nohy při 215 mm pouze 1,820 mm, dolní mez 1,790 mm. Požadavek je 10 mm.</p>
 <p>- Samostatné varianty s vyšší hmotností a slabšími pohony ztratily stabilitu. I pomalý přelez za 190 s či start blíže ke schodu může v měkkém odhadu zasáhnout překážku. Zpomalení není důvod ke schválení pohybu.</p>

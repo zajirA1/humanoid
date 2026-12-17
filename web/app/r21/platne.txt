@@ -4,12 +4,15 @@ CTI-ME.html
 H22-R21-01-merky.zip
 H22-R21-02-prototypy.zip
 H22-R21-03-tuhost.zip
+JEMNA.html
 Klouby-R21.html
 MADLA.html
 PRELEZ.html
 Pohyb-R21.html
 Pohyby-R21.csv
+Spicky-R21.csv
 VSTAVANI.html
+Varianty-R21.csv
 kotniky-overeni-R21.html
 kycle-B-prechody.csv
 kycle-B-pul-srouby.csv
@@ -22,6 +25,7 @@ pevnost-paze-1ms.csv
 pevnost-pruhyby-1ms.csv
 pevnost-sily-chodidel.csv
 pevnost-uchop.csv
+pevnost-vstavani-B-chodidla.csv
 pevnost-vstavani-osy.csv
 pevnost-vstavani-pohyby.csv
 pevnost-vstavani-ramy.csv

@@ -13,4 +13,4 @@ Sestavení vychází z místního přehledu, tabulek, dokumentace a ZIP. Soubory
 
 ## Výpočetní základ
 
-65 dynamických, 10 statických a 8 rázových zkoušek. Vstávání zahrnuje opravu znaménka normály a roviny opěr. Dynamika používá cílové hmotnosti modelu A. U vydaných bot B se přepočítaly řezy a kritické vůle při stejných reakcích. Vůle šroubů a bot s vyšší tuhostí nohou platí pro 27 průběhů. Ověření materiálu, montáže a skutečného kontaktu zůstává otevřené. Závěry jsou dostupné v přehledu a v přílohách.
+65 dynamických, 10 statických a 8 rázových zkoušek. Vstávání zahrnuje opravu znaménka normály a roviny opěr. Dynamika používá cílové hmotnosti modelu A. U vydaných bot B se přepočítaly řezy a kritické vůle při stejných reakcích. Vůle šroubů a bot s vyšší tuhostí nohou platí pro 27 průběhů. U 16 z těchto průběhů má přednost jemné vyhodnocení po 1 ms (467 432 vzorků). Ověření materiálu, montáže a skutečného kontaktu zůstává otevřené. Závěry jsou dostupné v přehledu a v přílohách.
