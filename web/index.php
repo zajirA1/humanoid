@@ -30,6 +30,7 @@ $klic = sha1((string) ($_SERVER['REMOTE_ADDR'] ?? '?'));
 $chyba = '';
 $modely = [
     '' => ['Humanoid H22', 'emil-h22.html'],
+    'r21' => ['H22 · R21', 'h22-r21.html'],
     'emil' => ['Emil na vysavači', 'emil-eta.html'],
     'luna' => ['Luna', 'luna.html'],
 ];
@@ -95,6 +96,26 @@ if (($_GET['data'] ?? '') === 'tisk-emil') {
     header('Cache-Control: private, no-cache');
     session_write_close();
     readfile($cesta); exit;
+}
+
+if (($_GET['data'] ?? '') === 'r21') {
+    // Platné soubory R21. Staré verze na hostingu zůstávají, přístup řídí seznam vydání.
+    if (empty($_SESSION['ok'])) { http_response_code(403); exit; }
+    session_write_close();
+    $nazev = $_GET['file'] ?? '';
+    $adresar = __DIR__ . '/app/r21/';
+    $typy = ['zip' => 'application/zip', 'html' => 'text/html; charset=utf-8',
+             'csv' => 'text/csv; charset=utf-8', 'md' => 'text/plain; charset=utf-8'];
+    if (!is_string($nazev) || !preg_match('/^[a-zA-Z0-9_-]+[.](zip|html|csv|md)$/D', $nazev, $shoda)
+        || !is_file($adresar . 'platne.txt') || !in_array($nazev, file($adresar . 'platne.txt', FILE_IGNORE_NEW_LINES), true)
+        || !is_file($adresar . $nazev)) { http_response_code(404); exit; }
+    header('Content-Type: ' . $typy[$shoda[1]]);
+    header('Cache-Control: private, no-store');
+    if (in_array($shoda[1], ['zip', 'csv'], true)) {
+        header('Content-Disposition: attachment; filename="' . $nazev . '"');
+    }
+    readfile($adresar . $nazev);
+    exit;
 }
 
 if (($_GET['data'] ?? '') === 'tisk-pevnost') {

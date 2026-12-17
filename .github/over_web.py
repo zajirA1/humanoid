@@ -117,6 +117,15 @@ def main():
         raise ValueError(f"Neočekávané zpřístupnění souboru {name}")
 
     base = Path("web/app")
+    denied("Klouby-R21.html", 403, "r21")
+    for path in ["app/h22-r21.html", "app/r21/Klouby-R21.html"]:
+        try:
+            get(path)
+        except HTTPError as chyba:
+            if chyba.code != 403:
+                raise
+        else:
+            raise ValueError(f"Nechráněný soubor {path}")
     luna = Formular()
     stranka = get("?model=luna").decode()
     luna.feed(stranka)
@@ -140,12 +149,14 @@ def main():
     css = b'<link rel="stylesheet" href="./modely.css">'
     if get("modely.css") != Path("web/modely.css").read_bytes():
         raise ValueError("Styly záložek neodpovídají vydání.")
-    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna"))]:
+    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna")), ("h22-r21", get("?model=r21"))]:
         aktivni = ' aria-current="page"'
         prvni = aktivni if model == "emil-h22" else ""
         druhy = aktivni if model == "emil-eta" else ""
         treti = aktivni if model == "luna" else ""
+        revize = aktivni if model == "h22-r21" else ""
         nav = (f'<nav id="robot-modely" aria-label="Model robota"><a href="./"{prvni}>Humanoid H22</a>'
+               f'<a href="./?model=r21"{revize}>H22 · R21</a>'
                f'<a href="./?model=emil"{druhy}>Emil na vysavači</a>'
                f'<a href="./?model=luna"{treti}>Luna</a></nav>').encode()
         zdroj = (base / f"{model}.html").read_bytes().replace(b"</head>", css + b"</head>", 1)
@@ -153,6 +164,13 @@ def main():
         bez_relace = re.sub(br'<meta name="robot-(?:csrf|api)" content="[^"]*">', b'', odpoved)
         if zdroj != bez_relace:
             raise ValueError(f"Model {model} nebo jeho přepínač neodpovídá vydání.")
+    denied("../emil-h22.html", 404, "r21")
+    denied("platne.txt", 404, "r21")
+    platne = (base / "r21/platne.txt").read_text(encoding="utf-8").splitlines()
+    for nazev in platne:
+        if get(endpoint(nazev, "r21")) != (base / "r21" / nazev).read_bytes():
+            raise ValueError(f"Soubor R21 {nazev} se liší od vydání")
+    print("Ověřeno H22 R21 včetně obou balíčků a všech souborů.", flush=True)
     tisk = base / "tisk/emil"
     soubory = {cesta.name for cesta in tisk.iterdir() if cesta.suffix in {".stl", ".3mf", ".zip"}}
     dily = ["miska", "koule", "sablona", "talir", "stojan", "pojistka-tabletu", "prichytka-ramene", "stereo-lista"]

@@ -35,3 +35,11 @@
     #robot-modely, .h-ready #robot-modely { padding-inline: .7rem }
     #robot-modely a { flex: 1 1 auto; min-width: 0; padding: .7rem .3rem .6rem; font-size: clamp(.78rem, 3.4vw, .9rem) }
 }
+@media (max-width: 520px) {
+    #robot-modely, .h-ready #robot-modely {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 .4rem;
+    }
+    #robot-modely a { padding: .45rem .1rem; font-size: .85rem }
+}

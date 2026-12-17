@@ -25,7 +25,7 @@ def over(browser, url, heslo, slozka):
     page.fill('#heslo', heslo)
     page.click('button[type=submit]')
     expect(page.locator('#robot-modely a[aria-current]')).to_have_text('Luna')
-    expect(page.locator('#robot-modely a')).to_have_count(3)
+    expect(page.locator('#robot-modely a')).to_have_count(4)
     expect(page.locator('#hodnoty tr')).to_have_count(4)
     expect(page.locator('#hodnoty td')).to_have_count(20)
     l = page.locator

@@ -23,4 +23,5 @@ node --check kontrola/export_r17.js && node --check zdroj/audit/rozhrani.js && n
 python3 -I -m py_compile kontrola/prepocet.py kontrola/doladeni.py .github/over_upravu.py zdroj/uprava-kloubu/revize.py zdroj/revize/nova_revize.py zdroj/r15/stranka_r15.py zdroj/r15/dynamika.py zdroj/uprava-kloubu/audit_upravy.py zdroj/uprava-kloubu/build_r14.py zdroj/revize/revize_pevnost.py zdroj/revize/stranka_r17.py zdroj/revize/zved_r17.py kontrola/pevnost/zkousky.py kontrola/pevnost/mezery_pole.py kontrola/pevnost/prelez_volne.py kontrola/pevnost/prelez_r17.py
 node --check kontrola/pevnost/mezery_pole.js && node --check kontrola/pevnost/prelez_ladeni.js && node --check zdroj/dily/panel.js
 cmp -s kontrola/r14engine.js zdroj/uprava-kloubu/r14engine.js || { echo "kontrola/r14engine.js se liší od zdroj/uprava-kloubu/r14engine.js"; exit 1; }
+python3 -I testy/t_h22_r21.py
 echo "Kontrola prošla"

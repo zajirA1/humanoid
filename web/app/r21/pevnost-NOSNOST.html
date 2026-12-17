@@ -1,0 +1,94 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>H22 · R21</title><style>
+    body{margin:0 auto;max-width:980px;padding:24px;font:16px/1.6 system-ui;color:#172e36;background:#f2f5f4;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{margin-top:1.6em}a{color:#00685e}div{overflow:auto}table{background:white;border-collapse:collapse;font:14px/1.5 system-ui;min-width:80%}td,th{padding:9px 14px;text-align:left;border-bottom:1px solid #d4dfdc;min-width:75px}th{background:#12333d;color:white}img{max-width:100%}code{background:#e2eeed;padding:1px 3px}nav{padding-bottom:12px;margin-bottom:28px;border-bottom:1px solid #bfd4cf}nav a{font-weight:bold;font-size:15px}</style></head>
+    <body><nav><a href="./?model=r21">← H22 R21</a> &nbsp; / &nbsp; <a href="./?model=r21#tisk">Podklady pro tisk</a></nav>
+<h1>H22 R21 — nosnost, tuhost a pohony</h1>
+<p><strong>Dvě podmínky pro výrobu vyžadují zvláštní ověření.</strong> U nosných rámů obou paží a celé skříně trupu je požadován účinný modul 4 GPa včetně vlivu spojů. U měkkých podešví je nutné ověřit stlačování na hranách a přídržnost lepidla. Změnu materiálu a účinek výztuh je třeba prokázat zatěžovací zkouškou sestavy. Samotné označení filamentu ani údaj o tuhosti v jediném směru tuto podmínku nezaručí.</p>
+<p>Hmotnost modelu je <strong>3,8314 kg</strong>. Základní sada zahrnuje 65 dynamických zkoušek, deset statických případů a osm rázových stavů. Model dokončil 41 dynamických pohybů. Použitelné reakce má 61 pohybů s celkem 151684 vzorky při 100 Hz. U zbývajících pohybů s těžkým břemenem model ztratil stabilitu před prvním povelem. Kontrola zahrnuje 730 volných řezů a samostatný model čelistí.</p>
+<h2>Přelezy na schod za 40 sekund</h2>
+<p>Každá výška má svůj upravený pohyb. Všechny tři používají stejnou časovou osu. Tabulka je z podrobné kontroly po 1 ms. Porovnává posuny levé a pravé ruky při stejných silách a méně tuhém odhadu průřezů. Poslední sloupec ukazuje mezní společný modul při posunu 3 mm. Mezní hodnoty jsou zaokrouhlené nahoru na 0,001 GPa. Pro posun pod 3 mm požadujeme vyšší modul.</p>
+<div><table>
+<tr><th>Schod mm</th><th>Na mezi %</th><th>Řez % / díl</th><th>L při 4 GPa mm</th><th>P při 4 GPa mm</th><th>L při 1,8 GPa mm</th><th>P při 1,8 GPa mm</th><th>Mezní modul GPa</th></tr>
+<tr><td>205</td><td>3,05</td><td>62,67 / 20</td><td>1,973</td><td>1,846</td><td>4,385</td><td>4,103</td><td>2,632</td></tr>
+<tr><td>210</td><td>1,88</td><td>57,63 / 10</td><td>1,993</td><td>1,660</td><td>4,429</td><td>3,688</td><td>2,658</td></tr>
+<tr><td>215</td><td>4,47</td><td>56,58 / 20</td><td>2,166</td><td>1,926</td><td>4,814</td><td>4,279</td><td>2,889</td></tr>
+</table></div>
+<p><strong>Největší koncový posun ruky při 4 GPa činí 2,166 mm.</strong> K této hodnotě v čase 6,609 s přispěly ve směru výsledného posunutí první ramenní rám 0,651 mm, druhý rám 0,504 mm, předloktí 0,239 mm a uložení v trupu 0,773 mm. Při původním odhadu PETG 1,8 GPa vychází 4,814 mm. Požadavek na tuhost proto zahrnuje také skříň trupu. Největší posun konce nohy v obou materiálových variantách dosahuje 8,924 mm bez stlačení pěnové vrstvy.</p>
+<p>Při výšce 215 mm je nejvyšší síla pravé dlaně 34,56 N v 36,202 s a rychlost jejího středu 0,374 m/s. U pravého lokte dosahuje vnitřní síla 30,60 N a výsledný moment ve spoji 1,490 N·m. Kolem osy pohonu požaduje regulátor až 1,038 N·m při pracovní mezi 0,981 N·m. U předozadního pohonu levého ramene vychází požadavek až 2,592 N·m a omezení povelu po 3,55 % času. Maximum síly, momentu a rychlosti může nastat v různých okamžicích.</p>
+<h2>Chůze a podešve</h2>
+<p>Následující tabulka uvádí špičky zatížení při vyhodnocení každou milisekundu. U každé se porovnáním potvrdila shoda se záznamem po 10 ms ve všech společných časech.</p>
+<div><table>
+<tr><th>Korekce %</th><th>Nejvyšší síla kolmo k podešvi N</th><th>Nejvyšší využití řezu %</th><th>Chodidla %</th><th>Posun konce nohy mm</th><th>Měkčí odhad mm</th></tr>
+<tr><td>8</td><td>95,58</td><td>64,48</td><td>35,78</td><td>7,98</td><td>14,82</td></tr>
+<tr><td>11</td><td>114,63</td><td>64,99</td><td>42,79</td><td>8,73</td><td>16,35</td></tr>
+<tr><td>12</td><td>112,66</td><td>65,56</td><td>42,11</td><td>8,73</td><td>16,35</td></tr>
+<tr><td>16</td><td>99,88</td><td>64,20</td><td>39,21</td><td>8,20</td><td>14,90</td></tr>
+</table></div>
+<p>Při nejvyšší zaznamenané kolmé síle v dokončených pohybech <strong>114,63 N</strong> na straně L v pohybu chuze-korekce-11 v 4,056 s působila současně tečná síla 56,36 N. Vypočtený střed tlaku vůči středu kontaktního kvádru byl X = 34,51 mm a Y = -36,84 mm. Při opření o hranu je podstatná skutečně zatížená plocha.</p>
+<p>Po vynásobení síly 1,5 je nutná účinná osová tuhost 171,95 N/mm pro stlačení nejvýše 1 mm a 343,90 N/mm pro 0,5 mm. Pro pěnovou vrstvu tloušťky 4 mm s celkovou plochou 5 659,4 mm² vychází při dotyku celou plochou tlak 30,4 kPa, při čtvrtině plochy 121,5 kPa a při desetině 303,8 kPa. Při záběru desetinou plochy je pro stlačení 1 mm třeba sečnový modul v tlaku alespoň 1,215 MPa. Hodnota 1 mm je zde srovnávací scénář. O přípustném stlačení rozhoduje také geometrická kontrola a zkouška stability. Při lokálním dopadu na ostrou hranu nemusí jednoduchý plošný model vystihnout špičku.</p>
+<h3>Zkosená varianta obuvi B</h3>
+<p>Základní model A zahrnuje tvrdý výtisk 68,16 g a 12,1 g podrážky včetně lepidla na nohu. Varianta B předpokládá zachování stejné celkové hmotnosti 80,257 g, těžiště a opěrných bodů. V geometrickém modelu vychází tuhá část B na 67,89 g, zbytek včetně případného dorovnání na 12,369 g. Tiskový program odhadl u levého a pravého dílu 67,66 a 67,67 g. Dorovnání na cílovou hmotnost proto určit až po zvážení výtisků. Podle výpočtu polohy hmoty homogenní vrstvy zbývá i po dorovnání hmotnosti odchylka těžiště celého chodidla kolem 0,90 mm. Při hmotnosti 80,257 g se v klidu může moment tíhy změnit až o 0,00071 N·m. Dopad na dynamiku při kontaktu s hranou je neověřený. Potvrdit hmotnost, těžiště i kontakty a po případné změně přepočítat pohyby. Ve variantě B vyšlo nejvyšší využití řezu 42,791 % na dílu 7 v pohybu chuze-1ms/chuze-korekce-11. Tabulka průřezů varianty B uvádí i hodnoty A pro porovnání.</p>
+<h2>Základní přehled při 100 Hz</h2>
+<p>Na mezi je podíl času, kdy nejméně jedna sledovaná osa dosáhla pracovní meze. Odchylka je koncová chyba polohy trupu. U nedokončených pohybů zahrnují tyto dva údaje také dění po ztrátě stability. Hodnocení provozních reakcí končí při ztrátě polohy nad 60 mm. Průhyby udávají horší stranu každého páru. Mez je pro nohu 10 mm a pro ruku 3 mm. U přelezů a vybraných korekcí chůze mají přednost jemnější kontroly výše.</p>
+<div><table>
+<tr><th>Zkouška</th><th>Dokončil</th><th>Na mezi %</th><th>Odchylka mm</th><th>Využití řezu % / díl</th><th>Noha mm</th><th>Ruka mm</th><th>Noha při vyšší poddajnosti mm</th><th>Ruka při vyšší poddajnosti mm</th></tr>
+<tr><td>Sed</td><td>ano</td><td>0,00</td><td>0,1</td><td>18,41 / 04</td><td>3,037</td><td>0,318</td><td>5,502</td><td>0,382</td></tr>
+<tr><td>Tanec</td><td>ano</td><td>4,99</td><td>1,5</td><td>39,24 / 14</td><td>4,129</td><td>0,384</td><td>7,502</td><td>0,452</td></tr>
+<tr><td>Zdvih 250 g ze 40 mm oběma rukama</td><td>ano</td><td>0,00</td><td>0,8</td><td>21,74 / 04</td><td>3,410</td><td>0,365</td><td>6,252</td><td>0,464</td></tr>
+<tr><td>Zdvih 250 g z 80 mm oběma rukama</td><td>ano</td><td>0,00</td><td>0,6</td><td>20,98 / 04</td><td>2,717</td><td>0,371</td><td>4,990</td><td>0,473</td></tr>
+<tr><td>Chůze bez korekce</td><td>ne</td><td>12,50</td><td>42,0</td><td>65,88 / 04</td><td>7,938</td><td>0,390</td><td>14,753</td><td>0,539</td></tr>
+<tr><td>Chůze +5 %</td><td>ne</td><td>11,72</td><td>28,4</td><td>64,81 / 14</td><td>7,964</td><td>0,656</td><td>14,799</td><td>0,903</td></tr>
+<tr><td>Chůze +8 %</td><td>ano</td><td>12,50</td><td>19,5</td><td>64,03 / 14</td><td>7,924</td><td>0,661</td><td>14,720</td><td>0,909</td></tr>
+<tr><td>Chůze +12 %</td><td>ano</td><td>11,11</td><td>6,5</td><td>65,34 / 04</td><td>8,066</td><td>0,554</td><td>14,616</td><td>0,764</td></tr>
+<tr><td>Chůze +16 %</td><td>ano</td><td>14,29</td><td>16,1</td><td>64,16 / 04</td><td>8,060</td><td>0,605</td><td>14,873</td><td>0,834</td></tr>
+<tr><td>Otočka 45° vlevo</td><td>ano</td><td>18,95</td><td>4,5</td><td>75,00 / 14</td><td>9,025</td><td>0,294</td><td>16,742</td><td>0,401</td></tr>
+<tr><td>Otočka 45° vpravo</td><td>ano</td><td>19,04</td><td>5,3</td><td>74,94 / 14</td><td>8,997</td><td>0,318</td><td>16,722</td><td>0,433</td></tr>
+<tr><td>Otočka 90° vlevo</td><td>ano</td><td>22,57</td><td>8,6</td><td>75,00 / 14</td><td>9,025</td><td>0,303</td><td>16,742</td><td>0,401</td></tr>
+<tr><td>Otočka 90° vpravo</td><td>ano</td><td>22,67</td><td>10,3</td><td>74,96 / 14</td><td>9,012</td><td>0,323</td><td>16,749</td><td>0,433</td></tr>
+<tr><td>Otočka 180° vlevo</td><td>ano</td><td>24,94</td><td>12,4</td><td>75,00 / 14</td><td>9,025</td><td>0,353</td><td>16,742</td><td>0,441</td></tr>
+<tr><td>Otočka 180° vpravo</td><td>ano</td><td>25,03</td><td>15,8</td><td>75,43 / 14</td><td>9,012</td><td>0,334</td><td>16,749</td><td>0,447</td></tr>
+<tr><td>Otočka 360° vlevo</td><td>ano</td><td>26,34</td><td>1,8</td><td>75,35 / 04</td><td>9,025</td><td>0,354</td><td>16,742</td><td>0,467</td></tr>
+<tr><td>Otočka 360° vpravo</td><td>ano</td><td>26,44</td><td>2,3</td><td>76,09 / 14</td><td>9,015</td><td>0,334</td><td>16,753</td><td>0,447</td></tr>
+<tr><td>Otočka 90° vlevo při 85 %</td><td>ano</td><td>22,53</td><td>9,5</td><td>75,68 / 04</td><td>8,960</td><td>0,297</td><td>16,625</td><td>0,406</td></tr>
+<tr><td>Otočka 90° vlevo při 110 %</td><td>ano</td><td>22,51</td><td>4,8</td><td>74,84 / 04</td><td>8,970</td><td>0,331</td><td>16,646</td><td>0,422</td></tr>
+<tr><td>Otočka 180° vpravo při 85 %</td><td>ne</td><td>24,84</td><td>21,5</td><td>75,43 / 14</td><td>9,091</td><td>0,340</td><td>16,894</td><td>0,459</td></tr>
+<tr><td>Otočka 180° vpravo při 110 %</td><td>ano</td><td>25,13</td><td>6,7</td><td>74,64 / 14</td><td>8,793</td><td>0,339</td><td>16,354</td><td>0,437</td></tr>
+<tr><td>Přelez 205 mm</td><td>ano</td><td>3,05</td><td>2,0</td><td>51,03 / 10</td><td>4,070</td><td>1,383</td><td>7,723</td><td>1,968</td></tr>
+<tr><td>Přelez 210 mm</td><td>ano</td><td>1,88</td><td>6,0</td><td>50,63 / 20</td><td>3,893</td><td>1,317</td><td>7,333</td><td>1,753</td></tr>
+<tr><td>Přelez 215 mm</td><td>ano</td><td>4,47</td><td>13,3</td><td>52,75 / 20</td><td>4,545</td><td>1,503</td><td>8,580</td><td>2,073</td></tr>
+<tr><td>Přelez 210 mm s hmotností +10 %</td><td>ne</td><td>43,60</td><td>834,2</td><td>57,29 / 10</td><td>4,153</td><td>1,526</td><td>7,844</td><td>1,985</td></tr>
+<tr><td>Přelez 210 mm při 85 % momentu</td><td>ne</td><td>47,61</td><td>860,2</td><td>58,55 / 20</td><td>3,861</td><td>1,378</td><td>7,343</td><td>1,801</td></tr>
+<tr><td>Přelez 210 mm s třením 0,35</td><td>ano</td><td>2,66</td><td>10,0</td><td>55,98 / 10</td><td>3,821</td><td>1,469</td><td>7,214</td><td>1,959</td></tr>
+<tr><td>Přelez 210 mm za 190 s</td><td>ano</td><td>0,00</td><td>2,9</td><td>38,49 / 10</td><td>4,056</td><td>1,240</td><td>7,526</td><td>1,745</td></tr>
+</table></div>
+<p>U doplňkové chůze +11 % při vyhodnocení po 10 ms vyšla odchylka 9,7 mm a doba na mezi 10,67 %. Maximální využití průřezu bylo 64,99 % na dílu 04. Koncové posunutí nohy dosáhlo v základní a citlivostní variantě 7,84 a 14,58 mm. Tento doplněk se nezapočítává do 83 zkoušek.</p>
+<p>Při základním odhadu překračuje projektový limit posunutí 0 z 61 pohybů s reakcemi. Při vyšší odhadnuté poddajnosti to je 24. Největší hodnota pro ruce při porovnávacím materiálu s modulem 1,8 GPa v této tabulce vychází na 4,61 mm. Dokončení pohybu v modelu nevylučuje kolizi při pružení skutečné sestavy.</p>
+<h2>Řezy a pohony</h2>
+<p>Nejvyšší využití průřezu při 100 Hz je 76,09 % na dílu 14 při pohybu otoceni-360-right, čas 69,31 s a Z = 265,0 mm. Jde o normálové napětí při současném tahu nebo tlaku a ohybu. Výpočet násobí zatížení 1,5 a pro provozní stav používá bezpečnostní součinitel 3. Předpokládaná pevnost ve směru vrstev je 40 MPa. Při blokování jedné připojené osy využití nepřekračuje 46,58 % při bezpečnostním součiniteli 1,5.</p>
+<p>Kombinace nezávislých maxim zatížení z různých okamžiků by dosáhla na dílu 04 hodnoty 335,8 %. Takový souběh nebyl v časových řadách doložen. Hrubá rázová obálka při pádu dosahuje na dílu 01 hodnoty 266,0 %. První pohyby proto provádět se zachycením proti pádu.</p>
+<p>V dokončených pohybech dosáhla doba omezení jedné osy až 14,04 % u Kyčel · boční náklon · P při pohybu otoceni-360-left. Maximální efektivní moment vůči pracovní mezi dosahoval 83,21 % na ose Kyčel · předozadní pohyb · L při pohybu zvedani-80-1250-obe. Přípustnou dobu provozu ani ohřev z toho nelze určit bez měření.</p>
+<h2>Schody s madly</h2>
+<div><table>
+<tr><th>Výška</th><th>Rovnováha v polohách</th><th>Kolena %</th><th>Lokty %</th><th>Nejvyšší využití řezu %</th><th>Díl</th></tr>
+<tr><td>150 mm</td><td>866 z 866</td><td>85,94</td><td>54,88</td><td>52,13</td><td>10</td></tr>
+<tr><td>180 mm</td><td>866 z 866</td><td>94,73</td><td>62,66</td><td>60,78</td><td>10</td></tr>
+</table></div>
+<p>Výsledky platí pro předepsané opory a pomalý pohyb bez setrvačných sil. V deseti statických případech bylo vyhodnoceno 5160 poloh, z toho 0 bez nalezené rovnováhy. Při ztrátě 15 % dostupného momentu by koleno na schodu 180 mm vyžadovalo přibližně 111 % snížené meze.</p>
+<h2>Vstávání z lehu</h2>
+<p><strong>Oprava orientace a opor pro čtyři statické polohy.</strong> Při proložení roviny body dlaní a holení měla v polohách 0 a 2 normála opačné znaménko. Původní výpočet tak umístil trup pod podlahu. Otočení o 180° kolem světové osy X zachovává předepsané kloubové úhly. Poloha 1 zůstává stejná. V poloze 3 měly body opor výškový rozdíl 0,957 mm. Po úpravě ohybu obou kolen ze 120° na 121,19005°, náklonu trupu a výšky základny leží všechny předepsané body v jedné rovině.</p>
+<div><table>
+<tr><th>Poloha</th><th>Fáze</th><th>Největší moment v ose N·m</th><th>Využití osy %</th><th>Využití řezu %</th><th>Díl</th></tr>
+<tr><td>0</td><td>Odlepení hrudníku</td><td>0,4607</td><td>46,98</td><td>22,900</td><td>20</td></tr>
+<tr><td>1</td><td>Klik</td><td>0,4304</td><td>27,43</td><td>20,913</td><td>10</td></tr>
+<tr><td>2</td><td>Kolena pod boky</td><td>0,4883</td><td>31,12</td><td>12,847</td><td>20</td></tr>
+<tr><td>3</td><td>Dřep s rukama na zemi</td><td>0,4503</td><td>28,70</td><td>9,139</td><td>10</td></tr>
+</table></div>
+<p>V tabulce jsou maxima jednotlivých veličin, která mohou příslušet různým osám. Všechny osy mají výšku nejméně 26,54 mm a odchylka výšky jmenovitých bodů od podlahy je menší než 0,000001 mm. Vypočtené reakce mají nezápornou svislou složku a splňují podmínku tření 0,5. Přesná rovina bodů sama o sobě nezaručuje vůli skutečných povrchů vůči podlaze. Ověření platí jen pro jednotlivé postoje, přechody mezi nimi nebyly zadány.</p>
+<p>Opravené tabulky v podadresáři vstavani nahrazují původní přehledy. Změnilo se rozdělení reakcí a znaménka některých momentů. Celková maxima za 83 případů i kritické stavy všech 20 rámů zůstaly stejné. Historické sloupce R17 až R20 nebyly přepočteny.</p>
+<h2>Úchop a zdvih</h2>
+<p>Pro 250 g oběma rukama při bezpečnostním součiniteli 1,5 vychází nejvyšší požadovaný součinitel tření 0,4040 pro rovnoměrné rozdělení a 0,4848 pro rozdělení 60/40. Jediná pravá ruka by potřebovala až 0,8064. Zkoušky účinnosti stisku proto začít bez břemene a přidávat malé zátěže s mechanickým zachycením. U 150 g oběma rukama vyšlo pro rozdělení 60/40 potřebné tření až 0,2918. Hodnoty součinitelů jsou zaokrouhlené nahoru.</p>
+<p>Rozteč zatěžovacích bodů při zdvihu 250 g oběma rukama z výšek 40 a 80 mm se bez zahrnutí průhybu mění od 303,09 do 303,94 mm. Hmotnost je v simulaci rozdělena mezi předloktí. Vnitřní síly vznikající při sevření společné tuhé tyče a prokluz čelistí tento model nezachycuje.</p>
+<h2>Podklady</h2>
+<p>- <a href="./?data=r21&amp;file=pevnost-vstavani-pohyby.csv">Srovnání 83 zkoušek</a>, <a href="./?data=r21&amp;file=pevnost-otocky.csv">přesnost otoček</a>, <a href="./?data=r21&amp;file=pevnost-vstavani-rezy.csv">průřezy</a>, <a href="./?data=r21&amp;file=pevnost-vstavani-ramy.csv">rámy</a> a <a href="./?data=r21&amp;file=pevnost-vstavani-osy.csv">osy</a>.</p>
+<p>- <a href="./?data=r21&amp;file=pevnost-pruhyby-1ms.csv">Přelezy po 1 ms</a>, <a href="./?data=r21&amp;file=pevnost-paze-1ms.csv">reakce a pohony paží</a> a <a href="./?data=r21&amp;file=pevnost-chuze-1ms.csv">chůze po 1 ms</a>.</p>
+<p>- Poddajnost, požadovaný modul paží a trupu a <a href="./?data=r21&amp;file=pevnost-uchop.csv">úchop</a>.</p>
+<p>- <a href="./?data=r21&amp;file=pevnost-sily-chodidel.csv">Reakce na chodidlech</a>, odhad stlačení a postup výpočtu.</p></body></html>

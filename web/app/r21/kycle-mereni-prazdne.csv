@@ -1,0 +1,9 @@
+﻿strana;úhel kolem X po zrcadlení ve stupních;případ a zatížení;Cx;Cy;Cz;Ax;Ay;Az;nejistota C;nejistota A;chyba rámu;chyba kovu;nejistota úhlu kolem X;měrka 0,50 ano/ne
+L;;bez zatížení;;;;;;;;;;;;
+L;;provozní zatížení;;;;;;;;;;;;
+L;;obrácený směr;;;;;;;;;;;;
+L;;po odlehčení;;;;;;;;;;;;
+P;;bez zatížení;;;;;;;;;;;;
+P;;provozní zatížení;;;;;;;;;;;;
+P;;obrácený směr;;;;;;;;;;;;
+P;;po odlehčení;;;;;;;;;;;;
