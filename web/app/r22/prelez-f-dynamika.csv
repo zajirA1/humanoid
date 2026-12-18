@@ -1,0 +1,7 @@
+﻿Varianta;Výška mm;Posun Y mm;Prošel;Pád s;Saturace %;Odchylka mm;Zdroj
+F;205;0,0;True;;3,62;1,5;pevnost\F\profily\prelez-40-205.json
+F;210;0,0;True;;2,69;5,6;pevnost\F\profily\prelez-40.json
+F;215;0,0;True;;5,32;12,7;pevnost\F\profily\prelez-40-215.json
+F;205;1,75;True;;3,616279;0,677781;prelez\f\doraz\205\dynamika.json
+F;210;1,75;True;;2,683721;5,218926;prelez\f\doraz\210\dynamika.json
+F;215;1,75;True;;5,32093;12,260824;prelez\f\doraz\215\dynamika.json

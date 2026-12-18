@@ -2,3 +2,4 @@
 *.html -diff
 *.npy binary
 web/app/r21/*.csv -text -diff
+web/app/r22/*.csv -text -diff

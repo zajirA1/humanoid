@@ -1,0 +1,21 @@
+﻿článek;díl;nejvyšší dynamický profil;dynamika %;nejvyšší statický profil;statika %;nejvyšší dokončený profil;dokončené %;nejvyšší blokování v časových profilech nebo statice;blokování %;nezávislá obálka aktuálních dynamických profilů;obálka %;rázový případ;rázová obálka %;R17 nejvyšší dynamický profil;R17 dynamika %
+0;Rám otáčení krku;chuze-korekce-16;1,041;schody-150;0,185;chuze-korekce-16;1,041;chuze-korekce-16;0,717;chuze-korekce-16;1,243;pad-2-4;18,434;zvedani-80-1000-prava;1,249
+1;Rám předklonu hlavy;chuze-korekce-5;6,067;statika-205;1,78;chuze-korekce-16;6,03;;;chuze-korekce-16;10,778;pad-0-4;250,322;chuze-power-95;6,147
+2;Rám otočné kyčle · levý;chuze-r7;11,751;schody-180;10,866;otoceni-180-right;10,16;chuze-korekce-16;26,85;chuze-korekce-16;33,094;pad-2-4;26,482;chuze-r7;11,668
+3;Rám boční kyčle s vidlicí · levý;otoceni-360-left;24,465;schody-150;15,327;otoceni-360-left;24,465;chuze-korekce-16;16,11;chuze-korekce-16;45,816;pad-0-4;43,964;otoceni-45-right;24,477
+4;Stehenní rám · levý;otoceni-90-left-85;75,754;schody-150;47,411;otoceni-90-left-85;75,754;otoceni-90-left-85;46,638;chuze-korekce-16;370,85;pad-2-4;138,339;chuze-r7;90,313
+5;Bércový rám · levý;chuze-power-105;19,136;schody-180;14,916;chuze-korekce-8;14,992;chuze-korekce-16;32,109;chuze-korekce-16;95,165;pad-1-25;34,724;chuze-korekce-5;14,846
+6;Rám kotníku · levý;chuze-korekce-16;44,93;schody-180;16,081;chuze-korekce-16;44,93;chuze-korekce-16;21,309;chuze-korekce-16;103,614;pad-1-25;36,219;chuze-r6;31,574
+7;Chodidlo · levý;chuze-korekce-16;38,47;schody-180;6,899;chuze-korekce-16;38,47;;;chuze-korekce-16;40,654;pad-1-25;11,435;chuze-power-90;79,478
+8;Rám předozadního ramene · levý;prelez-40-215;4,599;schody-180;4,023;prelez-40-215;4,599;prelez-40-hmotnost;5,29;prelez-40-treni;8,403;pad-2-4;29,089;prelez-40-215;5,015
+9;Rám bočního ramene · levý;prelez-40-treni;5,291;statika-205;4,803;prelez-40-treni;5,291;schody-180;5,603;prelez-40-215;15,093;pad-2-4;20,943;prelez-40-treni;5,392
+10;Rám předloktí · levý;prelez-40;51,432;schody-180;61,4;prelez-40;51,432;;;prelez-40;78,081;pad-3-4;76,862;prelez-40-treni;55,902
+12;Rám otočné kyčle · pravý;zvedani-40-1000-prava;11,865;schody-180;10,912;otoceni-180-right-110;9,919;chuze-korekce-5;25,625;chuze-korekce-5;29,475;pad-2-4;37,486;zvedani-40-1000-prava;11,641
+13;Rám boční kyčle s vidlicí · pravý;otoceni-360-right;24,415;schody-150;14,312;otoceni-360-right;24,415;chuze-korekce-5;14,904;chuze-korekce-5;40,714;pad-0-4;43,985;otoceni-45-left;24,467
+14;Stehenní rám · pravý;otoceni-360-right;76,365;schody-180;46,306;otoceni-360-right;76,365;otoceni-180-right-110;46,307;chuze-korekce-5;309,876;pad-3-25;172,681;otoceni-360-right;87,269
+15;Bércový rám · pravý;chuze-korekce-16;18,526;schody-180;14,762;chuze-korekce-16;18,526;chuze-korekce-5;26,975;chuze-korekce-5;65,216;pad-1-25;51,721;chuze-korekce-16;17,305
+16;Rám kotníku · pravý;chuze-korekce-16;27,179;schody-180;15,041;chuze-korekce-16;27,179;chuze-korekce-16;13,682;chuze-korekce-5;66,101;pad-1-25;50,678;chuze-korekce-12;34,333
+17;Chodidlo · pravý;chuze-korekce-5;31,473;schody-180;6,835;chuze-korekce-16;23,572;;;chuze-korekce-5;33,531;pad-3-25;17,403;chuze-korekce-12;81,697
+18;Rám předozadního ramene · pravý;zvedani-40-1500-prava;5,456;schody-180;4,022;prelez-40-215;3,512;schody-180;5,198;zvedani-40-1500-prava;7,527;pad-2-4;28,964;zvedani-40-1500-prava;5,11
+19;Rám bočního ramene · pravý;zvedani-40-1500-prava;6,565;statika-205;4,755;prelez-40-215;5,095;prelez-40-hmotnost;5,902;prelez-40;17,69;pad-1-4;18,049;zvedani-80-1000-prava;7,385
+20;Rám předloktí · pravý;zvedani-40-1500-prava;55,557;schody-180;61,374;prelez-40-215;52,877;;;prelez-40;80,467;pad-2-4;61,331;zvedani-80-1000-prava;104,335

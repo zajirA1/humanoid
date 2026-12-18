@@ -24,4 +24,5 @@ python3 -I -m py_compile kontrola/prepocet.py kontrola/doladeni.py .github/over_
 node --check kontrola/pevnost/mezery_pole.js && node --check kontrola/pevnost/prelez_ladeni.js && node --check zdroj/dily/panel.js
 cmp -s kontrola/r14engine.js zdroj/uprava-kloubu/r14engine.js || { echo "kontrola/r14engine.js se liší od zdroj/uprava-kloubu/r14engine.js"; exit 1; }
 python3 -I testy/t_h22_r21.py
+python3 -I testy/t_h22_r22.py
 echo "Kontrola prošla"

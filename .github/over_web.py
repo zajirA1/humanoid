@@ -118,7 +118,8 @@ def main():
 
     base = Path("web/app")
     denied("Klouby-R21.html", 403, "r21")
-    for path in ["app/h22-r21.html", "app/r21/Klouby-R21.html"]:
+    denied("Klouby-R22.html", 403, "r22")
+    for path in ["app/h22-r22.html", "app/r22/Klouby-R22.html", "app/h22-r21.html", "app/r21/Klouby-R21.html"]:
         try:
             get(path)
         except HTTPError as chyba:
@@ -149,13 +150,15 @@ def main():
     css = b'<link rel="stylesheet" href="./modely.css">'
     if get("modely.css") != Path("web/modely.css").read_bytes():
         raise ValueError("Styly záložek neodpovídají vydání.")
-    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna")), ("h22-r21", get("?model=r21"))]:
+    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna")), ("h22-r21", get("?model=r21")), ("h22-r22", get("?model=r22"))]:
         aktivni = ' aria-current="page"'
         prvni = aktivni if model == "emil-h22" else ""
         druhy = aktivni if model == "emil-eta" else ""
         treti = aktivni if model == "luna" else ""
         revize = aktivni if model == "h22-r21" else ""
+        nova = aktivni if model == "h22-r22" else ""
         nav = (f'<nav id="robot-modely" aria-label="Model robota"><a href="./"{prvni}>Humanoid H22</a>'
+               f'<a href="./?model=r22"{nova}>H22 · R22</a>'
                f'<a href="./?model=r21"{revize}>H22 · R21</a>'
                f'<a href="./?model=emil"{druhy}>Emil na vysavači</a>'
                f'<a href="./?model=luna"{treti}>Luna</a></nav>').encode()
@@ -164,13 +167,14 @@ def main():
         bez_relace = re.sub(br'<meta name="robot-(?:csrf|api)" content="[^"]*">', b'', odpoved)
         if zdroj != bez_relace:
             raise ValueError(f"Model {model} nebo jeho přepínač neodpovídá vydání.")
-    denied("../emil-h22.html", 404, "r21")
-    denied("platne.txt", 404, "r21")
-    platne = (base / "r21/platne.txt").read_text(encoding="utf-8").splitlines()
-    for nazev in platne:
-        if get(endpoint(nazev, "r21")) != (base / "r21" / nazev).read_bytes():
-            raise ValueError(f"Soubor R21 {nazev} se liší od vydání")
-    print("Ověřeno H22 R21 včetně obou balíčků a všech souborů.", flush=True)
+    for rev in ("r21", "r22"):
+        denied("../emil-h22.html", 404, rev)
+        denied("platne.txt", 404, rev)
+        platne = (base / rev / "platne.txt").read_text(encoding="utf-8").splitlines()
+        for nazev in platne:
+            if get(endpoint(nazev, rev)) != (base / rev / nazev).read_bytes():
+                raise ValueError(f"Soubor {rev} {nazev} se liší od vydání")
+        print(f"Ověřeno H22 {rev}, {len(platne)} příloh včetně tiskových balíčků.", flush=True)
     tisk = base / "tisk/emil"
     soubory = {cesta.name for cesta in tisk.iterdir() if cesta.suffix in {".stl", ".3mf", ".zip"}}
     dily = ["miska", "koule", "sablona", "talir", "stojan", "pojistka-tabletu", "prichytka-ramene", "stereo-lista"]

@@ -1,0 +1,13 @@
+﻿profil;čas posledního vzorku s;posun při konci dráhy mm;úhel při konci dráhy °;odchylka na konci ustálení mm;dokončil v modelu;přes 60 mm v čase s
+otoceni-180-left;36,12;12,862;1,609;12,6;ano;
+otoceni-180-right-110;32,84;10,959;2,626;11,8;ano;
+otoceni-180-right-85;42,5;21,539;10,823;20,9;ne;
+otoceni-180-right;36,12;8,338;5,425;7,3;ano;
+otoceni-360-left;71,12;0,956;3,063;1,4;ano;
+otoceni-360-right;71,12;0,57;0,616;0,5;ano;
+otoceni-45-left;9,87;5,55;0,679;4,4;ano;
+otoceni-45-right;9,87;3,533;1,517;3,2;ano;
+otoceni-90-left-110;16,93;7,442;1,589;6,6;ano;
+otoceni-90-left-85;21,91;11,341;5,146;10,8;ano;
+otoceni-90-left;18,62;9,61;1,62;8,7;ano;
+otoceni-90-right;18,62;6,876;2,758;6,0;ano;

@@ -1,0 +1,30 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>H22 · R22</title><style>
+    body{margin:0 auto;max-width:980px;padding:24px;font:16px/1.6 system-ui;color:#172e36;background:#f2f5f4;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h2{margin-top:1.6em}a{color:#00685e}div{overflow:auto}table{background:white;border-collapse:collapse;font:14px/1.5 system-ui;min-width:80%}td,th{padding:9px 14px;text-align:left;border-bottom:1px solid #d4dfdc;min-width:75px}th{background:#12333d;color:white}img{max-width:100%}code{background:#e2eeed;padding:1px 3px}nav{padding-bottom:12px;margin-bottom:28px;border-bottom:1px solid #bfd4cf}nav a{font-weight:bold;font-size:15px}</style></head>
+    <body><nav><a href="./?model=r22">← H22 R22</a> &nbsp; / &nbsp; <a href="./?model=r22#tisk">Podklady pro tisk</a></nav>
+<h1>H22 R22 · Od měrek k prototypům</h1>
+<p><strong>Začněte souborem R22-vzorek-ohyb-xy.3mf ze sady 01.</strong> Před stavbou ověřte <a href="./?data=r22&amp;file=tisk-01-merky-CTI-ME.html">měrky</a>. Celá sada je pro zkušební výrobu. Provoz vyžaduje samostatné doložení tuhosti sestavy, pohonů, kontaktů s podlahou a mezer na skutečném robotu.</p>
+<h2>Rozdělení</h2>
+<div><table>
+<tr><th>Sada</th><th>Obsah</th><th>Kdy ji otevřít</th></tr>
+<tr><td>01</td><td>Deset měrek, včetně výřezu kyčle a kotníku a zkoušky pauzy</td><td>Před tiskem celých dílů</td></tr>
+<tr><td>02</td><td><a href="./?data=r22&amp;file=tisk-02-prototypy-CTI-ME.html">26 projektů</a> pro 29 dílů PETG</td><td>Po ověření rozměrů, poloh a výroby</td></tr>
+<tr><td>03</td><td><a href="./?data=r22&amp;file=tisk-02-prototypy-vlozky.html">Laminátové vložky</a> a jejich šablony, opakovaná kopie zkušební kapsy</td><td>Před zahájením tisku rámů paží</td></tr>
+</table></div>
+<h2>Co se tiskne</h2>
+<p>Otevřete celý projekt, zachovejte umístění a orientaci. Každý projekt se rozřezává znovu na konkrétním stroji. Součástí nejsou hotové strojní dráhy. Cílový profil je Anycubic Kobra S1 Max, PETG, texturovaná PEI podložka, tryska 0,4 mm a vrstva 0,20 mm od první vrstvy. Převzaté profily ověřte se svou cívkou a tryskou. Hlavní a referenční geometrie mají shodnou stupnici 1 : 1.</p>
+<div><table>
+<tr><th>Členy</th><th>Obvody / vyplnění</th><th>Zvláštní kontrola</th></tr>
+<tr><td>04 a 14</td><td>6 / 55 % gyroid</td><td>U příruby zůstává lokálně pouze 0,58 mm. Nejprve ověřte měrku se šrouby.</td></tr>
+<tr><td>05 a 15</td><td>5 / 40 % gyroid</td><td>Úkos u kotníku. Kontrolujte přibližně 1,61 mm silnou stěnu u sousední kapsy, známé dvě malé vnitřní dutiny a stopy podpor.</td></tr>
+<tr><td>07 a 17</td><td>6 / 55 % gyroid</td><td>Po očištění zkontrolujte rovinu, montážní otvory, odlehčení u žebrování a <a href="./?data=r22&amp;file=tisk-podesve-CTI-ME.html">nalepené podešve</a>.</td></tr>
+<tr><td>08 a 18</td><td>6 / 55 % gyroid</td><td>Tři pauzy. Po dokončení Z 21,80, 45,40 a 51,40 mm vložte desky v pořadí 3, 2, 1.</td></tr>
+<tr><td>09 a 19</td><td>6 / 55 % gyroid</td><td>Dvě pauzy. Po dokončení Z 20,80 a 36,80 mm vložte desky v pořadí 2, 1.</td></tr>
+<tr><td>Podpěry na skříni 22</td><td>6 / plné vrstvy</td><td>Čtyři kusy naplocho. Celkem 25 vrstev, plné dno a víko po 14 vrstvách. Žádné podpěry pod výtisky.</td></tr>
+<tr><td>Ostatní rámy a díly trupu</td><td>5 / 40 % gyroid</td><td>Při kontrole sledujte především drobné první vrstvy, uložení pohonů a přístup ke šroubům.</td></tr>
+</table></div>
+<p><strong>Pauzy ověřte podle fyzické výšky.</strong> Pořadí vrstev v náhledu zahrnuje i mezivrstvy podpor. Na jednotlivých strojích se může lišit. Předem použijte měrku, zkontrolujte odstavení hlavy, orientaci a usazení vložek. Podrobnosti přináší postup pro <a href="./?data=r22&amp;file=tisk-03-vyztuhy-CTI-ME.html">vložky</a>.</p>
+<h2>Kontrola před montáží</h2>
+<p>Bambu Studio 02.09.02.65 v kontrolním řezu používá běžné automatické podpěry i u starších projektů, ve kterých jsou uložené stromové. Proto se časy a hmotnosti mohou lišit. Projekty s vložkami mají běžné podpěry pouze od podložky. Ujistěte se, že vnitřek kapes zůstává volný a zvenčí půjdou po vychladnutí uvolnit otvory. U 07 a 17 vedou podpěry v blízkosti lepené plochy, v bočním vybrání a u žebrování. Poškození spodní roviny může naklonit celé chodidlo.</p>
+<p>U 00, 02/12, 03/13, 04/14 a 10/20 má geometrický řez v pásmu 0,10 mm nad podložkou plochu menší než 3 mm² bez podpor. U těchto dílů zvlášť zkontrolujte první vrstvy náhledu, opření o podpěry a lem. Skutečné stopy první vrstvy po kompenzacích se mohou od geometrického řezu lišit.</p>
+<p>Jeden výtisk podpěr obsahuje čtyři kusy po 34,84 × 17,84 × 5,00 mm. Hmotnost podle sliceru je souhrnně 11,462 g plastu, přibližně 2,866 g na kus. Nastavení 55 % gyroid zůstává v profilu, avšak plné dno a víko se překrývají, takže v kontrolním řezu nejsou dráhy řídké výplně. Před lepením ověřte rovinnost hlavních ploch a hmotnost po vytvrzení proti návrhovým 2,93 g na kus. Dodržte polohu výztuh z montážního výkresu.</p>
+<p><a href="./?data=r22&amp;file=tisk-tisk.csv">Tabulka tisků</a> uvádí konkrétní orientace, rozměry, dobu tisku, hmotnost dílu a podpor, pauzy podle Z, rozdíly při umístění a otisky souborů. U nezměněných 3MF se porovnává otisk SHA-256 s dříve rozřezaným projektem. Uvnitř souboru se proto může zachovat starší označení. Časy nezahrnují ruční vložení, lepení, vytvrzení ani kontrolu.</p></body></html>
