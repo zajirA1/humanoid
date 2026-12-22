@@ -111,12 +111,19 @@ if (in_array($_GET['data'] ?? '', ['r21', 'r22', 'r23'], true)) {
     if (!is_string($nazev) || !preg_match('/^[a-zA-Z0-9_-]+[.](zip|html|csv|md)$/D', $nazev, $shoda)
         || !is_file($adresar . 'platne.txt') || !in_array($nazev, file($adresar . 'platne.txt', FILE_IGNORE_NEW_LINES), true)
         || !is_file($adresar . $nazev)) { http_response_code(404); exit; }
+    // Přehrávač pohybů R23 má 16 MB a prohlížeč kloubů 10 MB: prohlížeč si soubor ponechá a při dalším otevření se jen ověří (304),
+    // dokud se na serveru nezmění. Bez přihlášení vrací 403 výše, takže uložená kopie se bez relace neotevře.
+    $cesta = $adresar . $nazev;
+    $etag = '"' . sha1($_GET['data'] . '/' . $nazev . ':' . filemtime($cesta) . ':' . filesize($cesta)) . '"';
     header('Content-Type: ' . $typy[$shoda[1]]);
-    header('Cache-Control: private, no-store');
+    header('Cache-Control: private, no-cache');
+    header('ETag: ' . $etag);
+    if (str_replace('-gzip', '', trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''))) === $etag) { http_response_code(304); exit; }
+    header('Content-Length: ' . filesize($cesta));
     if (in_array($shoda[1], ['zip', 'csv'], true)) {
         header('Content-Disposition: attachment; filename="' . $nazev . '"');
     }
-    readfile($adresar . $nazev);
+    readfile($cesta);
     exit;
 }
 

@@ -358,6 +358,8 @@ def main():
           "hit.addEventListener('pointerleave',()=>{tip.style.visibility='hidden';cross.setAttribute('visibility','hidden')});"
           "hit.addEventListener('click',e=>{if(mode!=='climb'){for(const b of document.querySelectorAll('button[data-mode]'))if(b.dataset.mode==='climb'){b.click();break}}stop();idx=Math.max(0,Math.min(Math.round(at(e).t*D.hz),climbData.poses.length-1));render();$('stage').scrollIntoView({behavior:'smooth',block:'center'})});})();")
     s = sub1(s, r"choose\('climb'\);", "choose('climb');" + JS)
+    import mezery_r17   # dialog Mezery mezi díly: nejtěsnější dvojice a pořadí krytů R17 (audit 22. 12. 2026)
+    s = mezery_r17.oprav(s, R=R, V=V, RZ=RZ, rev=REV)
     Path(x.vystup).write_text(s, encoding='utf-8')
     log('hotovo:', x.vystup, round(len(s.encode()) / 1e6, 2), 'MB')
 

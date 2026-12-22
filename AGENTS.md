@@ -103,7 +103,9 @@ srovnávací hodnoty) → `H22_DATA=zdroj/revize/R17/data python3 -I zdroj/r15/d
 `H22_DATA=… python3 -I kontrola/rozpis.py zdroj/revize/R17/rozpis.json --krok 2`, `H22_DATA=… python3 -I kontrola/tempo_schodu.py zdroj/revize/R17/tempo-schodu.json --revize R17 --procesy 2`
 → stránka: `zdroj/revize/stranka_r17.py` (na stránku R16 0.22: sítě R17 v bloku `r17Data` ve formátu readCAD, hmotnosti i `r10MassModels.r9`, přelez, statika,
 mračna bodů, časování, oddíl `revR17` s R16 uvnitř) → `zdroj/revize/zved_r17.py` (pohyb Zvednutí v sestavě R17 = zvednutí rukama z etapy 7) →
-`zdroj/pevnost/sestav.py` → `stranka_r17.py --data` (zkopíruje R17 do `kontrola/data`). Katalog R16 (ověřené projekty a G-code) se ve workflow
+`zdroj/pevnost/sestav.py` → `stranka_r17.py --data` (zkopíruje R17 do `kontrola/data`); aplikaci 0.24 nanáší `zdroj/audit/sestav.py` a opravy z auditu
+22. 12. 2026 (aplikace 0.24.1) `zdroj/revize/mezery_r17.py` – dialog Mezery dílů u přelezu R17 (nejtěsnější dvojice z kontroly, nejbližší z `rozpis.json`,
+okolí přelezu bez řádků pohybu R16), přečíslování krytů v datech dialogu po přidání desek skříně a české názvy dílů; `stranka_r17.py` ho volá sám. Katalog R16 (ověřené projekty a G-code) se ve workflow
 Nasazení sestavuje proti `zdroj/revize/R16/data/model.json`.
 Doladěný přelez z etapy 7 s novými rámy procházel schodem (FCL: holeň −12,9 mm, díly 1,2 mm – `zdroj/revize/R17/mezery-etapa7.json`); MuJoCo to nevidí
 (kontaktní tvary jen chodidla, návleky a dlaně). Doladění pánve proto hlídá i mezery: `kontrola/pevnost/mezery_pole.py` (vzdálenostní pole skupin dílů,
