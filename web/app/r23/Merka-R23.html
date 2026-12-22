@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ohybové měrky PETG+CF · Emil R23</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16363c;background:#f1f5f4;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:2rem auto}h1{font-size:clamp(1.7rem,4vw,2.55rem);line-height:1.13;margin:0.3em 0}
+h2{font-size:1.15rem;margin:0 0 .45rem}p,ol{margin:.5rem 0}section{background:white;border:1px solid #d5e0df;border-radius:16px;padding:clamp(1rem,3vw,1.55rem);margin:1rem 0}
+label{display:block;color:#2a525a;font-size:.92rem;font-weight:600}input{display:block;max-width:100%;width:100%;padding:.55rem;border:1px solid #a2b9bc;border-radius:7px;background:#f8fbfb;font:inherit;color:#153a41;margin-top:.25rem}
+a,.up{color:#006956}.up{font-weight:bold;font-size:.85rem;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:1rem;margin:.5rem 0}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center}
+svg{max-width:100%;height:auto}button{background:#096a61;color:white;border:0;border-radius:8px;font:inherit;font-weight:bold;padding:.65rem 1rem;margin-top:.8rem;cursor:pointer}
+output{display:block;padding:.8rem;color:#824621;background:#ffefdd;border-radius:10px;font-weight:600}
+th{text-align:left;font-size:.9rem;font-weight:550;color:#3c6461}td,th{padding:.35rem .45rem}td:last-child{font-weight:bold;min-width:6em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}tr+tr{border-top:1px solid #e3ebe9}
+aside{font-size:.92em}input:invalid,[aria-invalid=true]{background:#ffe5dd}li{margin:.3rem 0}
+@media(max-width:670px){.plan{grid-template-columns:100%;gap:.3rem}table{font-size:.86rem}td,th{padding:.3rem .1rem}td input{padding:.5rem .25rem}td:last-child{min-width:4.7em}ol{padding-left:1rem}}
+@media print{body{background:white;font-size:10pt}main{margin:0;width:100%}section{break-inside:avoid}button{display:none}}
+</style>
+<main><a href="./?model=r23" id="zpet">← Výsledky R23</a>
+<div class="up">EMIL H22 · R23 &nbsp; / &nbsp; MĚŘENÍ PETG+CF</div>
+<h1>Jak se měrka prohne pod zátěží</h1>
+<p>Stejný materiál, dvě orientace vrstev. Porovnejte tyčinky XY a Z ze sady 01 pro kyčle a stehna. R23 předpokládá modul materiálu 3,60 GPa. Zde se počítá zdánlivý modul celé tyčinky včetně dutin.</p>
+<section class="plan">
+<svg role="img" aria-label="Tyčinka upnutá vlevo na 30 mm, měření průhybu ve vzdálenosti 50 mm od hrany čelistí." viewBox="0 0 450 210" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#b8521e"/></marker></defs>
+<g fill="#acc1c2"><rect x="16" y="52" width="136" height="27" rx="3"/><rect x="16" y="98" width="136" height="27" rx="3"/></g>
+<rect x="28" y="79" width="372" height="19" fill="#065d5b" rx="2"/>
+<path d="M152 99 Q255 100 359 136 L400 152" stroke="#b8521e" fill="none" stroke-width="2.4" stroke-dasharray="6,4"/>
+<path d="M359 19V70 M359 99V130" stroke="#b8521e" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M28 140V166 M152 20V166 M359 140V166 M28 158H359" fill="none" stroke="#52696c"/>
+<g font-family="system-ui,sans-serif" font-size="16"><text x="372" y="40" fill="#9d471c">ΔF</text><text x="375" y="122" fill="#9d471c">Δδ</text><g text-anchor="middle" fill="#18383e"><text x="88" y="185">30 mm</text><text x="254" y="185">L = 50 mm</text><text x="86" y="38">Čelisti</text></g></g></svg>
+<div><h2>Stejné podmínky pro obě orientace</h2><ol>
+<li>U každého výtisku změřte obdélníkový průřez mimo drážky. Šířka b je napříč, výška h ve směru zatížení.</li>
+<li>Upněte měrku k první značce. Sílu i průhyb odečítejte u druhé značky. Změnu síly ΔF a změnu průhybu Δδ určete ze dvou odečtů v lineární oblasti po ustálení.</li>
+<li>Po odlehčení ověřte návrat. Při praskání, prokluzu nebo zbytkovém ohybu zkoušku ukončete. Takový vzorek zde nevyhodnocujte.</li>
+</ol></div>
+</section>
+<section>
+<h2>Odečty po vychladnutí</h2>
+<p>Výchozí rozměry jsou jmenovité. Změňte je na naměřené hodnoty. Při odlišných průřezech počítejte vzorky jednotlivě. Desetinnou čárku i tečku lze použít.</p>
+<div class="grid">
+<label>Rameno L [mm]<input id="L" inputmode="decimal" value="50"></label>
+<label>Šířka b [mm]<input id="b" inputmode="decimal" value="10"></label>
+<label>Výška h [mm]<input id="h" inputmode="decimal" value="6"></label></div>
+<table><thead><tr><th>Vzorek</th><th>ΔF [N]</th><th>Δδ [mm]</th><th>E [GPa]</th></tr></thead><tbody id="rows"></tbody></table>
+<output id="summary" aria-live="polite"></output>
+<button id="save">Uložit vyplněné řádky CSV</button>
+<aside><p>Údaje zůstávají v otevřené stránce. Před zavřením je exportujte a k měření doplňte cívku, profil tisku, dobu ustálení, teplotu a návrat po odlehčení.</p></aside>
+</section>
+<section>
+<h2>Jak výsledek číst</h2>
+<p>Pro malé průhyby vetknutého nosníku vychází E = 4 ΔF L³ / (b h³ Δδ). Výsledek v MPa se pro zobrazení dělí tisícem. Příklad pro jmenovitý průřez a rameno dává při poměru ΔF / Δδ rovném 15,552 N/mm hodnotu 3,60 GPa.</p>
+<p>Drážky, pružnost čelistí, smyk a vůle mohou výsledek posunout. U Z má výplň jiný podíl než u XY. Rozdíl obou výsledků proto nelze přisoudit jen orientaci vláken. Vrstvy a výplň už do výsledku vstupují. Při přepočtu vlastností materiálu se nesmějí započítat dvakrát.</p>
+<p><strong>Ověření rámu vyžaduje zkoušku celé větve.</strong> Na přípravku změřte posun a natočení u ložisek i průhyb konce nohy. Porovnejte se simulací při shodných silách a ve stejných směrech. I dobrý výsledek měrky ponechává otevřenou pevnost vrstev, šroubů a uchycení.</p>
+<aside><a href="https://home.engineering.iastate.edu/~shermanp/STAT447/STAT%20Articles/Beam_Deflection_Formulae.pdf" rel="noreferrer">Vzorec pro nosník s koncovou silou</a> · <a href="https://cdn.shopify.com/s/files/1/0625/4185/6821/files/CarbonX_CF_PETG_TDS_v3.pdf?v=1723942765" rel="noreferrer">Technický list 3DXTech</a></aside>
+</section>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const read=id=>Number(by(id).value.trim().replace(',','.'));
+const fmt=(x,n=3)=>x.toFixed(n).replace('.',',');
+const ids=['XY 1','XY 2','XY 3','Z 1','Z 2','Z 3'];
+by('rows').innerHTML=ids.map((n,i)=>'<tr><td>'+n+'</td><td><input inputmode="decimal" id="f'+i+'" aria-label="Změna síly '+n+' v newtonech"></td><td><input inputmode="decimal" id="d'+i+'" aria-label="Změna průhybu '+n+' v mm"></td><td id="e'+i+'">—</td></tr>').join('');
+function compute(){
+ const L=read('L'),b=read('b'),h=read('h'),out=[];
+ let err=0;
+ ids.forEach((name,i)=>{
+  const f=read('f'+i),d=read('d'+i),e=4*f*L**3/(1000*b*h**3*d);
+  const empty=!by('f'+i).value.trim()&&!by('d'+i).value.trim();
+  const ok=[L,b,h,f,d,e].every(x=>Number.isFinite(x)&&x>0);
+  by('e'+i).textContent=ok?fmt(e):empty?'—':'Opravit';
+  if(ok)out.push([name,L,b,h,f,d,e]);
+  else if(!empty)err++;
+ });
+ by('save').disabled=!out.length||err>0;
+ by('summary').textContent=err?'Doplňte platné kladné hodnoty obou odečtů i rozměrů.':!out.length?'Zadejte alespoň jeden pár odečtů.':'Nejnižší zdánlivý modul z vyplněných měrek je '+fmt(Math.min(...out.map(x=>x[6])))+' GPa. '+(out.some(x=>x[6]<3.6)?'Před vyšším zatížením ověřte nižší tuhost ve výpočtu a na přípravku.':'Pokračujte ověřením celé sestavy na přípravku.');
+ return out;
+}
+document.addEventListener('input',compute);
+by('save').addEventListener('click',()=>{
+ const rows=compute().map(r=>r.map(x=>typeof x==='number'?fmt(x,7):x).join(';'));
+ const blob=new Blob(['\uFEFFvzorek;L_mm;b_mm;h_mm;delta_F_N;delta_d_mm;E_zdanlive_GPa\r\n'+rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='R23-merky-CF.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+});
+compute();
+</script></html>

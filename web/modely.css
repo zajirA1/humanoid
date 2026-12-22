@@ -42,5 +42,4 @@
         gap: 0 .4rem;
     }
     #robot-modely a { grid-column: span 2; padding: .45rem .1rem; font-size: .85rem }
-    #robot-modely a:nth-child(n+4) { grid-column: span 3 }
 }

@@ -30,6 +30,7 @@ $klic = sha1((string) ($_SERVER['REMOTE_ADDR'] ?? '?'));
 $chyba = '';
 $modely = [
     '' => ['Humanoid H22', 'emil-h22.html'],
+    'r23' => ['H22 · R23', 'h22-r23.html'],
     'r22' => ['H22 · R22', 'h22-r22.html'],
     'r21' => ['H22 · R21', 'h22-r21.html'],
     'emil' => ['Emil na vysavači', 'emil-eta.html'],
@@ -99,12 +100,12 @@ if (($_GET['data'] ?? '') === 'tisk-emil') {
     readfile($cesta); exit;
 }
 
-if (in_array($_GET['data'] ?? '', ['r21', 'r22'], true)) {
+if (in_array($_GET['data'] ?? '', ['r21', 'r22', 'r23'], true)) {
     // Platné soubory vybrané revize. Staré verze na hostingu zůstávají, přístup řídí seznam vydání.
     if (empty($_SESSION['ok'])) { http_response_code(403); exit; }
     session_write_close();
     $nazev = $_GET['file'] ?? '';
-    $adresar = __DIR__ . ($_GET['data'] === 'r22' ? '/app/r22/' : '/app/r21/');
+    $adresar = __DIR__ . '/app/' . $_GET['data'] . '/';
     $typy = ['zip' => 'application/zip', 'html' => 'text/html; charset=utf-8',
              'csv' => 'text/csv; charset=utf-8', 'md' => 'text/plain; charset=utf-8'];
     if (!is_string($nazev) || !preg_match('/^[a-zA-Z0-9_-]+[.](zip|html|csv|md)$/D', $nazev, $shoda)

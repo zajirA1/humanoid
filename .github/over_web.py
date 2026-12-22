@@ -118,8 +118,9 @@ def main():
 
     base = Path("web/app")
     denied("Klouby-R21.html", 403, "r21")
+    denied("Klouby-R23.html", 403, "r23")
     denied("Klouby-R22.html", 403, "r22")
-    for path in ["app/h22-r22.html", "app/r22/Klouby-R22.html", "app/h22-r21.html", "app/r21/Klouby-R21.html"]:
+    for path in ["app/h22-r23.html", "app/r23/Klouby-R23.html", "app/h22-r22.html", "app/r22/Klouby-R22.html", "app/h22-r21.html", "app/r21/Klouby-R21.html"]:
         try:
             get(path)
         except HTTPError as chyba:
@@ -150,14 +151,16 @@ def main():
     css = b'<link rel="stylesheet" href="./modely.css">'
     if get("modely.css") != Path("web/modely.css").read_bytes():
         raise ValueError("Styly záložek neodpovídají vydání.")
-    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna")), ("h22-r21", get("?model=r21")), ("h22-r22", get("?model=r22"))]:
+    for model, odpoved in [("emil-eta", emil), ("emil-h22", get("")), ("luna", get("?model=luna")), ("h22-r21", get("?model=r21")), ("h22-r22", get("?model=r22")), ("h22-r23", get("?model=r23"))]:
         aktivni = ' aria-current="page"'
         prvni = aktivni if model == "emil-h22" else ""
         druhy = aktivni if model == "emil-eta" else ""
         treti = aktivni if model == "luna" else ""
         revize = aktivni if model == "h22-r21" else ""
         nova = aktivni if model == "h22-r22" else ""
+        r23 = aktivni if model == "h22-r23" else ""
         nav = (f'<nav id="robot-modely" aria-label="Model robota"><a href="./"{prvni}>Humanoid H22</a>'
+               f'<a href="./?model=r23"{r23}>H22 · R23</a>'
                f'<a href="./?model=r22"{nova}>H22 · R22</a>'
                f'<a href="./?model=r21"{revize}>H22 · R21</a>'
                f'<a href="./?model=emil"{druhy}>Emil na vysavači</a>'
@@ -167,7 +170,7 @@ def main():
         bez_relace = re.sub(br'<meta name="robot-(?:csrf|api)" content="[^"]*">', b'', odpoved)
         if zdroj != bez_relace:
             raise ValueError(f"Model {model} nebo jeho přepínač neodpovídá vydání.")
-    for rev in ("r21", "r22"):
+    for rev in ("r21", "r22", "r23"):
         denied("../emil-h22.html", 404, rev)
         denied("platne.txt", 404, rev)
         platne = (base / rev / "platne.txt").read_text(encoding="utf-8").splitlines()
