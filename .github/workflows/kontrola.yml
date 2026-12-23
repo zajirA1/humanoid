@@ -1,6 +1,7 @@
 name: Kontrola
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:   # spouští i workflow Nová revize po svém commitu (commit přes GITHUB_TOKEN push událost nevyvolá)
 permissions:
@@ -18,6 +19,7 @@ concurrency:
 jobs:
   kontrola:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - run: bash .github/kontrola.sh
